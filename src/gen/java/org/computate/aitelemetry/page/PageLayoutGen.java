@@ -1910,7 +1910,7 @@ public abstract class PageLayoutGen<DEV> extends Object {
     this.filteredScope = PageLayout.staticSetFilteredScope(siteRequest_, o);
   }
   public static Boolean staticSetFilteredScope(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected PageLayout filteredScopeInit() {
     Wrap<Boolean> filteredScopeWrap = new Wrap<Boolean>().var("filteredScope");

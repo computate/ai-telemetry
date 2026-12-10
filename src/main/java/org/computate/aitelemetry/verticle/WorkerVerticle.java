@@ -42,12 +42,12 @@ import org.computate.aitelemetry.timezone.TimeZoneEnUSGenApiService;
 import org.computate.aitelemetry.model.developer.aitelemetry.AiTelemetryDeveloper;
 import org.computate.aitelemetry.model.developer.aitelemetry.AiTelemetryDeveloperEnUSApiServiceImpl;
 import org.computate.aitelemetry.model.developer.aitelemetry.AiTelemetryDeveloperEnUSGenApiService;
-import org.computate.aitelemetry.page.SitePage;
-import org.computate.aitelemetry.page.SitePageEnUSApiServiceImpl;
-import org.computate.aitelemetry.page.SitePageEnUSGenApiService;
 import org.computate.aitelemetry.model.MapModel;
 import org.computate.aitelemetry.model.MapModelEnUSApiServiceImpl;
 import org.computate.aitelemetry.model.MapModelEnUSGenApiService;
+import org.computate.aitelemetry.page.SitePage;
+import org.computate.aitelemetry.page.SitePageEnUSApiServiceImpl;
+import org.computate.aitelemetry.page.SitePageEnUSGenApiService;
 import org.computate.aitelemetry.model.tenant.Tenant;
 import org.computate.aitelemetry.model.tenant.TenantEnUSApiServiceImpl;
 import org.computate.aitelemetry.model.tenant.TenantEnUSGenApiService;
@@ -229,10 +229,12 @@ public class WorkerVerticle extends WorkerVerticleGen<AbstractVerticle> {
               configureSharedWorkerExecutor().onSuccess(e -> 
                 configureKafka().onSuccess(f -> 
                   MainVerticle.authorizeData(vertx, config(), webClient).onComplete(j -> 
+                          
                           importData().onSuccess(k -> 
                             startPromise.complete()
                           ).onFailure(ex -> startPromise.fail(ex))
                         ).onFailure(ex -> startPromise.fail(ex))
+                      
                       ).onFailure(ex -> startPromise.fail(ex))
               ).onFailure(ex -> startPromise.fail(ex))
             ).onFailure(ex -> startPromise.fail(ex))
@@ -470,10 +472,10 @@ public class WorkerVerticle extends WorkerVerticleGen<AbstractVerticle> {
       initializeApiService(apiTimeZone);
       AiTelemetryDeveloperEnUSApiServiceImpl apiAiTelemetryDeveloper = new AiTelemetryDeveloperEnUSApiServiceImpl();
       initializeApiService(apiAiTelemetryDeveloper);
-      SitePageEnUSApiServiceImpl apiSitePage = new SitePageEnUSApiServiceImpl();
-      initializeApiService(apiSitePage);
       MapModelEnUSApiServiceImpl apiMapModel = new MapModelEnUSApiServiceImpl();
       initializeApiService(apiMapModel);
+      SitePageEnUSApiServiceImpl apiSitePage = new SitePageEnUSApiServiceImpl();
+      initializeApiService(apiSitePage);
       TenantEnUSApiServiceImpl apiTenant = new TenantEnUSApiServiceImpl();
       initializeApiService(apiTenant);
       HubEnUSApiServiceImpl apiHub = new HubEnUSApiServiceImpl();
@@ -504,13 +506,13 @@ public class WorkerVerticle extends WorkerVerticleGen<AbstractVerticle> {
       initializeApiService(apiBareMetalNetwork);
       BareMetalNodeEnUSApiServiceImpl apiBareMetalNode = new BareMetalNodeEnUSApiServiceImpl();
       initializeApiService(apiBareMetalNode);
-
+      
       apiSiteUser.obtainKeycloakAdminToken().onSuccess(adminToken -> {
         apiSiteUser.obtainClientUuid(adminToken, realmName, clientId).onSuccess(clientUuid -> {
           apiTimeZone.importTimer(clientUuid, Paths.get(templatePath, "TODO"), vertx, siteRequest, TimeZone.CLASS_CANONICAL_NAME, TimeZone.CLASS_SIMPLE_NAME, TimeZone.CLASS_API_ADDRESS_TimeZone, TimeZone.CLASS_AUTH_RESOURCE, "id", "userPage", "download").onSuccess(q1 -> {
             apiAiTelemetryDeveloper.importTimer(clientUuid, Paths.get(templatePath, "/en-us/ai-telemetry-developer/learn"), vertx, siteRequest, AiTelemetryDeveloper.CLASS_CANONICAL_NAME, AiTelemetryDeveloper.CLASS_SIMPLE_NAME, AiTelemetryDeveloper.CLASS_API_ADDRESS_AiTelemetryDeveloper, AiTelemetryDeveloper.CLASS_AUTH_RESOURCE, "pageId", "userPage", "download").onSuccess(q2 -> {
-              apiSitePage.importTimer(clientUuid, Paths.get(templatePath, "/en-us/view/article"), vertx, siteRequest, SitePage.CLASS_CANONICAL_NAME, SitePage.CLASS_SIMPLE_NAME, SitePage.CLASS_API_ADDRESS_SitePage, SitePage.CLASS_AUTH_RESOURCE, "pageId", "userPage", "download").onSuccess(q3 -> {
-                apiMapModel.importTimer(clientUuid, Paths.get(templatePath, "TODO"), vertx, siteRequest, MapModel.CLASS_CANONICAL_NAME, MapModel.CLASS_SIMPLE_NAME, MapModel.CLASS_API_ADDRESS_MapModel, MapModel.CLASS_AUTH_RESOURCE, "entityShortId", "userPage", "download").onSuccess(q4 -> {
+              apiMapModel.importTimer(clientUuid, Paths.get(templatePath, "TODO"), vertx, siteRequest, MapModel.CLASS_CANONICAL_NAME, MapModel.CLASS_SIMPLE_NAME, MapModel.CLASS_API_ADDRESS_MapModel, MapModel.CLASS_AUTH_RESOURCE, "entityShortId", "userPage", "download").onSuccess(q3 -> {
+                apiSitePage.importTimer(clientUuid, Paths.get(templatePath, "/en-us/view/article"), vertx, siteRequest, SitePage.CLASS_CANONICAL_NAME, SitePage.CLASS_SIMPLE_NAME, SitePage.CLASS_API_ADDRESS_SitePage, SitePage.CLASS_AUTH_RESOURCE, "pageId", "userPage", "download").onSuccess(q4 -> {
                   apiTenant.importTimer(clientUuid, Paths.get(templatePath, "TODO"), vertx, siteRequest, Tenant.CLASS_CANONICAL_NAME, Tenant.CLASS_SIMPLE_NAME, Tenant.CLASS_API_ADDRESS_Tenant, Tenant.CLASS_AUTH_RESOURCE, "tenantId", "userPage", "download").onSuccess(q5 -> {
                     apiHub.importTimer(clientUuid, Paths.get(templatePath, "TODO"), vertx, siteRequest, Hub.CLASS_CANONICAL_NAME, Hub.CLASS_SIMPLE_NAME, Hub.CLASS_API_ADDRESS_Hub, Hub.CLASS_AUTH_RESOURCE, "hubId", "userPage", "download").onSuccess(q6 -> {
                       apiCluster.importTimer(clientUuid, Paths.get(templatePath, "/en-us/user/cluster"), vertx, siteRequest, Cluster.CLASS_CANONICAL_NAME, Cluster.CLASS_SIMPLE_NAME, Cluster.CLASS_API_ADDRESS_Cluster, Cluster.CLASS_AUTH_RESOURCE, "clusterResource", "userPage", "download").onSuccess(q7 -> {
@@ -549,7 +551,7 @@ public class WorkerVerticle extends WorkerVerticleGen<AbstractVerticle> {
           }).onFailure(ex -> promise.fail(ex));
         }).onFailure(ex -> promise.fail(ex));
       }).onFailure(ex -> promise.fail(ex));
-    }
+      }
     else {
       LOG.info(importDataSkip);
       promise.complete();

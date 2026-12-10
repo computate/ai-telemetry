@@ -6241,11 +6241,6 @@ paths:
     delete:
       operationId: deletefilterClusterRequest
       x-vertx-event-bus: ai-telemetry-enUS-ClusterRequest
-      security:
-        - openIdConnect:
-          - openid
-          - profile
-          - customerProfileId
       description: >+
       summary: >+
       tags:
@@ -6325,11 +6320,6 @@ paths:
     put:
       operationId: putimportClusterRequest
       x-vertx-event-bus: ai-telemetry-enUS-ClusterRequest
-      security:
-        - openIdConnect:
-          - openid
-          - profile
-          - customerProfileId
       description: >+
       summary: >+
       tags:
@@ -6445,11 +6435,6 @@ paths:
     delete:
       operationId: deleteClusterRequest
       x-vertx-event-bus: ai-telemetry-enUS-ClusterRequest
-      security:
-        - openIdConnect:
-          - openid
-          - profile
-          - customerProfileId
       description: >+
       summary: >+
       tags:
@@ -6535,11 +6520,6 @@ paths:
     get:
       operationId: editpageClusterRequest
       x-vertx-event-bus: ai-telemetry-enUS-ClusterRequest
-      security:
-        - openIdConnect:
-          - openid
-          - profile
-          - customerProfileId
       description: >+
       summary: >+
       tags:
@@ -6826,11 +6806,6 @@ paths:
     get:
       operationId: userpageClusterRequest
       x-vertx-event-bus: ai-telemetry-enUS-ClusterRequest
-      security:
-        - openIdConnect:
-          - openid
-          - profile
-          - customerProfileId
       description: >+
       summary: >+
       tags:
@@ -12656,7 +12631,7 @@ paths:
             type: array
             items:
               type: string
-            default: ["hubId", "clusterName", "defaultOpenShiftProject", "defaultOpsProject"]
+            default: ["hubId", "clusterName", "projectResource", "projectResource", "defaultOpenShiftProject", "defaultOpsProject"]
         - in: query
           name: d
           description: 'The radial distance, usually in kilometers. '
@@ -13220,7 +13195,7 @@ paths:
             type: array
             items:
               type: string
-            default: ["hubId", "clusterName", "defaultOpenShiftProject", "defaultOpsProject"]
+            default: ["hubId", "clusterName", "projectResource", "projectResource", "defaultOpenShiftProject", "defaultOpsProject"]
       responses:
         '200':
           description: >+
@@ -13369,7 +13344,7 @@ paths:
             type: array
             items:
               type: string
-            default: ["hubId", "clusterName", "defaultOpenShiftProject", "defaultOpsProject"]
+            default: ["hubId", "clusterName", "projectResource", "projectResource", "defaultOpenShiftProject", "defaultOpsProject"]
         - in: query
           name: d
           description: 'The radial distance, usually in kilometers. '
@@ -17810,7 +17785,7 @@ components:
   securitySchemes:
     openIdConnect:
       type: openIdConnect
-      openIdConnectUrl: https://keycloak.apps-crc.testing/realms/AITELEMETRY/.well-known/openid-configuration
+      openIdConnectUrl: https://keycloak.apps-crc.testing/realms/DCM/.well-known/openid-configuration
   requestBodies:
     SearchMapModelResponse:
       content:
@@ -28343,6 +28318,8 @@ components:
               items:
                 type: object
                 properties:
+                  displayPageTemplateUri:
+                    type: string
                   article:
                     type: boolean
                   githubOrg:
@@ -28431,6 +28408,13 @@ components:
       allOf:
         - type: object
           properties:
+            setDisplayPageTemplateUri:
+              type: string
+              nullable: true
+            removeDisplayPageTemplateUri:
+              type: string
+            removeAllDisplayPageTemplateUri:
+              type: string
             setArticle:
               type: boolean
               nullable: true
@@ -28723,6 +28707,13 @@ components:
       allOf:
         - type: object
           properties:
+            setDisplayPageTemplateUri:
+              type: string
+              nullable: true
+            removeDisplayPageTemplateUri:
+              type: string
+            removeAllDisplayPageTemplateUri:
+              type: string
             setArticle:
               type: boolean
               nullable: true
@@ -29015,6 +29006,8 @@ components:
       allOf:
         - type: object
           properties:
+            displayPageTemplateUri:
+              type: string
             article:
               type: boolean
             githubOrg:
@@ -29103,6 +29096,8 @@ components:
       allOf:
         - type: object
           properties:
+            displayPageTemplateUri:
+              type: string
             article:
               type: boolean
             githubOrg:
@@ -29191,6 +29186,8 @@ components:
       allOf:
         - type: object
           properties:
+            displayPageTemplateUri:
+              type: string
             article:
               type: boolean
             githubOrg:
@@ -29284,6 +29281,8 @@ components:
               items:
                 type: object
                 properties:
+                  displayPageTemplateUri:
+                    type: string
                   article:
                     type: boolean
                   githubOrg:
@@ -29372,6 +29371,8 @@ components:
       allOf:
         - type: object
           properties:
+                  displayPageTemplateUri:
+                    type: string
                   article:
                     type: boolean
                   githubOrg:
@@ -29460,6 +29461,8 @@ components:
       allOf:
         - type: object
           properties:
+            displayPageTemplateUri:
+              type: string
             article:
               type: boolean
             githubOrg:
@@ -29548,6 +29551,8 @@ components:
       allOf:
         - type: object
           properties:
+            displayPageTemplateUri:
+              type: string
             article:
               type: boolean
             githubOrg:

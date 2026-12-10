@@ -578,7 +578,7 @@ public class SitePageEnUSGenApiServiceImpl extends BaseApiServiceImpl implements
           if(apiRequest != null) {
             apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
             if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-              o.apiRequestSitePage();
+              o.apiRequestSitePage(true);
               if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                 eventBus.publish("websocketSitePage", JsonObject.mapFrom(apiRequest).toString());
             }
@@ -1261,6 +1261,267 @@ public class SitePageEnUSGenApiServiceImpl extends BaseApiServiceImpl implements
     return promise.future();
   }
 
+  // DisplayPage //
+
+  @Override
+  public void displaypageSitePage(ServiceRequest serviceRequest, Handler<AsyncResult<ServiceResponse>> eventHandler) {
+    Boolean classPublicRead = true;
+    user(serviceRequest, SiteRequest.class, SiteUser.class, SiteUser.getClassApiAddress(), "postSiteUserFuture", "patchSiteUserFuture", classPublicRead).onSuccess(siteRequest -> {
+      try {
+        siteRequest.setLang("enUS");
+        searchSitePageList(siteRequest, false, true, false, "GET").onSuccess(listSitePage -> {
+          response200DisplayPageSitePage(listSitePage).onSuccess(response -> {
+            eventHandler.handle(Future.succeededFuture(response));
+            LOG.debug(String.format("displaypageSitePage succeeded. "));
+          }).onFailure(ex -> {
+            LOG.error(String.format("displaypageSitePage failed. "), ex);
+            error(siteRequest, eventHandler, ex);
+          });
+          }).onFailure(ex -> {
+          LOG.error(String.format("displaypageSitePage failed. "), ex);
+          error(siteRequest, eventHandler, ex);
+        });
+      } catch(Exception ex) {
+        LOG.error(String.format("displaypageSitePage failed. "), ex);
+        error(null, eventHandler, ex);
+      }
+    }).onFailure(ex -> {
+      if("Inactive Token".equals(ex.getMessage()) || StringUtils.startsWith(ex.getMessage(), "invalid_grant:")) {
+        try {
+          eventHandler.handle(Future.succeededFuture(new ServiceResponse(302, "Found", null, MultiMap.caseInsensitiveMultiMap().add(HttpHeaders.LOCATION, "/logout?redirect_uri=" + URLEncoder.encode(serviceRequest.getExtra().getString("uri"), "UTF-8")))));
+        } catch(Exception ex2) {
+          LOG.error(String.format("displaypageSitePage failed. ", ex2));
+          error(null, eventHandler, ex2);
+        }
+      } else if(StringUtils.startsWith(ex.getMessage(), "401 UNAUTHORIZED ")) {
+        eventHandler.handle(Future.succeededFuture(
+          new ServiceResponse(401, "UNAUTHORIZED",
+            Buffer.buffer().appendString(
+              new JsonObject()
+                .put("errorCode", "401")
+                .put("errorMessage", "SSO Resource Permission check returned DENY")
+                .encodePrettily()
+              ), MultiMap.caseInsensitiveMultiMap()
+              )
+          ));
+      } else {
+        LOG.error(String.format("displaypageSitePage failed. "), ex);
+        error(null, eventHandler, ex);
+      }
+    });
+  }
+
+  public void displaypageSitePagePageInit(JsonObject ctx, SitePagePage page, SearchList<SitePage> listSitePage, Promise<Void> promise) {
+    String siteBaseUrl = config.getString(ComputateConfigKeys.SITE_BASE_URL);
+
+    ctx.put("enUSUrlSearchPage", String.format("%s%s", siteBaseUrl, "/en-us/search/article"));
+    ctx.put("enUSUrlDisplayPage", Optional.ofNullable(page.getResult()).map(o -> o.getDisplayPage()));
+    ctx.put("enUSUrlPage", Optional.ofNullable(page.getResult()).map(o -> o.getDisplayPage()));
+    ctx.put("enUSUrlEditPage", Optional.ofNullable(page.getResult()).map(o -> o.getEditPage()));
+    ctx.put("enUSUrlUserPage", Optional.ofNullable(page.getResult()).map(o -> o.getUserPage()));
+    ctx.put("enUSUrlDownload", Optional.ofNullable(page.getResult()).map(o -> o.getDownload()));
+
+    promise.complete();
+  }
+
+  public String templateUriDisplayPageSitePage(ServiceRequest serviceRequest, SitePage result) {
+    return Optional.ofNullable(result).map(r -> r.getDisplayPageTemplateUri()).orElse(String.format("%s.htm", StringUtils.substringBefore(serviceRequest.getExtra().getString("uri").substring(1), "?")));
+  }
+  public void templateDisplayPageSitePage(JsonObject ctx, SitePagePage page, SearchList<SitePage> listSitePage, Promise<String> promise) {
+    try {
+      SiteRequest siteRequest = listSitePage.getSiteRequest_(SiteRequest.class);
+      ServiceRequest serviceRequest = siteRequest.getServiceRequest();
+      SitePage result = listSitePage.first();
+      String pageTemplateUri = templateUriDisplayPageSitePage(serviceRequest, result);
+      String siteTemplatePath = config.getString(ComputateConfigKeys.TEMPLATE_PATH);
+      Path resourceTemplatePath = Path.of(siteTemplatePath, pageTemplateUri);
+      if(result == null || !Files.exists(resourceTemplatePath)) {
+        String template = Files.readString(Path.of(siteTemplatePath, "%s.htm"), Charset.forName("UTF-8"));
+        String renderedTemplate = jinjava.render(template, ctx.getMap());
+        promise.complete(renderedTemplate);
+      } else if(pageTemplateUri.endsWith(".yaml") || pageTemplateUri.endsWith(".yml")) {
+        String template = siteTemplatePath == null ? Resources.toString(Resources.getResource(resourceTemplatePath.toString()), StandardCharsets.UTF_8) : Files.readString(resourceTemplatePath, Charset.forName("UTF-8"));
+        Map<String, Object> data = new HashMap<>();
+        Yaml yaml = new Yaml();
+        Map<String, Object> mapResult = yaml.load(template);
+        if(mapResult.containsKey("result")) {
+          Map<String, Object> map = (Map<String, Object>)mapResult.get("result");
+          map.forEach((key, value) -> {
+            String val = Optional.ofNullable(value).map(v -> v.toString()).orElse(null);
+            if(val instanceof String) {
+              String rendered = jinjava.render(val, ctx.getMap());
+              data.put(key, rendered);
+            }
+          });
+          map.forEach((key, value) -> {
+            String val = Optional.ofNullable(value).map(v -> v.toString()).orElse(null);
+            if(val instanceof String) {
+              String rendered = jinjava.render(val, ctx.getMap());
+              data.put(key, rendered);
+            }
+          });
+        }
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/article/SitePageGenEditPage.htm")).orElse("en-us/Article.htm");
+        StringBuilder sb = new StringBuilder();
+        sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
+        if(mapResult.containsKey("block")) {
+          Map<String, Object> map = (Map<String, Object>)mapResult.get("block");
+          map.forEach((resultKey, value) -> {
+            if(!"result".equals(resultKey)) {
+              String lineSpace = ((String)value).replaceAll("\\A(\\s*)[\\w\\W]+\\Z", "$1");
+              sb.append(lineSpace).append("{% block ").append(resultKey).append(" -%}\n");
+              sb.append(value);
+              sb.append(lineSpace).append("{% endblock ").append(resultKey).append(" -%}{{''}}\n");
+            }
+          });
+        }
+        String htmTemplate = sb.toString();
+        String renderedTemplate = jinjava.render(htmTemplate, ctx.getMap());
+        promise.complete(renderedTemplate);
+      } else if(pageTemplateUri.endsWith(".md")) {
+        String template = siteTemplatePath == null ? Resources.toString(Resources.getResource(resourceTemplatePath.toString()), StandardCharsets.UTF_8) : Files.readString(resourceTemplatePath, Charset.forName("UTF-8"));
+        String metaPrefixResult = String.format("%s.", i18n.getString(I18n.var_resultat));
+        Map<String, Object> data = new HashMap<>();
+        String body = "";
+        if(template.startsWith("---\n")) {
+          Matcher mMeta = Pattern.compile("---\n([\\w\\W]+?)\n---\n([\\w\\W]+)", Pattern.MULTILINE).matcher(template);
+          if(mMeta.find()) {
+            String meta = mMeta.group(1);
+            body = mMeta.group(2);
+            Yaml yaml = new Yaml();
+            Map<String, Object> map = yaml.load(meta);
+            map.forEach((resultKey, value) -> {
+              if(resultKey.startsWith(metaPrefixResult)) {
+                String key = StringUtils.substringAfter(resultKey, metaPrefixResult);
+                String val = Optional.ofNullable(value).map(v -> v.toString()).orElse(null);
+                if(val instanceof String) {
+                  String rendered = jinjava.render(val, ctx.getMap());
+                  data.put(key, rendered);
+                } else {
+                  data.put(key, val);
+                }
+              }
+            });
+            map.forEach((resultKey, value) -> {
+              if(resultKey.startsWith(metaPrefixResult)) {
+                String key = StringUtils.substringAfter(resultKey, metaPrefixResult);
+                String val = Optional.ofNullable(value).map(v -> v.toString()).orElse(null);
+                if(val instanceof String) {
+                  String rendered = jinjava.render(val, ctx.getMap());
+                  data.put(key, rendered);
+                } else {
+                  data.put(key, val);
+                }
+              }
+            });
+          }
+        }
+        org.commonmark.parser.Parser parser = org.commonmark.parser.Parser.builder().build();
+        org.commonmark.node.Node document = parser.parse(body);
+        org.commonmark.renderer.html.HtmlRenderer renderer = org.commonmark.renderer.html.HtmlRenderer.builder().build();
+        String pageExtends =  Optional.ofNullable((String)data.get("extends")).orElse("en-us/Article.htm");
+        String htmTemplate = "{% extends \"" + pageExtends + "\" %}\n{% block htmBodyMiddleArticle %}\n" + renderer.render(document) + "\n{% endblock htmBodyMiddleArticle %}\n";
+        String renderedTemplate = jinjava.render(htmTemplate, ctx.getMap());
+        promise.complete(renderedTemplate);
+      } else {
+        String template = siteTemplatePath == null ? Resources.toString(Resources.getResource(resourceTemplatePath.toString()), StandardCharsets.UTF_8) : Files.readString(resourceTemplatePath, Charset.forName("UTF-8"));
+        String renderedTemplate = jinjava.render(template, ctx.getMap());
+        promise.complete(renderedTemplate);
+      }
+    } catch(Exception ex) {
+      LOG.error(String.format("templateDisplayPageSitePage failed. "), ex);
+      ExceptionUtils.rethrow(ex);
+    }
+  }
+  public Future<ServiceResponse> response200DisplayPageSitePage(SearchList<SitePage> listSitePage) {
+    Promise<ServiceResponse> promise = Promise.promise();
+    try {
+      SiteRequest siteRequest = listSitePage.getSiteRequest_(SiteRequest.class);
+      SitePagePage page = new SitePagePage();
+      MultiMap requestHeaders = MultiMap.caseInsensitiveMultiMap();
+      siteRequest.setRequestHeaders(requestHeaders);
+
+      page.setSearchListSitePage_(listSitePage);
+      page.setSiteRequest_(siteRequest);
+      page.setServiceRequest(siteRequest.getServiceRequest());
+      page.setWebClient(webClient);
+      page.setVertx(vertx);
+      page.promiseDeepSitePagePage(siteRequest).onSuccess(a -> {
+        try {
+          JsonObject ctx = ConfigKeys.getPageContext(config);
+          ctx.mergeIn(JsonObject.mapFrom(page));
+          Promise<Void> promise1 = Promise.promise();
+          displaypageSitePagePageInit(ctx, page, listSitePage, promise1);
+          promise1.future().onSuccess(b -> {
+            try {
+              Promise<String> promise2 = Promise.promise();
+              templateDisplayPageSitePage(ctx, page, listSitePage, promise2);
+              promise2.future().onSuccess(renderedTemplate -> {
+                try {
+                  Buffer buffer = Buffer.buffer(renderedTemplate);
+                  promise.complete(new ServiceResponse(200, "OK", buffer, requestHeaders));
+                } catch(Throwable ex) {
+                  LOG.error(String.format("response200DisplayPageSitePage failed. "), ex);
+                  promise.fail(ex);
+                }
+              }).onFailure(ex -> {
+                promise.fail(ex);
+              });
+            } catch(Throwable ex) {
+              LOG.error(String.format("response200DisplayPageSitePage failed. "), ex);
+              promise.tryFail(ex);
+            }
+          }).onFailure(ex -> {
+            promise.tryFail(ex);
+          });
+        } catch(Exception ex) {
+          LOG.error(String.format("response200DisplayPageSitePage failed. "), ex);
+          promise.tryFail(ex);
+        }
+      }).onFailure(ex -> {
+        promise.tryFail(ex);
+      });
+    } catch(Exception ex) {
+      LOG.error(String.format("response200DisplayPageSitePage failed. "), ex);
+      promise.tryFail(ex);
+    }
+    return promise.future();
+  }
+  public void responsePivotDisplayPageSitePage(List<SolrResponse.Pivot> pivots, JsonArray pivotArray) {
+    if(pivots != null) {
+      for(SolrResponse.Pivot pivotField : pivots) {
+        String entityIndexed = pivotField.getField();
+        String entityVar = StringUtils.substringBefore(entityIndexed, "_docvalues_");
+        JsonObject pivotJson = new JsonObject();
+        pivotArray.add(pivotJson);
+        pivotJson.put("field", entityVar);
+        pivotJson.put("value", pivotField.getValue());
+        pivotJson.put("count", pivotField.getCount());
+        Collection<SolrResponse.PivotRange> pivotRanges = pivotField.getRanges().values();
+        List<SolrResponse.Pivot> pivotFields2 = pivotField.getPivotList();
+        if(pivotRanges != null) {
+          JsonObject rangeJson = new JsonObject();
+          pivotJson.put("ranges", rangeJson);
+          for(SolrResponse.PivotRange rangeFacet : pivotRanges) {
+            JsonObject rangeFacetJson = new JsonObject();
+            String rangeFacetVar = StringUtils.substringBefore(rangeFacet.getName(), "_docvalues_");
+            rangeJson.put(rangeFacetVar, rangeFacetJson);
+            JsonObject rangeFacetCountsObject = new JsonObject();
+            rangeFacetJson.put("counts", rangeFacetCountsObject);
+            rangeFacet.getCounts().forEach((value, count) -> {
+              rangeFacetCountsObject.put(value, count);
+            });
+          }
+        }
+        if(pivotFields2 != null) {
+          JsonArray pivotArray2 = new JsonArray();
+          pivotJson.put("pivot", pivotArray2);
+          responsePivotDisplayPageSitePage(pivotFields2, pivotArray2);
+        }
+      }
+    }
+  }
+
   // SearchPage //
 
   @Override
@@ -1787,267 +2048,6 @@ public class SitePageEnUSGenApiServiceImpl extends BaseApiServiceImpl implements
           JsonArray pivotArray2 = new JsonArray();
           pivotJson.put("pivot", pivotArray2);
           responsePivotEditPageSitePage(pivotFields2, pivotArray2);
-        }
-      }
-    }
-  }
-
-  // DisplayPage //
-
-  @Override
-  public void displaypageSitePage(ServiceRequest serviceRequest, Handler<AsyncResult<ServiceResponse>> eventHandler) {
-    Boolean classPublicRead = true;
-    user(serviceRequest, SiteRequest.class, SiteUser.class, SiteUser.getClassApiAddress(), "postSiteUserFuture", "patchSiteUserFuture", classPublicRead).onSuccess(siteRequest -> {
-      try {
-        siteRequest.setLang("enUS");
-        searchSitePageList(siteRequest, false, true, false, "GET").onSuccess(listSitePage -> {
-          response200DisplayPageSitePage(listSitePage).onSuccess(response -> {
-            eventHandler.handle(Future.succeededFuture(response));
-            LOG.debug(String.format("displaypageSitePage succeeded. "));
-          }).onFailure(ex -> {
-            LOG.error(String.format("displaypageSitePage failed. "), ex);
-            error(siteRequest, eventHandler, ex);
-          });
-          }).onFailure(ex -> {
-          LOG.error(String.format("displaypageSitePage failed. "), ex);
-          error(siteRequest, eventHandler, ex);
-        });
-      } catch(Exception ex) {
-        LOG.error(String.format("displaypageSitePage failed. "), ex);
-        error(null, eventHandler, ex);
-      }
-    }).onFailure(ex -> {
-      if("Inactive Token".equals(ex.getMessage()) || StringUtils.startsWith(ex.getMessage(), "invalid_grant:")) {
-        try {
-          eventHandler.handle(Future.succeededFuture(new ServiceResponse(302, "Found", null, MultiMap.caseInsensitiveMultiMap().add(HttpHeaders.LOCATION, "/logout?redirect_uri=" + URLEncoder.encode(serviceRequest.getExtra().getString("uri"), "UTF-8")))));
-        } catch(Exception ex2) {
-          LOG.error(String.format("displaypageSitePage failed. ", ex2));
-          error(null, eventHandler, ex2);
-        }
-      } else if(StringUtils.startsWith(ex.getMessage(), "401 UNAUTHORIZED ")) {
-        eventHandler.handle(Future.succeededFuture(
-          new ServiceResponse(401, "UNAUTHORIZED",
-            Buffer.buffer().appendString(
-              new JsonObject()
-                .put("errorCode", "401")
-                .put("errorMessage", "SSO Resource Permission check returned DENY")
-                .encodePrettily()
-              ), MultiMap.caseInsensitiveMultiMap()
-              )
-          ));
-      } else {
-        LOG.error(String.format("displaypageSitePage failed. "), ex);
-        error(null, eventHandler, ex);
-      }
-    });
-  }
-
-  public void displaypageSitePagePageInit(JsonObject ctx, SitePagePage page, SearchList<SitePage> listSitePage, Promise<Void> promise) {
-    String siteBaseUrl = config.getString(ComputateConfigKeys.SITE_BASE_URL);
-
-    ctx.put("enUSUrlSearchPage", String.format("%s%s", siteBaseUrl, "/en-us/search/article"));
-    ctx.put("enUSUrlDisplayPage", Optional.ofNullable(page.getResult()).map(o -> o.getDisplayPage()));
-    ctx.put("enUSUrlPage", Optional.ofNullable(page.getResult()).map(o -> o.getDisplayPage()));
-    ctx.put("enUSUrlEditPage", Optional.ofNullable(page.getResult()).map(o -> o.getEditPage()));
-    ctx.put("enUSUrlUserPage", Optional.ofNullable(page.getResult()).map(o -> o.getUserPage()));
-    ctx.put("enUSUrlDownload", Optional.ofNullable(page.getResult()).map(o -> o.getDownload()));
-
-    promise.complete();
-  }
-
-  public String templateUriDisplayPageSitePage(ServiceRequest serviceRequest, SitePage result) {
-    return String.format("%s.htm", StringUtils.substringBefore(serviceRequest.getExtra().getString("uri").substring(1), "?"));
-  }
-  public void templateDisplayPageSitePage(JsonObject ctx, SitePagePage page, SearchList<SitePage> listSitePage, Promise<String> promise) {
-    try {
-      SiteRequest siteRequest = listSitePage.getSiteRequest_(SiteRequest.class);
-      ServiceRequest serviceRequest = siteRequest.getServiceRequest();
-      SitePage result = listSitePage.first();
-      String pageTemplateUri = templateUriDisplayPageSitePage(serviceRequest, result);
-      String siteTemplatePath = config.getString(ComputateConfigKeys.TEMPLATE_PATH);
-      Path resourceTemplatePath = Path.of(siteTemplatePath, pageTemplateUri);
-      if(result == null || !Files.exists(resourceTemplatePath)) {
-        String template = Files.readString(Path.of(siteTemplatePath, "%s.htm"), Charset.forName("UTF-8"));
-        String renderedTemplate = jinjava.render(template, ctx.getMap());
-        promise.complete(renderedTemplate);
-      } else if(pageTemplateUri.endsWith(".yaml") || pageTemplateUri.endsWith(".yml")) {
-        String template = siteTemplatePath == null ? Resources.toString(Resources.getResource(resourceTemplatePath.toString()), StandardCharsets.UTF_8) : Files.readString(resourceTemplatePath, Charset.forName("UTF-8"));
-        Map<String, Object> data = new HashMap<>();
-        Yaml yaml = new Yaml();
-        Map<String, Object> mapResult = yaml.load(template);
-        if(mapResult.containsKey("result")) {
-          Map<String, Object> map = (Map<String, Object>)mapResult.get("result");
-          map.forEach((key, value) -> {
-            String val = Optional.ofNullable(value).map(v -> v.toString()).orElse(null);
-            if(val instanceof String) {
-              String rendered = jinjava.render(val, ctx.getMap());
-              data.put(key, rendered);
-            }
-          });
-          map.forEach((key, value) -> {
-            String val = Optional.ofNullable(value).map(v -> v.toString()).orElse(null);
-            if(val instanceof String) {
-              String rendered = jinjava.render(val, ctx.getMap());
-              data.put(key, rendered);
-            }
-          });
-        }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/article/SitePageGenEditPage.htm")).orElse("en-us/Article.htm");
-        StringBuilder sb = new StringBuilder();
-        sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
-        if(mapResult.containsKey("block")) {
-          Map<String, Object> map = (Map<String, Object>)mapResult.get("block");
-          map.forEach((resultKey, value) -> {
-            if(!"result".equals(resultKey)) {
-              String lineSpace = ((String)value).replaceAll("\\A(\\s*)[\\w\\W]+\\Z", "$1");
-              sb.append(lineSpace).append("{% block ").append(resultKey).append(" -%}\n");
-              sb.append(value);
-              sb.append(lineSpace).append("{% endblock ").append(resultKey).append(" -%}{{''}}\n");
-            }
-          });
-        }
-        String htmTemplate = sb.toString();
-        String renderedTemplate = jinjava.render(htmTemplate, ctx.getMap());
-        promise.complete(renderedTemplate);
-      } else if(pageTemplateUri.endsWith(".md")) {
-        String template = siteTemplatePath == null ? Resources.toString(Resources.getResource(resourceTemplatePath.toString()), StandardCharsets.UTF_8) : Files.readString(resourceTemplatePath, Charset.forName("UTF-8"));
-        String metaPrefixResult = String.format("%s.", i18n.getString(I18n.var_resultat));
-        Map<String, Object> data = new HashMap<>();
-        String body = "";
-        if(template.startsWith("---\n")) {
-          Matcher mMeta = Pattern.compile("---\n([\\w\\W]+?)\n---\n([\\w\\W]+)", Pattern.MULTILINE).matcher(template);
-          if(mMeta.find()) {
-            String meta = mMeta.group(1);
-            body = mMeta.group(2);
-            Yaml yaml = new Yaml();
-            Map<String, Object> map = yaml.load(meta);
-            map.forEach((resultKey, value) -> {
-              if(resultKey.startsWith(metaPrefixResult)) {
-                String key = StringUtils.substringAfter(resultKey, metaPrefixResult);
-                String val = Optional.ofNullable(value).map(v -> v.toString()).orElse(null);
-                if(val instanceof String) {
-                  String rendered = jinjava.render(val, ctx.getMap());
-                  data.put(key, rendered);
-                } else {
-                  data.put(key, val);
-                }
-              }
-            });
-            map.forEach((resultKey, value) -> {
-              if(resultKey.startsWith(metaPrefixResult)) {
-                String key = StringUtils.substringAfter(resultKey, metaPrefixResult);
-                String val = Optional.ofNullable(value).map(v -> v.toString()).orElse(null);
-                if(val instanceof String) {
-                  String rendered = jinjava.render(val, ctx.getMap());
-                  data.put(key, rendered);
-                } else {
-                  data.put(key, val);
-                }
-              }
-            });
-          }
-        }
-        org.commonmark.parser.Parser parser = org.commonmark.parser.Parser.builder().build();
-        org.commonmark.node.Node document = parser.parse(body);
-        org.commonmark.renderer.html.HtmlRenderer renderer = org.commonmark.renderer.html.HtmlRenderer.builder().build();
-        String pageExtends =  Optional.ofNullable((String)data.get("extends")).orElse("en-us/Article.htm");
-        String htmTemplate = "{% extends \"" + pageExtends + "\" %}\n{% block htmBodyMiddleArticle %}\n" + renderer.render(document) + "\n{% endblock htmBodyMiddleArticle %}\n";
-        String renderedTemplate = jinjava.render(htmTemplate, ctx.getMap());
-        promise.complete(renderedTemplate);
-      } else {
-        String template = siteTemplatePath == null ? Resources.toString(Resources.getResource(resourceTemplatePath.toString()), StandardCharsets.UTF_8) : Files.readString(resourceTemplatePath, Charset.forName("UTF-8"));
-        String renderedTemplate = jinjava.render(template, ctx.getMap());
-        promise.complete(renderedTemplate);
-      }
-    } catch(Exception ex) {
-      LOG.error(String.format("templateDisplayPageSitePage failed. "), ex);
-      ExceptionUtils.rethrow(ex);
-    }
-  }
-  public Future<ServiceResponse> response200DisplayPageSitePage(SearchList<SitePage> listSitePage) {
-    Promise<ServiceResponse> promise = Promise.promise();
-    try {
-      SiteRequest siteRequest = listSitePage.getSiteRequest_(SiteRequest.class);
-      SitePagePage page = new SitePagePage();
-      MultiMap requestHeaders = MultiMap.caseInsensitiveMultiMap();
-      siteRequest.setRequestHeaders(requestHeaders);
-
-      page.setSearchListSitePage_(listSitePage);
-      page.setSiteRequest_(siteRequest);
-      page.setServiceRequest(siteRequest.getServiceRequest());
-      page.setWebClient(webClient);
-      page.setVertx(vertx);
-      page.promiseDeepSitePagePage(siteRequest).onSuccess(a -> {
-        try {
-          JsonObject ctx = ConfigKeys.getPageContext(config);
-          ctx.mergeIn(JsonObject.mapFrom(page));
-          Promise<Void> promise1 = Promise.promise();
-          displaypageSitePagePageInit(ctx, page, listSitePage, promise1);
-          promise1.future().onSuccess(b -> {
-            try {
-              Promise<String> promise2 = Promise.promise();
-              templateDisplayPageSitePage(ctx, page, listSitePage, promise2);
-              promise2.future().onSuccess(renderedTemplate -> {
-                try {
-                  Buffer buffer = Buffer.buffer(renderedTemplate);
-                  promise.complete(new ServiceResponse(200, "OK", buffer, requestHeaders));
-                } catch(Throwable ex) {
-                  LOG.error(String.format("response200DisplayPageSitePage failed. "), ex);
-                  promise.fail(ex);
-                }
-              }).onFailure(ex -> {
-                promise.fail(ex);
-              });
-            } catch(Throwable ex) {
-              LOG.error(String.format("response200DisplayPageSitePage failed. "), ex);
-              promise.tryFail(ex);
-            }
-          }).onFailure(ex -> {
-            promise.tryFail(ex);
-          });
-        } catch(Exception ex) {
-          LOG.error(String.format("response200DisplayPageSitePage failed. "), ex);
-          promise.tryFail(ex);
-        }
-      }).onFailure(ex -> {
-        promise.tryFail(ex);
-      });
-    } catch(Exception ex) {
-      LOG.error(String.format("response200DisplayPageSitePage failed. "), ex);
-      promise.tryFail(ex);
-    }
-    return promise.future();
-  }
-  public void responsePivotDisplayPageSitePage(List<SolrResponse.Pivot> pivots, JsonArray pivotArray) {
-    if(pivots != null) {
-      for(SolrResponse.Pivot pivotField : pivots) {
-        String entityIndexed = pivotField.getField();
-        String entityVar = StringUtils.substringBefore(entityIndexed, "_docvalues_");
-        JsonObject pivotJson = new JsonObject();
-        pivotArray.add(pivotJson);
-        pivotJson.put("field", entityVar);
-        pivotJson.put("value", pivotField.getValue());
-        pivotJson.put("count", pivotField.getCount());
-        Collection<SolrResponse.PivotRange> pivotRanges = pivotField.getRanges().values();
-        List<SolrResponse.Pivot> pivotFields2 = pivotField.getPivotList();
-        if(pivotRanges != null) {
-          JsonObject rangeJson = new JsonObject();
-          pivotJson.put("ranges", rangeJson);
-          for(SolrResponse.PivotRange rangeFacet : pivotRanges) {
-            JsonObject rangeFacetJson = new JsonObject();
-            String rangeFacetVar = StringUtils.substringBefore(rangeFacet.getName(), "_docvalues_");
-            rangeJson.put(rangeFacetVar, rangeFacetJson);
-            JsonObject rangeFacetCountsObject = new JsonObject();
-            rangeFacetJson.put("counts", rangeFacetCountsObject);
-            rangeFacet.getCounts().forEach((value, count) -> {
-              rangeFacetCountsObject.put(value, count);
-            });
-          }
-        }
-        if(pivotFields2 != null) {
-          JsonArray pivotArray2 = new JsonArray();
-          pivotJson.put("pivot", pivotArray2);
-          responsePivotDisplayPageSitePage(pivotFields2, pivotArray2);
         }
       }
     }
@@ -2706,6 +2706,7 @@ public class SitePageEnUSGenApiServiceImpl extends BaseApiServiceImpl implements
       SitePage o = new SitePage();
       o.setSiteRequest_((SiteRequest)siteRequest);
 
+      o.persistForClass(SitePage.VAR_displayPageTemplateUri, SitePage.staticSetDisplayPageTemplateUri(siteRequest2, (String)result.get(SitePage.VAR_displayPageTemplateUri)));
       o.persistForClass(SitePage.VAR_courseNum, SitePage.staticSetCourseNum(siteRequest2, (String)result.get(SitePage.VAR_courseNum)));
       o.persistForClass(SitePage.VAR_lessonNum, SitePage.staticSetLessonNum(siteRequest2, (String)result.get(SitePage.VAR_lessonNum)));
       o.persistForClass(SitePage.VAR_name, SitePage.staticSetName(siteRequest2, (String)result.get(SitePage.VAR_name)));
@@ -2730,6 +2731,9 @@ public class SitePageEnUSGenApiServiceImpl extends BaseApiServiceImpl implements
       o.persistForClass(SitePage.VAR_userPage, SitePage.staticSetUserPage(siteRequest2, (String)result.get(SitePage.VAR_userPage)));
       o.persistForClass(SitePage.VAR_download, SitePage.staticSetDownload(siteRequest2, (String)result.get(SitePage.VAR_download)));
       o.persistForClass(SitePage.VAR_solrId, SitePage.staticSetSolrId(siteRequest2, (String)result.get(SitePage.VAR_solrId)));
+      if(templatePath.startsWith(String.format("%s%s", config.getString(ComputateConfigKeys.TEMPLATE_PATH), "/en-us/view/article/"))) {
+        o.persistForClass(SitePage.VAR_displayPageTemplateUri, SitePage.staticSetDisplayPageTemplateUri(siteRequest2, StringUtils.substringAfter(templatePath, config.getString(ComputateConfigKeys.TEMPLATE_PATH))));
+      }
 
       o.promiseDeepForClass((SiteRequest)siteRequest).onSuccess(o2 -> {
         try {

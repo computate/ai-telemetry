@@ -905,18 +905,19 @@ public abstract class ClusterRequestGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestClusterRequest() {
+  public void apiRequestClusterRequest(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof ClusterRequest) {
       ClusterRequest original = (ClusterRequest)o;
-      if(!Objects.equals(name, original.getName()))
-        apiRequest.addVars("name");
-      if(!Objects.equals(clusterTemplateTitle, original.getClusterTemplateTitle()))
-        apiRequest.addVars("clusterTemplateTitle");
-      if(!Objects.equals(userId, original.getUserId()))
-        apiRequest.addVars("userId");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(name, original.getName()) || jsonObject.containsKey(ClusterRequest.varJson(ClusterRequest.VAR_name, patch)) && jsonObject.getValue(ClusterRequest.varJson(ClusterRequest.VAR_name, patch)) == null)
+        apiRequest.addVars(ClusterRequest.VAR_name);
+      if(!Objects.equals(clusterTemplateTitle, original.getClusterTemplateTitle()) || jsonObject.containsKey(ClusterRequest.varJson(ClusterRequest.VAR_clusterTemplateTitle, patch)) && jsonObject.getValue(ClusterRequest.varJson(ClusterRequest.VAR_clusterTemplateTitle, patch)) == null)
+        apiRequest.addVars(ClusterRequest.VAR_clusterTemplateTitle);
+      if(!Objects.equals(userId, original.getUserId()) || jsonObject.containsKey(ClusterRequest.varJson(ClusterRequest.VAR_userId, patch)) && jsonObject.getValue(ClusterRequest.varJson(ClusterRequest.VAR_userId, patch)) == null)
+        apiRequest.addVars(ClusterRequest.VAR_userId);
+      super.apiRequestBaseModel(patch);
     }
   }
 

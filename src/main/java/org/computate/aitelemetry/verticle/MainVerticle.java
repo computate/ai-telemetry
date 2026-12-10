@@ -117,12 +117,12 @@ import org.computate.aitelemetry.result.BaseResult;
 import org.computate.aitelemetry.timezone.TimeZoneEnUSGenApiService;
 import org.computate.aitelemetry.timezone.TimeZoneEnUSApiServiceImpl;
 import org.computate.aitelemetry.timezone.TimeZone;
-import org.computate.aitelemetry.model.MapModelEnUSGenApiService;
-import org.computate.aitelemetry.model.MapModelEnUSApiServiceImpl;
-import org.computate.aitelemetry.model.MapModel;
 import org.computate.aitelemetry.model.developer.aitelemetry.AiTelemetryDeveloperEnUSGenApiService;
 import org.computate.aitelemetry.model.developer.aitelemetry.AiTelemetryDeveloperEnUSApiServiceImpl;
 import org.computate.aitelemetry.model.developer.aitelemetry.AiTelemetryDeveloper;
+import org.computate.aitelemetry.model.MapModelEnUSGenApiService;
+import org.computate.aitelemetry.model.MapModelEnUSApiServiceImpl;
+import org.computate.aitelemetry.model.MapModel;
 import org.computate.aitelemetry.page.SitePageEnUSGenApiService;
 import org.computate.aitelemetry.page.SitePageEnUSApiServiceImpl;
 import org.computate.aitelemetry.page.SitePage;
@@ -297,13 +297,13 @@ public class MainVerticle extends MainVerticleGen<AbstractVerticle> {
       ConfigStoreOptions configOptions = new ConfigStoreOptions().setType("json").setConfig(config);
       ConfigRetrieverOptions retrieverOptions = new ConfigRetrieverOptions();
       retrieverOptions.addStore(configOptions);
-      Boolean enableZookeeperCluster = Boolean.valueOf(config.getString(ConfigKeys.ENABLE_ZOOKEEPER_CLUSTER));
       VertxOptions vertxOptions = new VertxOptions();
       EventBusOptions eventBusOptions = new EventBusOptions();
       ClusterManager clusterManager = null;
 
       ConfigStoreOptions storeEnv = new ConfigStoreOptions().setType("env");
       retrieverOptions.addStore(storeEnv);
+      Boolean enableZookeeperCluster = Optional.ofNullable(System.getenv(ConfigKeys.ENABLE_ZOOKEEPER_CLUSTER)).map(s -> Boolean.parseBoolean(s)).orElse(Boolean.valueOf(config.getString(ConfigKeys.ENABLE_ZOOKEEPER_CLUSTER)));
 
       if(enableZookeeperCluster) {
         JsonObject zkConfig = new JsonObject();
@@ -598,7 +598,6 @@ public class MainVerticle extends MainVerticleGen<AbstractVerticle> {
     }
     return promise.future();
   }
-
   /**
    * Description: Add Keycloak authorization resources, policies, and permissions for a data model. 
    * Val.Fail.enUS: Adding Keycloak authorization resources, policies, and permissions failed. 
@@ -618,14 +617,14 @@ public class MainVerticle extends MainVerticleGen<AbstractVerticle> {
       apiTimeZone.setVertx(vertx);
       apiTimeZone.setConfig(config);
       apiTimeZone.setWebClient(webClient);
-      MapModelEnUSApiServiceImpl apiMapModel = new MapModelEnUSApiServiceImpl();
-      apiMapModel.setVertx(vertx);
-      apiMapModel.setConfig(config);
-      apiMapModel.setWebClient(webClient);
       AiTelemetryDeveloperEnUSApiServiceImpl apiAiTelemetryDeveloper = new AiTelemetryDeveloperEnUSApiServiceImpl();
       apiAiTelemetryDeveloper.setVertx(vertx);
       apiAiTelemetryDeveloper.setConfig(config);
       apiAiTelemetryDeveloper.setWebClient(webClient);
+      MapModelEnUSApiServiceImpl apiMapModel = new MapModelEnUSApiServiceImpl();
+      apiMapModel.setVertx(vertx);
+      apiMapModel.setConfig(config);
+      apiMapModel.setWebClient(webClient);
       SitePageEnUSApiServiceImpl apiSitePage = new SitePageEnUSApiServiceImpl();
       apiSitePage.setVertx(vertx);
       apiSitePage.setConfig(config);
@@ -698,12 +697,12 @@ public class MainVerticle extends MainVerticleGen<AbstractVerticle> {
           apiSiteUser.createAuthorizationScopes(adminToken, realmName, clientId, clientUuid, defaultScopes).onSuccess(authorizationScopeResponse -> {
               apiTimeZone.authorizeGroupData(adminToken, realmName, clientId, clientUuid, TimeZone.CLASS_AUTH_RESOURCE, "SuperAdmin", new String[] { "POST", "PATCH", "GET", "DELETE", "SuperAdmin" }, defaultScopes)
                   .onSuccess(q2 -> {
-                apiMapModel.authorizeGroupData(adminToken, realmName, clientId, clientUuid, MapModel.CLASS_AUTH_RESOURCE, "MapModelViewer", new String[] { "GET" }, defaultScopes)
-                    .compose(q3 -> apiMapModel.authorizeGroupData(adminToken, realmName, clientId, clientUuid, MapModel.CLASS_AUTH_RESOURCE, "Admin", new String[] { "GET" }, defaultScopes))
+                apiAiTelemetryDeveloper.authorizeGroupData(adminToken, realmName, clientId, clientUuid, AiTelemetryDeveloper.CLASS_AUTH_RESOURCE, "COMPANYPRODUCT-ai-telemetry-developer-GET", new String[] { "GET" }, defaultScopes)
+                    .compose(q3 -> apiAiTelemetryDeveloper.authorizeGroupData(adminToken, realmName, clientId, clientUuid, AiTelemetryDeveloper.CLASS_AUTH_RESOURCE, "Admin", new String[] { "POST", "PATCH", "GET", "DELETE", "Admin" }, defaultScopes))
+                    .compose(q3 -> apiAiTelemetryDeveloper.authorizeGroupData(adminToken, realmName, clientId, clientUuid, AiTelemetryDeveloper.CLASS_AUTH_RESOURCE, "SuperAdmin", new String[] { "POST", "PATCH", "GET", "DELETE", "SuperAdmin" }, defaultScopes))
                     .onSuccess(q3 -> {
-                  apiAiTelemetryDeveloper.authorizeGroupData(adminToken, realmName, clientId, clientUuid, AiTelemetryDeveloper.CLASS_AUTH_RESOURCE, "COMPANYPRODUCT-ai-telemetry-developer-GET", new String[] { "GET" }, defaultScopes)
-                      .compose(q4 -> apiAiTelemetryDeveloper.authorizeGroupData(adminToken, realmName, clientId, clientUuid, AiTelemetryDeveloper.CLASS_AUTH_RESOURCE, "Admin", new String[] { "POST", "PATCH", "GET", "DELETE", "Admin" }, defaultScopes))
-                      .compose(q4 -> apiAiTelemetryDeveloper.authorizeGroupData(adminToken, realmName, clientId, clientUuid, AiTelemetryDeveloper.CLASS_AUTH_RESOURCE, "SuperAdmin", new String[] { "POST", "PATCH", "GET", "DELETE", "SuperAdmin" }, defaultScopes))
+                  apiMapModel.authorizeGroupData(adminToken, realmName, clientId, clientUuid, MapModel.CLASS_AUTH_RESOURCE, "MapModelViewer", new String[] { "GET" }, defaultScopes)
+                      .compose(q4 -> apiMapModel.authorizeGroupData(adminToken, realmName, clientId, clientUuid, MapModel.CLASS_AUTH_RESOURCE, "Admin", new String[] { "GET" }, defaultScopes))
                       .onSuccess(q4 -> {
                     apiSitePage.authorizeGroupData(adminToken, realmName, clientId, clientUuid, SitePage.CLASS_AUTH_RESOURCE, "Admin", new String[] { "POST", "PATCH", "GET", "DELETE", "Admin" }, defaultScopes)
                         .compose(q5 -> apiSitePage.authorizeGroupData(adminToken, realmName, clientId, clientUuid, SitePage.CLASS_AUTH_RESOURCE, "SuperAdmin", new String[] { "POST", "PATCH", "GET", "DELETE", "SuperAdmin" }, defaultScopes))
@@ -793,7 +792,6 @@ public class MainVerticle extends MainVerticleGen<AbstractVerticle> {
     }
     return promise.future();
   }
-
   /**
    * Configure shared database connections across the cluster for massive scaling of the application. 
    * Return a promise that configures a shared database client connection. 
@@ -1147,7 +1145,6 @@ public class MainVerticle extends MainVerticleGen<AbstractVerticle> {
 
     return promise.future();
   }
-
   /**
    * Configure the connection to the auth server and setup the routes based on the OpenAPI definition. 
    * Setup a callback route when returning from the auth server after successful authentication. 
@@ -1199,7 +1196,6 @@ public class MainVerticle extends MainVerticleGen<AbstractVerticle> {
     }
     return promise.future();
   }
-
   /**
    * Configure the connection to the auth server and setup the routes based on the OpenAPI definition. 
    * Setup a callback route when returning from the auth server after successful authentication. 
@@ -1232,7 +1228,6 @@ public class MainVerticle extends MainVerticleGen<AbstractVerticle> {
       Future.all(futures).onSuccess(a -> {
         oauth2AuthenticationProvider = authProviders.get(authProviders.keySet().toArray()[0]);
         authorizationProvider = KeycloakAuthorization.create();
-    
         sessionStore = ClusteredSessionStore.create(vertx, String.format("%s.sessionmap", config().getString(ConfigKeys.SITE_NAME)));
         sessionHandler = SessionHandler.create(sessionStore);
         sessionHandler.setCookieHttpOnlyFlag(true);
@@ -1319,7 +1314,6 @@ public class MainVerticle extends MainVerticleGen<AbstractVerticle> {
                 .end("Redirecting to " + redirectUri + ".");
           });
           routerBuilder.operation("logout").handler(c -> {});
-  
           rootRouter = Router.router(vertx);
 
           String staticPath = config().getString(ConfigKeys.STATIC_PATH);
@@ -1343,6 +1337,7 @@ public class MainVerticle extends MainVerticleGen<AbstractVerticle> {
         LOG.error("Could not configure the auth server and API.", ex);
         promise.fail(ex);
       });
+    
     } catch (Exception ex) {
       LOG.error("Could not configure the auth server and API.", ex);
       promise.fail(ex);
@@ -1453,13 +1448,13 @@ public class MainVerticle extends MainVerticleGen<AbstractVerticle> {
       initializeApiService(apiTimeZone);
       registerApiService(TimeZoneEnUSGenApiService.class, apiTimeZone, TimeZone.getClassApiAddress());
 
-      MapModelEnUSApiServiceImpl apiMapModel = new MapModelEnUSApiServiceImpl();
-      initializeApiService(apiMapModel);
-      registerApiService(MapModelEnUSGenApiService.class, apiMapModel, MapModel.getClassApiAddress());
-
       AiTelemetryDeveloperEnUSApiServiceImpl apiAiTelemetryDeveloper = new AiTelemetryDeveloperEnUSApiServiceImpl();
       initializeApiService(apiAiTelemetryDeveloper);
       registerApiService(AiTelemetryDeveloperEnUSGenApiService.class, apiAiTelemetryDeveloper, AiTelemetryDeveloper.getClassApiAddress());
+
+      MapModelEnUSApiServiceImpl apiMapModel = new MapModelEnUSApiServiceImpl();
+      initializeApiService(apiMapModel);
+      registerApiService(MapModelEnUSGenApiService.class, apiMapModel, MapModel.getClassApiAddress());
 
       SitePageEnUSApiServiceImpl apiSitePage = new SitePageEnUSApiServiceImpl();
       initializeApiService(apiSitePage);
@@ -1638,11 +1633,9 @@ public class MainVerticle extends MainVerticleGen<AbstractVerticle> {
           handler.fail(ex);
         });
       });
-
-      SiteUserEnUSApiServiceImpl apiSiteUser = new SiteUserEnUSApiServiceImpl();
+            SiteUserEnUSApiServiceImpl apiSiteUser = new SiteUserEnUSApiServiceImpl();
       initializeApiService(apiSiteUser);
       SiteRoutes.routes(vertx, rootRouter, oauth2AuthenticationProvider, oauth2AuthHandler, config(), webClient, jinjava, apiSiteUser);
-
       LOG.info("The UI was configured properly.");
       promise.complete();
     } catch(Exception ex) {

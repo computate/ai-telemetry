@@ -1,8 +1,8 @@
 package org.computate.aitelemetry.page;
 
 import org.computate.aitelemetry.page.SitePage;
-import java.lang.Boolean;
 import java.lang.String;
+import java.lang.Boolean;
 import java.lang.Integer;
 import org.computate.vertx.search.list.SearchList;
 import io.vertx.core.json.JsonArray;

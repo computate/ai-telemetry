@@ -1215,24 +1215,25 @@ public abstract class HubGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestHub() {
+  public void apiRequestHub(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof Hub) {
       Hub original = (Hub)o;
-      if(!Objects.equals(hubName, original.getHubName()))
-        apiRequest.addVars("hubName");
-      if(!Objects.equals(hubId, original.getHubId()))
-        apiRequest.addVars("hubId");
-      if(!Objects.equals(hubResource, original.getHubResource()))
-        apiRequest.addVars("hubResource");
-      if(!Objects.equals(pageId, original.getPageId()))
-        apiRequest.addVars("pageId");
-      if(!Objects.equals(description, original.getDescription()))
-        apiRequest.addVars("description");
-      if(!Objects.equals(localClusterName, original.getLocalClusterName()))
-        apiRequest.addVars("localClusterName");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(hubName, original.getHubName()) || jsonObject.containsKey(Hub.varJson(Hub.VAR_hubName, patch)) && jsonObject.getValue(Hub.varJson(Hub.VAR_hubName, patch)) == null)
+        apiRequest.addVars(Hub.VAR_hubName);
+      if(!Objects.equals(hubId, original.getHubId()) || jsonObject.containsKey(Hub.varJson(Hub.VAR_hubId, patch)) && jsonObject.getValue(Hub.varJson(Hub.VAR_hubId, patch)) == null)
+        apiRequest.addVars(Hub.VAR_hubId);
+      if(!Objects.equals(hubResource, original.getHubResource()) || jsonObject.containsKey(Hub.varJson(Hub.VAR_hubResource, patch)) && jsonObject.getValue(Hub.varJson(Hub.VAR_hubResource, patch)) == null)
+        apiRequest.addVars(Hub.VAR_hubResource);
+      if(!Objects.equals(pageId, original.getPageId()) || jsonObject.containsKey(Hub.varJson(Hub.VAR_pageId, patch)) && jsonObject.getValue(Hub.varJson(Hub.VAR_pageId, patch)) == null)
+        apiRequest.addVars(Hub.VAR_pageId);
+      if(!Objects.equals(description, original.getDescription()) || jsonObject.containsKey(Hub.varJson(Hub.VAR_description, patch)) && jsonObject.getValue(Hub.varJson(Hub.VAR_description, patch)) == null)
+        apiRequest.addVars(Hub.VAR_description);
+      if(!Objects.equals(localClusterName, original.getLocalClusterName()) || jsonObject.containsKey(Hub.varJson(Hub.VAR_localClusterName, patch)) && jsonObject.getValue(Hub.varJson(Hub.VAR_localClusterName, patch)) == null)
+        apiRequest.addVars(Hub.VAR_localClusterName);
+      super.apiRequestBaseModel(patch);
     }
   }
 

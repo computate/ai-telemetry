@@ -57,6 +57,8 @@ import io.vertx.core.json.JsonObject;
  *   POST:
  *   PUTImport:
  *   DELETE:
+ *   DisplayPage:
+ *     VarTemplateUri: displayPageTemplateUri
  * 
  * AuthGroup:
  *   Admin:
@@ -73,6 +75,16 @@ import io.vertx.core.json.JsonObject;
  *     SuperAdmin:
  */
 public class SitePage extends SitePageGen<BaseResult> {
+
+  /**
+   * {@inheritDoc}
+   * DocValues: true
+   * Persist: true
+   * DisplayName: display page template URI
+   * Description: The relative path in the static content to the page template for this display page. 
+   */
+  protected void _displayPageTemplateUri(Wrap<String> w) {
+  }
 
   /**
    * {@inheritDoc}
@@ -181,6 +193,7 @@ public class SitePage extends SitePageGen<BaseResult> {
    * Description: The name of this page. 
    * HtmColumn: 1
    * VarName: true
+   * LinkVar: displayPage
    */
   protected void _name(Wrap<String> w) {
   }

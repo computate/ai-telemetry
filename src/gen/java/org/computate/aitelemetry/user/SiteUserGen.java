@@ -792,7 +792,7 @@ public abstract class SiteUserGen<DEV> extends BaseModel {
     this.seeArchived = SiteUser.staticSetSeeArchived(siteRequest_, o);
   }
   public static Boolean staticSetSeeArchived(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected SiteUser seeArchivedInit() {
     Wrap<Boolean> seeArchivedWrap = new Wrap<Boolean>().var("seeArchived");
@@ -1869,38 +1869,39 @@ public abstract class SiteUserGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestSiteUser() {
+  public void apiRequestSiteUser(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof SiteUser) {
       SiteUser original = (SiteUser)o;
-      if(!Objects.equals(userKeys, original.getUserKeys()))
-        apiRequest.addVars("userKeys");
-      if(!Objects.equals(userId, original.getUserId()))
-        apiRequest.addVars("userId");
-      if(!Objects.equals(userName, original.getUserName()))
-        apiRequest.addVars("userName");
-      if(!Objects.equals(userEmail, original.getUserEmail()))
-        apiRequest.addVars("userEmail");
-      if(!Objects.equals(userFirstName, original.getUserFirstName()))
-        apiRequest.addVars("userFirstName");
-      if(!Objects.equals(userLastName, original.getUserLastName()))
-        apiRequest.addVars("userLastName");
-      if(!Objects.equals(userFullName, original.getUserFullName()))
-        apiRequest.addVars("userFullName");
-      if(!Objects.equals(userProfileUrl, original.getUserProfileUrl()))
-        apiRequest.addVars("userProfileUrl");
-      if(!Objects.equals(seeArchived, original.getSeeArchived()))
-        apiRequest.addVars("seeArchived");
-      if(!Objects.equals(displayName, original.getDisplayName()))
-        apiRequest.addVars("displayName");
-      if(!Objects.equals(siteFontSize, original.getSiteFontSize()))
-        apiRequest.addVars("siteFontSize");
-      if(!Objects.equals(siteTheme, original.getSiteTheme()))
-        apiRequest.addVars("siteTheme");
-      if(!Objects.equals(customerProfileId, original.getCustomerProfileId()))
-        apiRequest.addVars("customerProfileId");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(userKeys, original.getUserKeys()) || jsonObject.containsKey(SiteUser.varJson(SiteUser.VAR_userKeys, patch)) && jsonObject.getValue(SiteUser.varJson(SiteUser.VAR_userKeys, patch)) == null)
+        apiRequest.addVars(SiteUser.VAR_userKeys);
+      if(!Objects.equals(userId, original.getUserId()) || jsonObject.containsKey(SiteUser.varJson(SiteUser.VAR_userId, patch)) && jsonObject.getValue(SiteUser.varJson(SiteUser.VAR_userId, patch)) == null)
+        apiRequest.addVars(SiteUser.VAR_userId);
+      if(!Objects.equals(userName, original.getUserName()) || jsonObject.containsKey(SiteUser.varJson(SiteUser.VAR_userName, patch)) && jsonObject.getValue(SiteUser.varJson(SiteUser.VAR_userName, patch)) == null)
+        apiRequest.addVars(SiteUser.VAR_userName);
+      if(!Objects.equals(userEmail, original.getUserEmail()) || jsonObject.containsKey(SiteUser.varJson(SiteUser.VAR_userEmail, patch)) && jsonObject.getValue(SiteUser.varJson(SiteUser.VAR_userEmail, patch)) == null)
+        apiRequest.addVars(SiteUser.VAR_userEmail);
+      if(!Objects.equals(userFirstName, original.getUserFirstName()) || jsonObject.containsKey(SiteUser.varJson(SiteUser.VAR_userFirstName, patch)) && jsonObject.getValue(SiteUser.varJson(SiteUser.VAR_userFirstName, patch)) == null)
+        apiRequest.addVars(SiteUser.VAR_userFirstName);
+      if(!Objects.equals(userLastName, original.getUserLastName()) || jsonObject.containsKey(SiteUser.varJson(SiteUser.VAR_userLastName, patch)) && jsonObject.getValue(SiteUser.varJson(SiteUser.VAR_userLastName, patch)) == null)
+        apiRequest.addVars(SiteUser.VAR_userLastName);
+      if(!Objects.equals(userFullName, original.getUserFullName()) || jsonObject.containsKey(SiteUser.varJson(SiteUser.VAR_userFullName, patch)) && jsonObject.getValue(SiteUser.varJson(SiteUser.VAR_userFullName, patch)) == null)
+        apiRequest.addVars(SiteUser.VAR_userFullName);
+      if(!Objects.equals(userProfileUrl, original.getUserProfileUrl()) || jsonObject.containsKey(SiteUser.varJson(SiteUser.VAR_userProfileUrl, patch)) && jsonObject.getValue(SiteUser.varJson(SiteUser.VAR_userProfileUrl, patch)) == null)
+        apiRequest.addVars(SiteUser.VAR_userProfileUrl);
+      if(!Objects.equals(seeArchived, original.getSeeArchived()) || jsonObject.containsKey(SiteUser.varJson(SiteUser.VAR_seeArchived, patch)) && jsonObject.getValue(SiteUser.varJson(SiteUser.VAR_seeArchived, patch)) == null)
+        apiRequest.addVars(SiteUser.VAR_seeArchived);
+      if(!Objects.equals(displayName, original.getDisplayName()) || jsonObject.containsKey(SiteUser.varJson(SiteUser.VAR_displayName, patch)) && jsonObject.getValue(SiteUser.varJson(SiteUser.VAR_displayName, patch)) == null)
+        apiRequest.addVars(SiteUser.VAR_displayName);
+      if(!Objects.equals(siteFontSize, original.getSiteFontSize()) || jsonObject.containsKey(SiteUser.varJson(SiteUser.VAR_siteFontSize, patch)) && jsonObject.getValue(SiteUser.varJson(SiteUser.VAR_siteFontSize, patch)) == null)
+        apiRequest.addVars(SiteUser.VAR_siteFontSize);
+      if(!Objects.equals(siteTheme, original.getSiteTheme()) || jsonObject.containsKey(SiteUser.varJson(SiteUser.VAR_siteTheme, patch)) && jsonObject.getValue(SiteUser.varJson(SiteUser.VAR_siteTheme, patch)) == null)
+        apiRequest.addVars(SiteUser.VAR_siteTheme);
+      if(!Objects.equals(customerProfileId, original.getCustomerProfileId()) || jsonObject.containsKey(SiteUser.varJson(SiteUser.VAR_customerProfileId, patch)) && jsonObject.getValue(SiteUser.varJson(SiteUser.VAR_customerProfileId, patch)) == null)
+        apiRequest.addVars(SiteUser.VAR_customerProfileId);
+      super.apiRequestBaseModel(patch);
     }
   }
 

@@ -1100,7 +1100,7 @@ public abstract class BareMetalOrderGen<DEV> extends BaseModel {
     this.floatingIp = BareMetalOrder.staticSetFloatingIp(siteRequest_, o);
   }
   public static Boolean staticSetFloatingIp(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected BareMetalOrder floatingIpInit() {
     Wrap<Boolean> floatingIpWrap = new Wrap<Boolean>().var("floatingIp");
@@ -2024,38 +2024,39 @@ public abstract class BareMetalOrderGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestBareMetalOrder() {
+  public void apiRequestBareMetalOrder(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof BareMetalOrder) {
       BareMetalOrder original = (BareMetalOrder)o;
-      if(!Objects.equals(description, original.getDescription()))
-        apiRequest.addVars("description");
-      if(!Objects.equals(networkId, original.getNetworkId()))
-        apiRequest.addVars("networkId");
-      if(!Objects.equals(networkName, original.getNetworkName()))
-        apiRequest.addVars("networkName");
-      if(!Objects.equals(numberOfFc430, original.getNumberOfFc430()))
-        apiRequest.addVars("numberOfFc430");
-      if(!Objects.equals(numberOfFc830, original.getNumberOfFc830()))
-        apiRequest.addVars("numberOfFc830");
-      if(!Objects.equals(numberOfR730xd, original.getNumberOfR730xd()))
-        apiRequest.addVars("numberOfR730xd");
-      if(!Objects.equals(numberOfWhiteboxFlax1, original.getNumberOfWhiteboxFlax1()))
-        apiRequest.addVars("numberOfWhiteboxFlax1");
-      if(!Objects.equals(numberOfLenovoSd650nv2A100, original.getNumberOfLenovoSd650nv2A100()))
-        apiRequest.addVars("numberOfLenovoSd650nv2A100");
-      if(!Objects.equals(numberOfLenovoSd665nv3H100, original.getNumberOfLenovoSd665nv3H100()))
-        apiRequest.addVars("numberOfLenovoSd665nv3H100");
-      if(!Objects.equals(image, original.getImage()))
-        apiRequest.addVars("image");
-      if(!Objects.equals(sshPublicKey, original.getSshPublicKey()))
-        apiRequest.addVars("sshPublicKey");
-      if(!Objects.equals(floatingIp, original.getFloatingIp()))
-        apiRequest.addVars("floatingIp");
-      if(!Objects.equals(status, original.getStatus()))
-        apiRequest.addVars("status");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(description, original.getDescription()) || jsonObject.containsKey(BareMetalOrder.varJson(BareMetalOrder.VAR_description, patch)) && jsonObject.getValue(BareMetalOrder.varJson(BareMetalOrder.VAR_description, patch)) == null)
+        apiRequest.addVars(BareMetalOrder.VAR_description);
+      if(!Objects.equals(networkId, original.getNetworkId()) || jsonObject.containsKey(BareMetalOrder.varJson(BareMetalOrder.VAR_networkId, patch)) && jsonObject.getValue(BareMetalOrder.varJson(BareMetalOrder.VAR_networkId, patch)) == null)
+        apiRequest.addVars(BareMetalOrder.VAR_networkId);
+      if(!Objects.equals(networkName, original.getNetworkName()) || jsonObject.containsKey(BareMetalOrder.varJson(BareMetalOrder.VAR_networkName, patch)) && jsonObject.getValue(BareMetalOrder.varJson(BareMetalOrder.VAR_networkName, patch)) == null)
+        apiRequest.addVars(BareMetalOrder.VAR_networkName);
+      if(!Objects.equals(numberOfFc430, original.getNumberOfFc430()) || jsonObject.containsKey(BareMetalOrder.varJson(BareMetalOrder.VAR_numberOfFc430, patch)) && jsonObject.getValue(BareMetalOrder.varJson(BareMetalOrder.VAR_numberOfFc430, patch)) == null)
+        apiRequest.addVars(BareMetalOrder.VAR_numberOfFc430);
+      if(!Objects.equals(numberOfFc830, original.getNumberOfFc830()) || jsonObject.containsKey(BareMetalOrder.varJson(BareMetalOrder.VAR_numberOfFc830, patch)) && jsonObject.getValue(BareMetalOrder.varJson(BareMetalOrder.VAR_numberOfFc830, patch)) == null)
+        apiRequest.addVars(BareMetalOrder.VAR_numberOfFc830);
+      if(!Objects.equals(numberOfR730xd, original.getNumberOfR730xd()) || jsonObject.containsKey(BareMetalOrder.varJson(BareMetalOrder.VAR_numberOfR730xd, patch)) && jsonObject.getValue(BareMetalOrder.varJson(BareMetalOrder.VAR_numberOfR730xd, patch)) == null)
+        apiRequest.addVars(BareMetalOrder.VAR_numberOfR730xd);
+      if(!Objects.equals(numberOfWhiteboxFlax1, original.getNumberOfWhiteboxFlax1()) || jsonObject.containsKey(BareMetalOrder.varJson(BareMetalOrder.VAR_numberOfWhiteboxFlax1, patch)) && jsonObject.getValue(BareMetalOrder.varJson(BareMetalOrder.VAR_numberOfWhiteboxFlax1, patch)) == null)
+        apiRequest.addVars(BareMetalOrder.VAR_numberOfWhiteboxFlax1);
+      if(!Objects.equals(numberOfLenovoSd650nv2A100, original.getNumberOfLenovoSd650nv2A100()) || jsonObject.containsKey(BareMetalOrder.varJson(BareMetalOrder.VAR_numberOfLenovoSd650nv2A100, patch)) && jsonObject.getValue(BareMetalOrder.varJson(BareMetalOrder.VAR_numberOfLenovoSd650nv2A100, patch)) == null)
+        apiRequest.addVars(BareMetalOrder.VAR_numberOfLenovoSd650nv2A100);
+      if(!Objects.equals(numberOfLenovoSd665nv3H100, original.getNumberOfLenovoSd665nv3H100()) || jsonObject.containsKey(BareMetalOrder.varJson(BareMetalOrder.VAR_numberOfLenovoSd665nv3H100, patch)) && jsonObject.getValue(BareMetalOrder.varJson(BareMetalOrder.VAR_numberOfLenovoSd665nv3H100, patch)) == null)
+        apiRequest.addVars(BareMetalOrder.VAR_numberOfLenovoSd665nv3H100);
+      if(!Objects.equals(image, original.getImage()) || jsonObject.containsKey(BareMetalOrder.varJson(BareMetalOrder.VAR_image, patch)) && jsonObject.getValue(BareMetalOrder.varJson(BareMetalOrder.VAR_image, patch)) == null)
+        apiRequest.addVars(BareMetalOrder.VAR_image);
+      if(!Objects.equals(sshPublicKey, original.getSshPublicKey()) || jsonObject.containsKey(BareMetalOrder.varJson(BareMetalOrder.VAR_sshPublicKey, patch)) && jsonObject.getValue(BareMetalOrder.varJson(BareMetalOrder.VAR_sshPublicKey, patch)) == null)
+        apiRequest.addVars(BareMetalOrder.VAR_sshPublicKey);
+      if(!Objects.equals(floatingIp, original.getFloatingIp()) || jsonObject.containsKey(BareMetalOrder.varJson(BareMetalOrder.VAR_floatingIp, patch)) && jsonObject.getValue(BareMetalOrder.varJson(BareMetalOrder.VAR_floatingIp, patch)) == null)
+        apiRequest.addVars(BareMetalOrder.VAR_floatingIp);
+      if(!Objects.equals(status, original.getStatus()) || jsonObject.containsKey(BareMetalOrder.varJson(BareMetalOrder.VAR_status, patch)) && jsonObject.getValue(BareMetalOrder.varJson(BareMetalOrder.VAR_status, patch)) == null)
+        apiRequest.addVars(BareMetalOrder.VAR_status);
+      super.apiRequestBaseModel(patch);
     }
   }
 

@@ -2603,50 +2603,51 @@ public abstract class AiNodeGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestAiNode() {
+  public void apiRequestAiNode(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof AiNode) {
       AiNode original = (AiNode)o;
-      if(!Objects.equals(hubId, original.getHubId()))
-        apiRequest.addVars("hubId");
-      if(!Objects.equals(hubResource, original.getHubResource()))
-        apiRequest.addVars("hubResource");
-      if(!Objects.equals(clusterName, original.getClusterName()))
-        apiRequest.addVars("clusterName");
-      if(!Objects.equals(clusterResource, original.getClusterResource()))
-        apiRequest.addVars("clusterResource");
-      if(!Objects.equals(nodeName, original.getNodeName()))
-        apiRequest.addVars("nodeName");
-      if(!Objects.equals(nodeResource, original.getNodeResource()))
-        apiRequest.addVars("nodeResource");
-      if(!Objects.equals(nodeDisplayName, original.getNodeDisplayName()))
-        apiRequest.addVars("nodeDisplayName");
-      if(!Objects.equals(description, original.getDescription()))
-        apiRequest.addVars("description");
-      if(!Objects.equals(locationColors, original.getLocationColors()))
-        apiRequest.addVars("locationColors");
-      if(!Objects.equals(locationTitles, original.getLocationTitles()))
-        apiRequest.addVars("locationTitles");
-      if(!Objects.equals(locationLinks, original.getLocationLinks()))
-        apiRequest.addVars("locationLinks");
-      if(!Objects.equals(location, original.getLocation()))
-        apiRequest.addVars("location");
-      if(!Objects.equals(gpuDevicesTotal, original.getGpuDevicesTotal()))
-        apiRequest.addVars("gpuDevicesTotal");
-      if(!Objects.equals(id, original.getId()))
-        apiRequest.addVars("id");
-      if(!Objects.equals(entityShortId, original.getEntityShortId()))
-        apiRequest.addVars("entityShortId");
-      if(!Objects.equals(ngsildTenant, original.getNgsildTenant()))
-        apiRequest.addVars("ngsildTenant");
-      if(!Objects.equals(ngsildPath, original.getNgsildPath()))
-        apiRequest.addVars("ngsildPath");
-      if(!Objects.equals(ngsildContext, original.getNgsildContext()))
-        apiRequest.addVars("ngsildContext");
-      if(!Objects.equals(ngsildData, original.getNgsildData()))
-        apiRequest.addVars("ngsildData");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(hubId, original.getHubId()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_hubId, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_hubId, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_hubId);
+      if(!Objects.equals(hubResource, original.getHubResource()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_hubResource, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_hubResource, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_hubResource);
+      if(!Objects.equals(clusterName, original.getClusterName()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_clusterName, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_clusterName, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_clusterName);
+      if(!Objects.equals(clusterResource, original.getClusterResource()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_clusterResource, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_clusterResource, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_clusterResource);
+      if(!Objects.equals(nodeName, original.getNodeName()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_nodeName, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_nodeName, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_nodeName);
+      if(!Objects.equals(nodeResource, original.getNodeResource()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_nodeResource, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_nodeResource, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_nodeResource);
+      if(!Objects.equals(nodeDisplayName, original.getNodeDisplayName()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_nodeDisplayName, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_nodeDisplayName, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_nodeDisplayName);
+      if(!Objects.equals(description, original.getDescription()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_description, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_description, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_description);
+      if(!Objects.equals(locationColors, original.getLocationColors()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_locationColors, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_locationColors, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_locationColors);
+      if(!Objects.equals(locationTitles, original.getLocationTitles()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_locationTitles, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_locationTitles, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_locationTitles);
+      if(!Objects.equals(locationLinks, original.getLocationLinks()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_locationLinks, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_locationLinks, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_locationLinks);
+      if(!Objects.equals(location, original.getLocation()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_location, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_location, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_location);
+      if(!Objects.equals(gpuDevicesTotal, original.getGpuDevicesTotal()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_gpuDevicesTotal, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_gpuDevicesTotal, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_gpuDevicesTotal);
+      if(!Objects.equals(id, original.getId()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_id, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_id, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_id);
+      if(!Objects.equals(entityShortId, original.getEntityShortId()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_entityShortId, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_entityShortId, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_entityShortId);
+      if(!Objects.equals(ngsildTenant, original.getNgsildTenant()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_ngsildTenant, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_ngsildTenant, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_ngsildTenant);
+      if(!Objects.equals(ngsildPath, original.getNgsildPath()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_ngsildPath, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_ngsildPath, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_ngsildPath);
+      if(!Objects.equals(ngsildContext, original.getNgsildContext()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_ngsildContext, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_ngsildContext, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_ngsildContext);
+      if(!Objects.equals(ngsildData, original.getNgsildData()) || jsonObject.containsKey(AiNode.varJson(AiNode.VAR_ngsildData, patch)) && jsonObject.getValue(AiNode.varJson(AiNode.VAR_ngsildData, patch)) == null)
+        apiRequest.addVars(AiNode.VAR_ngsildData);
+      super.apiRequestBaseModel(patch);
     }
   }
 

@@ -50,6 +50,7 @@ public class Hub extends HubGen<BaseModel> {
    * HtmRowTitleOpen: hub details
    * Facet: true
    * VarName: true
+   * LinkVar: editPage
    **/
   protected void _hubName(Wrap<String> w) {
   }

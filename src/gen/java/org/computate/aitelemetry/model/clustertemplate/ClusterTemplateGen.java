@@ -1000,20 +1000,21 @@ public abstract class ClusterTemplateGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestClusterTemplate() {
+  public void apiRequestClusterTemplate(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof ClusterTemplate) {
       ClusterTemplate original = (ClusterTemplate)o;
-      if(!Objects.equals(id, original.getId()))
-        apiRequest.addVars("id");
-      if(!Objects.equals(title, original.getTitle()))
-        apiRequest.addVars("title");
-      if(!Objects.equals(description, original.getDescription()))
-        apiRequest.addVars("description");
-      if(!Objects.equals(parameters, original.getParameters()))
-        apiRequest.addVars("parameters");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(id, original.getId()) || jsonObject.containsKey(ClusterTemplate.varJson(ClusterTemplate.VAR_id, patch)) && jsonObject.getValue(ClusterTemplate.varJson(ClusterTemplate.VAR_id, patch)) == null)
+        apiRequest.addVars(ClusterTemplate.VAR_id);
+      if(!Objects.equals(title, original.getTitle()) || jsonObject.containsKey(ClusterTemplate.varJson(ClusterTemplate.VAR_title, patch)) && jsonObject.getValue(ClusterTemplate.varJson(ClusterTemplate.VAR_title, patch)) == null)
+        apiRequest.addVars(ClusterTemplate.VAR_title);
+      if(!Objects.equals(description, original.getDescription()) || jsonObject.containsKey(ClusterTemplate.varJson(ClusterTemplate.VAR_description, patch)) && jsonObject.getValue(ClusterTemplate.varJson(ClusterTemplate.VAR_description, patch)) == null)
+        apiRequest.addVars(ClusterTemplate.VAR_description);
+      if(!Objects.equals(parameters, original.getParameters()) || jsonObject.containsKey(ClusterTemplate.varJson(ClusterTemplate.VAR_parameters, patch)) && jsonObject.getValue(ClusterTemplate.varJson(ClusterTemplate.VAR_parameters, patch)) == null)
+        apiRequest.addVars(ClusterTemplate.VAR_parameters);
+      super.apiRequestBaseModel(patch);
     }
   }
 

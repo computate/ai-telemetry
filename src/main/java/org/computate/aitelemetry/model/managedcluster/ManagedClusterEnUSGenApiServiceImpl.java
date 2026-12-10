@@ -604,7 +604,7 @@ public class ManagedClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
                     if(apiRequest != null) {
                       apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                       if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                        o2.apiRequestManagedCluster();
+                        o2.apiRequestManagedCluster(true);
                         if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                           eventBus.publish("websocketManagedCluster", JsonObject.mapFrom(apiRequest).toString());
                       }
@@ -1023,7 +1023,7 @@ public class ManagedClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
             ApiRequest apiRequest = siteRequest.getApiRequest_();
             if(apiRequest != null) {
               apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-              managedCluster.apiRequestManagedCluster();
+              managedCluster.apiRequestManagedCluster(false);
               eventBus.publish("websocketManagedCluster", JsonObject.mapFrom(apiRequest).toString());
             }
             promise2.complete(managedCluster);
@@ -1040,7 +1040,7 @@ public class ManagedClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
           ApiRequest apiRequest = siteRequest.getApiRequest_();
           if(apiRequest != null) {
             apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-            managedCluster.apiRequestManagedCluster();
+            managedCluster.apiRequestManagedCluster(true);
             eventBus.publish("websocketManagedCluster", JsonObject.mapFrom(apiRequest).toString());
           }
           promise.complete(managedCluster);
@@ -1450,7 +1450,7 @@ public class ManagedClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestManagedCluster();
+                    o2.apiRequestManagedCluster(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketManagedCluster", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -2793,7 +2793,7 @@ public class ManagedClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestManagedCluster();
+                    o2.apiRequestManagedCluster(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketManagedCluster", JsonObject.mapFrom(apiRequest).toString());
                   }

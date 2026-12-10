@@ -569,7 +569,7 @@ public class SiteUserEnUSGenApiServiceImpl extends BaseApiServiceImpl implements
                     if(apiRequest != null) {
                       apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                       if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                        o2.apiRequestSiteUser();
+                        o2.apiRequestSiteUser(true);
                         if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                           eventBus.publish("websocketSiteUser", JsonObject.mapFrom(apiRequest).toString());
                       }
@@ -1060,7 +1060,7 @@ public class SiteUserEnUSGenApiServiceImpl extends BaseApiServiceImpl implements
             ApiRequest apiRequest = siteRequest.getApiRequest_();
             if(apiRequest != null) {
               apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-              siteUser.apiRequestSiteUser();
+              siteUser.apiRequestSiteUser(false);
               eventBus.publish("websocketSiteUser", JsonObject.mapFrom(apiRequest).toString());
             }
             promise2.complete(siteUser);
@@ -1077,7 +1077,7 @@ public class SiteUserEnUSGenApiServiceImpl extends BaseApiServiceImpl implements
           ApiRequest apiRequest = siteRequest.getApiRequest_();
           if(apiRequest != null) {
             apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-            siteUser.apiRequestSiteUser();
+            siteUser.apiRequestSiteUser(true);
             eventBus.publish("websocketSiteUser", JsonObject.mapFrom(apiRequest).toString());
           }
           promise.complete(siteUser);

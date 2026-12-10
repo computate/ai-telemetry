@@ -608,7 +608,7 @@ public class AiNodeEnUSGenApiServiceImpl extends BaseApiServiceImpl implements A
                     if(apiRequest != null) {
                       apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                       if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                        o2.apiRequestAiNode();
+                        o2.apiRequestAiNode(true);
                         if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                           eventBus.publish("websocketAiNode", JsonObject.mapFrom(apiRequest).toString());
                       }
@@ -1161,7 +1161,7 @@ public class AiNodeEnUSGenApiServiceImpl extends BaseApiServiceImpl implements A
             ApiRequest apiRequest = siteRequest.getApiRequest_();
             if(apiRequest != null) {
               apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-              aiNode.apiRequestAiNode();
+              aiNode.apiRequestAiNode(false);
               eventBus.publish("websocketAiNode", JsonObject.mapFrom(apiRequest).toString());
             }
             promise2.complete(aiNode);
@@ -1178,7 +1178,7 @@ public class AiNodeEnUSGenApiServiceImpl extends BaseApiServiceImpl implements A
           ApiRequest apiRequest = siteRequest.getApiRequest_();
           if(apiRequest != null) {
             apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-            aiNode.apiRequestAiNode();
+            aiNode.apiRequestAiNode(true);
             eventBus.publish("websocketAiNode", JsonObject.mapFrom(apiRequest).toString());
           }
           promise.complete(aiNode);
@@ -1709,7 +1709,7 @@ public class AiNodeEnUSGenApiServiceImpl extends BaseApiServiceImpl implements A
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestAiNode();
+                    o2.apiRequestAiNode(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketAiNode", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -3183,7 +3183,7 @@ public class AiNodeEnUSGenApiServiceImpl extends BaseApiServiceImpl implements A
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestAiNode();
+                    o2.apiRequestAiNode(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketAiNode", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -3675,27 +3675,17 @@ public class AiNodeEnUSGenApiServiceImpl extends BaseApiServiceImpl implements A
           Hub.authorizationScopesHub(hubResourceAuthorizationDecisionResponse, siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(hubResourceSiteRequest -> {
             Hub.fqHub(hubResourceSiteRequest, Hub.VAR_hubResource, hubResource).onSuccess(oHub -> {
               try {
-                if(oHub == null) {
-                  RuntimeException ex = new RuntimeException(String.format("Could not find a matching Hub %s", hubResource));
-                  LOG.error(ex.getMessage(), ex);
-                  promise.fail(ex);
-                } else {
-                  if(!Objects.equals(old_hubResource, hubResource))
-                    json.put(Hub.varJson(Hub.VAR_hubResource, patch), hubResource);
-                  String old_clusterResource = AiNode.staticJsonClusterResource(o.getClusterResource());
-                  String new_clusterResource = json.getString(AiNode.varJson(AiNode.VAR_clusterResource, patch));
-                  String clusterResource = Optional.ofNullable(Optional.ofNullable(new_clusterResource).orElse(old_clusterResource)).orElse(null);
-                  Cluster.authorizationCluster(siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceAuthorizationDecisionResponse -> {
-                    Cluster.authorizationScopesCluster(clusterResourceAuthorizationDecisionResponse, siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceSiteRequest -> {
-                      Cluster.fqCluster(clusterResourceSiteRequest, Cluster.VAR_clusterResource, clusterResource).onSuccess(oCluster -> {
-                        try {
-                          if(oCluster == null) {
-                            RuntimeException ex = new RuntimeException(String.format("Could not find a matching Cluster %s", clusterResource));
-                            LOG.error(ex.getMessage(), ex);
-                            promise.fail(ex);
-                          } else {
-                            if(!Objects.equals(old_clusterResource, clusterResource))
-                              json.put(Cluster.varJson(Cluster.VAR_clusterResource, patch), clusterResource);
+                if(!Objects.equals(old_hubResource, hubResource))
+                  json.put(Hub.varJson(Hub.VAR_hubResource, patch), hubResource);
+                String old_clusterResource = AiNode.staticJsonClusterResource(o.getClusterResource());
+                String new_clusterResource = json.getString(AiNode.varJson(AiNode.VAR_clusterResource, patch));
+                String clusterResource = Optional.ofNullable(Optional.ofNullable(new_clusterResource).orElse(old_clusterResource)).orElse(null);
+                Cluster.authorizationCluster(siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceAuthorizationDecisionResponse -> {
+                  Cluster.authorizationScopesCluster(clusterResourceAuthorizationDecisionResponse, siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceSiteRequest -> {
+                    Cluster.fqCluster(clusterResourceSiteRequest, Cluster.VAR_clusterResource, clusterResource).onSuccess(oCluster -> {
+                      try {
+                        if(!Objects.equals(old_clusterResource, clusterResource))
+                          json.put(Cluster.varJson(Cluster.VAR_clusterResource, patch), clusterResource);
 
                             String old_hubId = AiNode.staticJsonHubId(o.getHubId());
                             String new_hubId = json.getString(AiNode.varJson(AiNode.VAR_hubId, patch));
@@ -3801,7 +3791,6 @@ public class AiNodeEnUSGenApiServiceImpl extends BaseApiServiceImpl implements A
                               // json.put(AiNode.varJson(AiNode.VAR_ngsildData, patch), ngsildData);
 
                             promise.complete(json);
-                          }
                         } catch(Exception ex) {
                           LOG.error(String.format("upsertAiNode failed. "), ex);
                           promise.tryFail(ex);
@@ -3815,7 +3804,6 @@ public class AiNodeEnUSGenApiServiceImpl extends BaseApiServiceImpl implements A
                   }).onFailure(ex -> {
                     promise.fail(ex);
                   });
-                }
               } catch(Exception ex) {
                 LOG.error(String.format("upsertAiNode failed. "), ex);
                 promise.tryFail(ex);

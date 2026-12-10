@@ -124,7 +124,7 @@ public class SiteUser extends SiteUserGen<BaseModel> implements ComputateSiteUse
    * HtmRowTitleOpen: user options
    * DisplayName: see archived
    * Description: A user field allowing a user to see archived records
-   * Cookie: ENABLE_ARCHIVED
+   * Cookie: SEE_ARCHIVED
    */
   protected void _seeArchived(Wrap<Boolean> c) {
     c.o(false);
@@ -206,7 +206,7 @@ public class SiteUser extends SiteUserGen<BaseModel> implements ComputateSiteUse
    * Description: An implementation for the interface to create a new API request object
    */
   @Override
-  public void apiRequestSiteUser() {
-    super.apiRequestSiteUser();
+  public void apiRequestSiteUser(Boolean patch) {
+    super.apiRequestSiteUser(patch);
   }
 }

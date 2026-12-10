@@ -608,7 +608,7 @@ public class VirtualMachineEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
                     if(apiRequest != null) {
                       apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                       if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                        o2.apiRequestVirtualMachine();
+                        o2.apiRequestVirtualMachine(true);
                         if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                           eventBus.publish("websocketVirtualMachine", JsonObject.mapFrom(apiRequest).toString());
                       }
@@ -1169,7 +1169,7 @@ public class VirtualMachineEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
             ApiRequest apiRequest = siteRequest.getApiRequest_();
             if(apiRequest != null) {
               apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-              virtualMachine.apiRequestVirtualMachine();
+              virtualMachine.apiRequestVirtualMachine(false);
               eventBus.publish("websocketVirtualMachine", JsonObject.mapFrom(apiRequest).toString());
             }
             promise2.complete(virtualMachine);
@@ -1186,7 +1186,7 @@ public class VirtualMachineEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
           ApiRequest apiRequest = siteRequest.getApiRequest_();
           if(apiRequest != null) {
             apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-            virtualMachine.apiRequestVirtualMachine();
+            virtualMachine.apiRequestVirtualMachine(true);
             eventBus.publish("websocketVirtualMachine", JsonObject.mapFrom(apiRequest).toString());
           }
           promise.complete(virtualMachine);
@@ -1726,7 +1726,7 @@ public class VirtualMachineEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestVirtualMachine();
+                    o2.apiRequestVirtualMachine(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketVirtualMachine", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -3200,7 +3200,7 @@ public class VirtualMachineEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestVirtualMachine();
+                    o2.apiRequestVirtualMachine(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketVirtualMachine", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -3693,27 +3693,17 @@ public class VirtualMachineEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
           Hub.authorizationScopesHub(hubResourceAuthorizationDecisionResponse, siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(hubResourceSiteRequest -> {
             Hub.fqHub(hubResourceSiteRequest, Hub.VAR_hubResource, hubResource).onSuccess(oHub -> {
               try {
-                if(oHub == null) {
-                  RuntimeException ex = new RuntimeException(String.format("Could not find a matching Hub %s", hubResource));
-                  LOG.error(ex.getMessage(), ex);
-                  promise.fail(ex);
-                } else {
-                  if(!Objects.equals(old_hubResource, hubResource))
-                    json.put(Hub.varJson(Hub.VAR_hubResource, patch), hubResource);
-                  String old_clusterResource = VirtualMachine.staticJsonClusterResource(o.getClusterResource());
-                  String new_clusterResource = json.getString(VirtualMachine.varJson(VirtualMachine.VAR_clusterResource, patch));
-                  String clusterResource = Optional.ofNullable(Optional.ofNullable(new_clusterResource).orElse(old_clusterResource)).orElse(null);
-                  Cluster.authorizationCluster(siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceAuthorizationDecisionResponse -> {
-                    Cluster.authorizationScopesCluster(clusterResourceAuthorizationDecisionResponse, siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceSiteRequest -> {
-                      Cluster.fqCluster(clusterResourceSiteRequest, Cluster.VAR_clusterResource, clusterResource).onSuccess(oCluster -> {
-                        try {
-                          if(oCluster == null) {
-                            RuntimeException ex = new RuntimeException(String.format("Could not find a matching Cluster %s", clusterResource));
-                            LOG.error(ex.getMessage(), ex);
-                            promise.fail(ex);
-                          } else {
-                            if(!Objects.equals(old_clusterResource, clusterResource))
-                              json.put(Cluster.varJson(Cluster.VAR_clusterResource, patch), clusterResource);
+                if(!Objects.equals(old_hubResource, hubResource))
+                  json.put(Hub.varJson(Hub.VAR_hubResource, patch), hubResource);
+                String old_clusterResource = VirtualMachine.staticJsonClusterResource(o.getClusterResource());
+                String new_clusterResource = json.getString(VirtualMachine.varJson(VirtualMachine.VAR_clusterResource, patch));
+                String clusterResource = Optional.ofNullable(Optional.ofNullable(new_clusterResource).orElse(old_clusterResource)).orElse(null);
+                Cluster.authorizationCluster(siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceAuthorizationDecisionResponse -> {
+                  Cluster.authorizationScopesCluster(clusterResourceAuthorizationDecisionResponse, siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceSiteRequest -> {
+                    Cluster.fqCluster(clusterResourceSiteRequest, Cluster.VAR_clusterResource, clusterResource).onSuccess(oCluster -> {
+                      try {
+                        if(!Objects.equals(old_clusterResource, clusterResource))
+                          json.put(Cluster.varJson(Cluster.VAR_clusterResource, patch), clusterResource);
 
                             String old_hubId = VirtualMachine.staticJsonHubId(o.getHubId());
                             String new_hubId = json.getString(VirtualMachine.varJson(VirtualMachine.VAR_hubId, patch));
@@ -3825,7 +3815,6 @@ public class VirtualMachineEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
                               // json.put(VirtualMachine.varJson(VirtualMachine.VAR_ngsildData, patch), ngsildData);
 
                             promise.complete(json);
-                          }
                         } catch(Exception ex) {
                           LOG.error(String.format("upsertVirtualMachine failed. "), ex);
                           promise.tryFail(ex);
@@ -3839,7 +3828,6 @@ public class VirtualMachineEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
                   }).onFailure(ex -> {
                     promise.fail(ex);
                   });
-                }
               } catch(Exception ex) {
                 LOG.error(String.format("upsertVirtualMachine failed. "), ex);
                 promise.tryFail(ex);

@@ -1327,26 +1327,27 @@ public abstract class TenantGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestTenant() {
+  public void apiRequestTenant(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof Tenant) {
       Tenant original = (Tenant)o;
-      if(!Objects.equals(tenantName, original.getTenantName()))
-        apiRequest.addVars("tenantName");
-      if(!Objects.equals(tenantId, original.getTenantId()))
-        apiRequest.addVars("tenantId");
-      if(!Objects.equals(tenantResource, original.getTenantResource()))
-        apiRequest.addVars("tenantResource");
-      if(!Objects.equals(pageId, original.getPageId()))
-        apiRequest.addVars("pageId");
-      if(!Objects.equals(description, original.getDescription()))
-        apiRequest.addVars("description");
-      if(!Objects.equals(hubId, original.getHubId()))
-        apiRequest.addVars("hubId");
-      if(!Objects.equals(clusterName, original.getClusterName()))
-        apiRequest.addVars("clusterName");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(tenantName, original.getTenantName()) || jsonObject.containsKey(Tenant.varJson(Tenant.VAR_tenantName, patch)) && jsonObject.getValue(Tenant.varJson(Tenant.VAR_tenantName, patch)) == null)
+        apiRequest.addVars(Tenant.VAR_tenantName);
+      if(!Objects.equals(tenantId, original.getTenantId()) || jsonObject.containsKey(Tenant.varJson(Tenant.VAR_tenantId, patch)) && jsonObject.getValue(Tenant.varJson(Tenant.VAR_tenantId, patch)) == null)
+        apiRequest.addVars(Tenant.VAR_tenantId);
+      if(!Objects.equals(tenantResource, original.getTenantResource()) || jsonObject.containsKey(Tenant.varJson(Tenant.VAR_tenantResource, patch)) && jsonObject.getValue(Tenant.varJson(Tenant.VAR_tenantResource, patch)) == null)
+        apiRequest.addVars(Tenant.VAR_tenantResource);
+      if(!Objects.equals(pageId, original.getPageId()) || jsonObject.containsKey(Tenant.varJson(Tenant.VAR_pageId, patch)) && jsonObject.getValue(Tenant.varJson(Tenant.VAR_pageId, patch)) == null)
+        apiRequest.addVars(Tenant.VAR_pageId);
+      if(!Objects.equals(description, original.getDescription()) || jsonObject.containsKey(Tenant.varJson(Tenant.VAR_description, patch)) && jsonObject.getValue(Tenant.varJson(Tenant.VAR_description, patch)) == null)
+        apiRequest.addVars(Tenant.VAR_description);
+      if(!Objects.equals(hubId, original.getHubId()) || jsonObject.containsKey(Tenant.varJson(Tenant.VAR_hubId, patch)) && jsonObject.getValue(Tenant.varJson(Tenant.VAR_hubId, patch)) == null)
+        apiRequest.addVars(Tenant.VAR_hubId);
+      if(!Objects.equals(clusterName, original.getClusterName()) || jsonObject.containsKey(Tenant.varJson(Tenant.VAR_clusterName, patch)) && jsonObject.getValue(Tenant.varJson(Tenant.VAR_clusterName, patch)) == null)
+        apiRequest.addVars(Tenant.VAR_clusterName);
+      super.apiRequestBaseModel(patch);
     }
   }
 

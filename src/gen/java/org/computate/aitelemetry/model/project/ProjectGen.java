@@ -1027,7 +1027,7 @@ public abstract class ProjectGen<DEV> extends BaseModel {
     this.defaultOpenShiftProject = Project.staticSetDefaultOpenShiftProject(siteRequest_, o);
   }
   public static Boolean staticSetDefaultOpenShiftProject(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected Project defaultOpenShiftProjectInit() {
     Wrap<Boolean> defaultOpenShiftProjectWrap = new Wrap<Boolean>().var("defaultOpenShiftProject");
@@ -1094,7 +1094,7 @@ public abstract class ProjectGen<DEV> extends BaseModel {
     this.defaultOpsProject = Project.staticSetDefaultOpsProject(siteRequest_, o);
   }
   public static Boolean staticSetDefaultOpsProject(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected Project defaultOpsProjectInit() {
     Wrap<Boolean> defaultOpsProjectWrap = new Wrap<Boolean>().var("defaultOpsProject");
@@ -1161,7 +1161,7 @@ public abstract class ProjectGen<DEV> extends BaseModel {
     this.projectActive = Project.staticSetProjectActive(siteRequest_, o);
   }
   public static Boolean staticSetProjectActive(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected Project projectActiveInit() {
     Wrap<Boolean> projectActiveWrap = new Wrap<Boolean>().var("projectActive");
@@ -1228,7 +1228,7 @@ public abstract class ProjectGen<DEV> extends BaseModel {
     this.gpuEnabled = Project.staticSetGpuEnabled(siteRequest_, o);
   }
   public static Boolean staticSetGpuEnabled(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected Project gpuEnabledInit() {
     Wrap<Boolean> gpuEnabledWrap = new Wrap<Boolean>().var("gpuEnabled");
@@ -1295,7 +1295,7 @@ public abstract class ProjectGen<DEV> extends BaseModel {
     this.vllmEnabled = Project.staticSetVllmEnabled(siteRequest_, o);
   }
   public static Boolean staticSetVllmEnabled(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected Project vllmEnabledInit() {
     Wrap<Boolean> vllmEnabledWrap = new Wrap<Boolean>().var("vllmEnabled");
@@ -1833,7 +1833,7 @@ public abstract class ProjectGen<DEV> extends BaseModel {
     this.namespaceTerminating = Project.staticSetNamespaceTerminating(siteRequest_, o);
   }
   public static Boolean staticSetNamespaceTerminating(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected Project namespaceTerminatingInit() {
     Wrap<Boolean> namespaceTerminatingWrap = new Wrap<Boolean>().var("namespaceTerminating");
@@ -3280,62 +3280,63 @@ public abstract class ProjectGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestProject() {
+  public void apiRequestProject(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof Project) {
       Project original = (Project)o;
-      if(!Objects.equals(tenantResource, original.getTenantResource()))
-        apiRequest.addVars("tenantResource");
-      if(!Objects.equals(localClusterName, original.getLocalClusterName()))
-        apiRequest.addVars("localClusterName");
-      if(!Objects.equals(hubId, original.getHubId()))
-        apiRequest.addVars("hubId");
-      if(!Objects.equals(hubResource, original.getHubResource()))
-        apiRequest.addVars("hubResource");
-      if(!Objects.equals(clusterName, original.getClusterName()))
-        apiRequest.addVars("clusterName");
-      if(!Objects.equals(clusterResource, original.getClusterResource()))
-        apiRequest.addVars("clusterResource");
-      if(!Objects.equals(projectName, original.getProjectName()))
-        apiRequest.addVars("projectName");
-      if(!Objects.equals(projectResource, original.getProjectResource()))
-        apiRequest.addVars("projectResource");
-      if(!Objects.equals(projectDisplayName, original.getProjectDisplayName()))
-        apiRequest.addVars("projectDisplayName");
-      if(!Objects.equals(projectTitle, original.getProjectTitle()))
-        apiRequest.addVars("projectTitle");
-      if(!Objects.equals(description, original.getDescription()))
-        apiRequest.addVars("description");
-      if(!Objects.equals(projectFieldOfScience, original.getProjectFieldOfScience()))
-        apiRequest.addVars("projectFieldOfScience");
-      if(!Objects.equals(defaultOpenShiftProject, original.getDefaultOpenShiftProject()))
-        apiRequest.addVars("defaultOpenShiftProject");
-      if(!Objects.equals(defaultOpsProject, original.getDefaultOpsProject()))
-        apiRequest.addVars("defaultOpsProject");
-      if(!Objects.equals(projectActive, original.getProjectActive()))
-        apiRequest.addVars("projectActive");
-      if(!Objects.equals(gpuEnabled, original.getGpuEnabled()))
-        apiRequest.addVars("gpuEnabled");
-      if(!Objects.equals(vllmEnabled, original.getVllmEnabled()))
-        apiRequest.addVars("vllmEnabled");
-      if(!Objects.equals(podRestartCount, original.getPodRestartCount()))
-        apiRequest.addVars("podRestartCount");
-      if(!Objects.equals(podsRestarting, original.getPodsRestarting()))
-        apiRequest.addVars("podsRestarting");
-      if(!Objects.equals(podTerminatingCount, original.getPodTerminatingCount()))
-        apiRequest.addVars("podTerminatingCount");
-      if(!Objects.equals(podsTerminating, original.getPodsTerminating()))
-        apiRequest.addVars("podsTerminating");
-      if(!Objects.equals(fullPvcsCount, original.getFullPvcsCount()))
-        apiRequest.addVars("fullPvcsCount");
-      if(!Objects.equals(fullPvcs, original.getFullPvcs()))
-        apiRequest.addVars("fullPvcs");
-      if(!Objects.equals(namespaceTerminating, original.getNamespaceTerminating()))
-        apiRequest.addVars("namespaceTerminating");
-      if(!Objects.equals(statusPageTemplateUri, original.getStatusPageTemplateUri()))
-        apiRequest.addVars("statusPageTemplateUri");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(tenantResource, original.getTenantResource()) || jsonObject.containsKey(Project.varJson(Project.VAR_tenantResource, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_tenantResource, patch)) == null)
+        apiRequest.addVars(Project.VAR_tenantResource);
+      if(!Objects.equals(localClusterName, original.getLocalClusterName()) || jsonObject.containsKey(Project.varJson(Project.VAR_localClusterName, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_localClusterName, patch)) == null)
+        apiRequest.addVars(Project.VAR_localClusterName);
+      if(!Objects.equals(hubId, original.getHubId()) || jsonObject.containsKey(Project.varJson(Project.VAR_hubId, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_hubId, patch)) == null)
+        apiRequest.addVars(Project.VAR_hubId);
+      if(!Objects.equals(hubResource, original.getHubResource()) || jsonObject.containsKey(Project.varJson(Project.VAR_hubResource, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_hubResource, patch)) == null)
+        apiRequest.addVars(Project.VAR_hubResource);
+      if(!Objects.equals(clusterName, original.getClusterName()) || jsonObject.containsKey(Project.varJson(Project.VAR_clusterName, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_clusterName, patch)) == null)
+        apiRequest.addVars(Project.VAR_clusterName);
+      if(!Objects.equals(clusterResource, original.getClusterResource()) || jsonObject.containsKey(Project.varJson(Project.VAR_clusterResource, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_clusterResource, patch)) == null)
+        apiRequest.addVars(Project.VAR_clusterResource);
+      if(!Objects.equals(projectName, original.getProjectName()) || jsonObject.containsKey(Project.varJson(Project.VAR_projectName, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_projectName, patch)) == null)
+        apiRequest.addVars(Project.VAR_projectName);
+      if(!Objects.equals(projectResource, original.getProjectResource()) || jsonObject.containsKey(Project.varJson(Project.VAR_projectResource, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_projectResource, patch)) == null)
+        apiRequest.addVars(Project.VAR_projectResource);
+      if(!Objects.equals(projectDisplayName, original.getProjectDisplayName()) || jsonObject.containsKey(Project.varJson(Project.VAR_projectDisplayName, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_projectDisplayName, patch)) == null)
+        apiRequest.addVars(Project.VAR_projectDisplayName);
+      if(!Objects.equals(projectTitle, original.getProjectTitle()) || jsonObject.containsKey(Project.varJson(Project.VAR_projectTitle, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_projectTitle, patch)) == null)
+        apiRequest.addVars(Project.VAR_projectTitle);
+      if(!Objects.equals(description, original.getDescription()) || jsonObject.containsKey(Project.varJson(Project.VAR_description, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_description, patch)) == null)
+        apiRequest.addVars(Project.VAR_description);
+      if(!Objects.equals(projectFieldOfScience, original.getProjectFieldOfScience()) || jsonObject.containsKey(Project.varJson(Project.VAR_projectFieldOfScience, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_projectFieldOfScience, patch)) == null)
+        apiRequest.addVars(Project.VAR_projectFieldOfScience);
+      if(!Objects.equals(defaultOpenShiftProject, original.getDefaultOpenShiftProject()) || jsonObject.containsKey(Project.varJson(Project.VAR_defaultOpenShiftProject, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_defaultOpenShiftProject, patch)) == null)
+        apiRequest.addVars(Project.VAR_defaultOpenShiftProject);
+      if(!Objects.equals(defaultOpsProject, original.getDefaultOpsProject()) || jsonObject.containsKey(Project.varJson(Project.VAR_defaultOpsProject, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_defaultOpsProject, patch)) == null)
+        apiRequest.addVars(Project.VAR_defaultOpsProject);
+      if(!Objects.equals(projectActive, original.getProjectActive()) || jsonObject.containsKey(Project.varJson(Project.VAR_projectActive, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_projectActive, patch)) == null)
+        apiRequest.addVars(Project.VAR_projectActive);
+      if(!Objects.equals(gpuEnabled, original.getGpuEnabled()) || jsonObject.containsKey(Project.varJson(Project.VAR_gpuEnabled, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_gpuEnabled, patch)) == null)
+        apiRequest.addVars(Project.VAR_gpuEnabled);
+      if(!Objects.equals(vllmEnabled, original.getVllmEnabled()) || jsonObject.containsKey(Project.varJson(Project.VAR_vllmEnabled, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_vllmEnabled, patch)) == null)
+        apiRequest.addVars(Project.VAR_vllmEnabled);
+      if(!Objects.equals(podRestartCount, original.getPodRestartCount()) || jsonObject.containsKey(Project.varJson(Project.VAR_podRestartCount, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_podRestartCount, patch)) == null)
+        apiRequest.addVars(Project.VAR_podRestartCount);
+      if(!Objects.equals(podsRestarting, original.getPodsRestarting()) || jsonObject.containsKey(Project.varJson(Project.VAR_podsRestarting, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_podsRestarting, patch)) == null)
+        apiRequest.addVars(Project.VAR_podsRestarting);
+      if(!Objects.equals(podTerminatingCount, original.getPodTerminatingCount()) || jsonObject.containsKey(Project.varJson(Project.VAR_podTerminatingCount, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_podTerminatingCount, patch)) == null)
+        apiRequest.addVars(Project.VAR_podTerminatingCount);
+      if(!Objects.equals(podsTerminating, original.getPodsTerminating()) || jsonObject.containsKey(Project.varJson(Project.VAR_podsTerminating, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_podsTerminating, patch)) == null)
+        apiRequest.addVars(Project.VAR_podsTerminating);
+      if(!Objects.equals(fullPvcsCount, original.getFullPvcsCount()) || jsonObject.containsKey(Project.varJson(Project.VAR_fullPvcsCount, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_fullPvcsCount, patch)) == null)
+        apiRequest.addVars(Project.VAR_fullPvcsCount);
+      if(!Objects.equals(fullPvcs, original.getFullPvcs()) || jsonObject.containsKey(Project.varJson(Project.VAR_fullPvcs, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_fullPvcs, patch)) == null)
+        apiRequest.addVars(Project.VAR_fullPvcs);
+      if(!Objects.equals(namespaceTerminating, original.getNamespaceTerminating()) || jsonObject.containsKey(Project.varJson(Project.VAR_namespaceTerminating, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_namespaceTerminating, patch)) == null)
+        apiRequest.addVars(Project.VAR_namespaceTerminating);
+      if(!Objects.equals(statusPageTemplateUri, original.getStatusPageTemplateUri()) || jsonObject.containsKey(Project.varJson(Project.VAR_statusPageTemplateUri, patch)) && jsonObject.getValue(Project.varJson(Project.VAR_statusPageTemplateUri, patch)) == null)
+        apiRequest.addVars(Project.VAR_statusPageTemplateUri);
+      super.apiRequestBaseModel(patch);
     }
   }
 

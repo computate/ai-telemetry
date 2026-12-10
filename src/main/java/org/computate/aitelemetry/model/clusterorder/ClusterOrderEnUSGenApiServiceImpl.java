@@ -606,7 +606,7 @@ public class ClusterOrderEnUSGenApiServiceImpl extends BaseApiServiceImpl implem
                     if(apiRequest != null) {
                       apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                       if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                        o2.apiRequestClusterOrder();
+                        o2.apiRequestClusterOrder(true);
                         if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                           eventBus.publish("websocketClusterOrder", JsonObject.mapFrom(apiRequest).toString());
                       }
@@ -1056,7 +1056,7 @@ public class ClusterOrderEnUSGenApiServiceImpl extends BaseApiServiceImpl implem
             ApiRequest apiRequest = siteRequest.getApiRequest_();
             if(apiRequest != null) {
               apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-              clusterOrder.apiRequestClusterOrder();
+              clusterOrder.apiRequestClusterOrder(false);
               eventBus.publish("websocketClusterOrder", JsonObject.mapFrom(apiRequest).toString());
             }
             promise2.complete(clusterOrder);
@@ -1073,7 +1073,7 @@ public class ClusterOrderEnUSGenApiServiceImpl extends BaseApiServiceImpl implem
           ApiRequest apiRequest = siteRequest.getApiRequest_();
           if(apiRequest != null) {
             apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-            clusterOrder.apiRequestClusterOrder();
+            clusterOrder.apiRequestClusterOrder(true);
             eventBus.publish("websocketClusterOrder", JsonObject.mapFrom(apiRequest).toString());
           }
           promise.complete(clusterOrder);
@@ -1503,7 +1503,7 @@ public class ClusterOrderEnUSGenApiServiceImpl extends BaseApiServiceImpl implem
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestClusterOrder();
+                    o2.apiRequestClusterOrder(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketClusterOrder", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -2660,7 +2660,7 @@ public class ClusterOrderEnUSGenApiServiceImpl extends BaseApiServiceImpl implem
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestClusterOrder();
+                    o2.apiRequestClusterOrder(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketClusterOrder", JsonObject.mapFrom(apiRequest).toString());
                   }

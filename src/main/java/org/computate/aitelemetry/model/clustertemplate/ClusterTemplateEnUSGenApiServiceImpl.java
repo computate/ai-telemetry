@@ -588,7 +588,7 @@ public class ClusterTemplateEnUSGenApiServiceImpl extends BaseApiServiceImpl imp
                     if(apiRequest != null) {
                       apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                       if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                        o2.apiRequestClusterTemplate();
+                        o2.apiRequestClusterTemplate(true);
                         if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                           eventBus.publish("websocketClusterTemplate", JsonObject.mapFrom(apiRequest).toString());
                       }
@@ -1015,7 +1015,7 @@ public class ClusterTemplateEnUSGenApiServiceImpl extends BaseApiServiceImpl imp
             ApiRequest apiRequest = siteRequest.getApiRequest_();
             if(apiRequest != null) {
               apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-              clusterTemplate.apiRequestClusterTemplate();
+              clusterTemplate.apiRequestClusterTemplate(false);
               eventBus.publish("websocketClusterTemplate", JsonObject.mapFrom(apiRequest).toString());
             }
             promise2.complete(clusterTemplate);
@@ -1032,7 +1032,7 @@ public class ClusterTemplateEnUSGenApiServiceImpl extends BaseApiServiceImpl imp
           ApiRequest apiRequest = siteRequest.getApiRequest_();
           if(apiRequest != null) {
             apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-            clusterTemplate.apiRequestClusterTemplate();
+            clusterTemplate.apiRequestClusterTemplate(true);
             eventBus.publish("websocketClusterTemplate", JsonObject.mapFrom(apiRequest).toString());
           }
           promise.complete(clusterTemplate);
@@ -1451,7 +1451,7 @@ public class ClusterTemplateEnUSGenApiServiceImpl extends BaseApiServiceImpl imp
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestClusterTemplate();
+                    o2.apiRequestClusterTemplate(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketClusterTemplate", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -2580,7 +2580,7 @@ public class ClusterTemplateEnUSGenApiServiceImpl extends BaseApiServiceImpl imp
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestClusterTemplate();
+                    o2.apiRequestClusterTemplate(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketClusterTemplate", JsonObject.mapFrom(apiRequest).toString());
                   }

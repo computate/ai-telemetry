@@ -604,7 +604,7 @@ public class HubEnUSGenApiServiceImpl extends BaseApiServiceImpl implements HubE
                     if(apiRequest != null) {
                       apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                       if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                        o2.apiRequestHub();
+                        o2.apiRequestHub(true);
                         if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                           eventBus.publish("websocketHub", JsonObject.mapFrom(apiRequest).toString());
                       }
@@ -1047,7 +1047,7 @@ public class HubEnUSGenApiServiceImpl extends BaseApiServiceImpl implements HubE
             ApiRequest apiRequest = siteRequest.getApiRequest_();
             if(apiRequest != null) {
               apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-              hub.apiRequestHub();
+              hub.apiRequestHub(false);
               eventBus.publish("websocketHub", JsonObject.mapFrom(apiRequest).toString());
             }
             promise2.complete(hub);
@@ -1064,7 +1064,7 @@ public class HubEnUSGenApiServiceImpl extends BaseApiServiceImpl implements HubE
           ApiRequest apiRequest = siteRequest.getApiRequest_();
           if(apiRequest != null) {
             apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-            hub.apiRequestHub();
+            hub.apiRequestHub(true);
             eventBus.publish("websocketHub", JsonObject.mapFrom(apiRequest).toString());
           }
           promise.complete(hub);
@@ -1501,7 +1501,7 @@ public class HubEnUSGenApiServiceImpl extends BaseApiServiceImpl implements HubE
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestHub();
+                    o2.apiRequestHub(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketHub", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -2033,7 +2033,7 @@ public class HubEnUSGenApiServiceImpl extends BaseApiServiceImpl implements HubE
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/hub/HubGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/hub/HubEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -2304,7 +2304,7 @@ public class HubEnUSGenApiServiceImpl extends BaseApiServiceImpl implements HubE
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/hub/HubGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/hub/HubEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -2664,7 +2664,7 @@ public class HubEnUSGenApiServiceImpl extends BaseApiServiceImpl implements HubE
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestHub();
+                    o2.apiRequestHub(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketHub", JsonObject.mapFrom(apiRequest).toString());
                   }

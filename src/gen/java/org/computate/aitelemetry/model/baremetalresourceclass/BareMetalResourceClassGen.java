@@ -795,16 +795,17 @@ public abstract class BareMetalResourceClassGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestBareMetalResourceClass() {
+  public void apiRequestBareMetalResourceClass(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof BareMetalResourceClass) {
       BareMetalResourceClass original = (BareMetalResourceClass)o;
-      if(!Objects.equals(name, original.getName()))
-        apiRequest.addVars("name");
-      if(!Objects.equals(count, original.getCount()))
-        apiRequest.addVars("count");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(name, original.getName()) || jsonObject.containsKey(BareMetalResourceClass.varJson(BareMetalResourceClass.VAR_name, patch)) && jsonObject.getValue(BareMetalResourceClass.varJson(BareMetalResourceClass.VAR_name, patch)) == null)
+        apiRequest.addVars(BareMetalResourceClass.VAR_name);
+      if(!Objects.equals(count, original.getCount()) || jsonObject.containsKey(BareMetalResourceClass.varJson(BareMetalResourceClass.VAR_count, patch)) && jsonObject.getValue(BareMetalResourceClass.varJson(BareMetalResourceClass.VAR_count, patch)) == null)
+        apiRequest.addVars(BareMetalResourceClass.VAR_count);
+      super.apiRequestBaseModel(patch);
     }
   }
 

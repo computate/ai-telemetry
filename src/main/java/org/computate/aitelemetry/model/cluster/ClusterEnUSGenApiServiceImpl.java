@@ -606,7 +606,7 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
                     if(apiRequest != null) {
                       apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                       if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                        o2.apiRequestCluster();
+                        o2.apiRequestCluster(true);
                         if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                           eventBus.publish("websocketCluster", JsonObject.mapFrom(apiRequest).toString());
                       }
@@ -1208,7 +1208,7 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
             ApiRequest apiRequest = siteRequest.getApiRequest_();
             if(apiRequest != null) {
               apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-              cluster.apiRequestCluster();
+              cluster.apiRequestCluster(false);
               eventBus.publish("websocketCluster", JsonObject.mapFrom(apiRequest).toString());
             }
             promise2.complete(cluster);
@@ -1225,7 +1225,7 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
           ApiRequest apiRequest = siteRequest.getApiRequest_();
           if(apiRequest != null) {
             apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-            cluster.apiRequestCluster();
+            cluster.apiRequestCluster(true);
             eventBus.publish("websocketCluster", JsonObject.mapFrom(apiRequest).toString());
           }
           promise.complete(cluster);
@@ -1826,7 +1826,7 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestCluster();
+                    o2.apiRequestCluster(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketCluster", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -2378,7 +2378,7 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/cluster/ClusterGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/cluster/ClusterEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -2649,7 +2649,7 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/cluster/ClusterGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/cluster/ClusterEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -2920,7 +2920,7 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/cluster/ClusterGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/cluster/ClusterEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -3280,7 +3280,7 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestCluster();
+                    o2.apiRequestCluster(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketCluster", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -3751,13 +3751,8 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
           Hub.authorizationScopesHub(hubResourceAuthorizationDecisionResponse, siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(hubResourceSiteRequest -> {
             Hub.fqHub(hubResourceSiteRequest, Hub.VAR_hubResource, hubResource).onSuccess(oHub -> {
               try {
-                if(oHub == null) {
-                  RuntimeException ex = new RuntimeException(String.format("Could not find a matching Hub %s", hubResource));
-                  LOG.error(ex.getMessage(), ex);
-                  promise.fail(ex);
-                } else {
-                  if(!Objects.equals(old_hubResource, hubResource))
-                    json.put(Hub.varJson(Hub.VAR_hubResource, patch), hubResource);
+                if(!Objects.equals(old_hubResource, hubResource))
+                  json.put(Hub.varJson(Hub.VAR_hubResource, patch), hubResource);
 
                   String old_hubId = Cluster.staticJsonHubId(o.getHubId());
                   String new_hubId = json.getString(Cluster.varJson(Cluster.VAR_hubId, patch));
@@ -3923,7 +3918,6 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
                     // json.put(Cluster.varJson(Cluster.VAR_statusNodes, patch), statusNodes);
 
                   promise.complete(json);
-                }
               } catch(Exception ex) {
                 LOG.error(String.format("upsertCluster failed. "), ex);
                 promise.tryFail(ex);

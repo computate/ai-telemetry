@@ -1072,22 +1072,23 @@ public abstract class TimeZoneGen<DEV> extends BaseResult {
   // apiRequest //
   //////////////////
 
-  public void apiRequestTimeZone() {
+  public void apiRequestTimeZone(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof TimeZone) {
       TimeZone original = (TimeZone)o;
-      if(!Objects.equals(abbreviation, original.getAbbreviation()))
-        apiRequest.addVars("abbreviation");
-      if(!Objects.equals(location, original.getLocation()))
-        apiRequest.addVars("location");
-      if(!Objects.equals(name, original.getName()))
-        apiRequest.addVars("name");
-      if(!Objects.equals(displayName, original.getDisplayName()))
-        apiRequest.addVars("displayName");
-      if(!Objects.equals(id, original.getId()))
-        apiRequest.addVars("id");
-      super.apiRequestBaseResult();
+      if(!Objects.equals(abbreviation, original.getAbbreviation()) || jsonObject.containsKey(TimeZone.varJson(TimeZone.VAR_abbreviation, patch)) && jsonObject.getValue(TimeZone.varJson(TimeZone.VAR_abbreviation, patch)) == null)
+        apiRequest.addVars(TimeZone.VAR_abbreviation);
+      if(!Objects.equals(location, original.getLocation()) || jsonObject.containsKey(TimeZone.varJson(TimeZone.VAR_location, patch)) && jsonObject.getValue(TimeZone.varJson(TimeZone.VAR_location, patch)) == null)
+        apiRequest.addVars(TimeZone.VAR_location);
+      if(!Objects.equals(name, original.getName()) || jsonObject.containsKey(TimeZone.varJson(TimeZone.VAR_name, patch)) && jsonObject.getValue(TimeZone.varJson(TimeZone.VAR_name, patch)) == null)
+        apiRequest.addVars(TimeZone.VAR_name);
+      if(!Objects.equals(displayName, original.getDisplayName()) || jsonObject.containsKey(TimeZone.varJson(TimeZone.VAR_displayName, patch)) && jsonObject.getValue(TimeZone.varJson(TimeZone.VAR_displayName, patch)) == null)
+        apiRequest.addVars(TimeZone.VAR_displayName);
+      if(!Objects.equals(id, original.getId()) || jsonObject.containsKey(TimeZone.varJson(TimeZone.VAR_id, patch)) && jsonObject.getValue(TimeZone.varJson(TimeZone.VAR_id, patch)) == null)
+        apiRequest.addVars(TimeZone.VAR_id);
+      super.apiRequestBaseResult(patch);
     }
   }
 

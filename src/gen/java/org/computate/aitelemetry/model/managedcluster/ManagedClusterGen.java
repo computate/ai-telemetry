@@ -894,18 +894,19 @@ public abstract class ManagedClusterGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestManagedCluster() {
+  public void apiRequestManagedCluster(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof ManagedCluster) {
       ManagedCluster original = (ManagedCluster)o;
-      if(!Objects.equals(id, original.getId()))
-        apiRequest.addVars("id");
-      if(!Objects.equals(state, original.getState()))
-        apiRequest.addVars("state");
-      if(!Objects.equals(consoleUrl, original.getConsoleUrl()))
-        apiRequest.addVars("consoleUrl");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(id, original.getId()) || jsonObject.containsKey(ManagedCluster.varJson(ManagedCluster.VAR_id, patch)) && jsonObject.getValue(ManagedCluster.varJson(ManagedCluster.VAR_id, patch)) == null)
+        apiRequest.addVars(ManagedCluster.VAR_id);
+      if(!Objects.equals(state, original.getState()) || jsonObject.containsKey(ManagedCluster.varJson(ManagedCluster.VAR_state, patch)) && jsonObject.getValue(ManagedCluster.varJson(ManagedCluster.VAR_state, patch)) == null)
+        apiRequest.addVars(ManagedCluster.VAR_state);
+      if(!Objects.equals(consoleUrl, original.getConsoleUrl()) || jsonObject.containsKey(ManagedCluster.varJson(ManagedCluster.VAR_consoleUrl, patch)) && jsonObject.getValue(ManagedCluster.varJson(ManagedCluster.VAR_consoleUrl, patch)) == null)
+        apiRequest.addVars(ManagedCluster.VAR_consoleUrl);
+      super.apiRequestBaseModel(patch);
     }
   }
 

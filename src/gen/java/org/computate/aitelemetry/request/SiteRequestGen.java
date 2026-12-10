@@ -600,7 +600,7 @@ public abstract class SiteRequestGen<DEV> extends Object {
     this.seeArchived = SiteRequest.staticSetSeeArchived(siteRequest_, o);
   }
   public static Boolean staticSetSeeArchived(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected SiteRequest seeArchivedInit() {
     Wrap<Boolean> seeArchivedWrap = new Wrap<Boolean>().var("seeArchived");
@@ -1367,7 +1367,7 @@ public abstract class SiteRequestGen<DEV> extends Object {
     this.filteredScope = SiteRequest.staticSetFilteredScope(siteRequest_, o);
   }
   public static Boolean staticSetFilteredScope(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected SiteRequest filteredScopeInit() {
     Wrap<Boolean> filteredScopeWrap = new Wrap<Boolean>().var("filteredScope");
@@ -1580,7 +1580,7 @@ public abstract class SiteRequestGen<DEV> extends Object {
     this.publicRead = SiteRequest.staticSetPublicRead(siteRequest_, o);
   }
   public static Boolean staticSetPublicRead(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected SiteRequest publicReadInit() {
     Wrap<Boolean> publicReadWrap = new Wrap<Boolean>().var("publicRead");

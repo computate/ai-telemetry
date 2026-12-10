@@ -991,20 +991,21 @@ public abstract class ClusterOrderGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestClusterOrder() {
+  public void apiRequestClusterOrder(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof ClusterOrder) {
       ClusterOrder original = (ClusterOrder)o;
-      if(!Objects.equals(id, original.getId()))
-        apiRequest.addVars("id");
-      if(!Objects.equals(templateId, original.getTemplateId()))
-        apiRequest.addVars("templateId");
-      if(!Objects.equals(state, original.getState()))
-        apiRequest.addVars("state");
-      if(!Objects.equals(clusterId, original.getClusterId()))
-        apiRequest.addVars("clusterId");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(id, original.getId()) || jsonObject.containsKey(ClusterOrder.varJson(ClusterOrder.VAR_id, patch)) && jsonObject.getValue(ClusterOrder.varJson(ClusterOrder.VAR_id, patch)) == null)
+        apiRequest.addVars(ClusterOrder.VAR_id);
+      if(!Objects.equals(templateId, original.getTemplateId()) || jsonObject.containsKey(ClusterOrder.varJson(ClusterOrder.VAR_templateId, patch)) && jsonObject.getValue(ClusterOrder.varJson(ClusterOrder.VAR_templateId, patch)) == null)
+        apiRequest.addVars(ClusterOrder.VAR_templateId);
+      if(!Objects.equals(state, original.getState()) || jsonObject.containsKey(ClusterOrder.varJson(ClusterOrder.VAR_state, patch)) && jsonObject.getValue(ClusterOrder.varJson(ClusterOrder.VAR_state, patch)) == null)
+        apiRequest.addVars(ClusterOrder.VAR_state);
+      if(!Objects.equals(clusterId, original.getClusterId()) || jsonObject.containsKey(ClusterOrder.varJson(ClusterOrder.VAR_clusterId, patch)) && jsonObject.getValue(ClusterOrder.varJson(ClusterOrder.VAR_clusterId, patch)) == null)
+        apiRequest.addVars(ClusterOrder.VAR_clusterId);
+      super.apiRequestBaseModel(patch);
     }
   }
 

@@ -2688,52 +2688,53 @@ public abstract class VirtualMachineGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestVirtualMachine() {
+  public void apiRequestVirtualMachine(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof VirtualMachine) {
       VirtualMachine original = (VirtualMachine)o;
-      if(!Objects.equals(hubId, original.getHubId()))
-        apiRequest.addVars("hubId");
-      if(!Objects.equals(hubResource, original.getHubResource()))
-        apiRequest.addVars("hubResource");
-      if(!Objects.equals(clusterName, original.getClusterName()))
-        apiRequest.addVars("clusterName");
-      if(!Objects.equals(clusterResource, original.getClusterResource()))
-        apiRequest.addVars("clusterResource");
-      if(!Objects.equals(vmProject, original.getVmProject()))
-        apiRequest.addVars("vmProject");
-      if(!Objects.equals(vmName, original.getVmName()))
-        apiRequest.addVars("vmName");
-      if(!Objects.equals(os, original.getOs()))
-        apiRequest.addVars("os");
-      if(!Objects.equals(vmResource, original.getVmResource()))
-        apiRequest.addVars("vmResource");
-      if(!Objects.equals(vmDisplayName, original.getVmDisplayName()))
-        apiRequest.addVars("vmDisplayName");
-      if(!Objects.equals(description, original.getDescription()))
-        apiRequest.addVars("description");
-      if(!Objects.equals(locationColors, original.getLocationColors()))
-        apiRequest.addVars("locationColors");
-      if(!Objects.equals(locationTitles, original.getLocationTitles()))
-        apiRequest.addVars("locationTitles");
-      if(!Objects.equals(locationLinks, original.getLocationLinks()))
-        apiRequest.addVars("locationLinks");
-      if(!Objects.equals(location, original.getLocation()))
-        apiRequest.addVars("location");
-      if(!Objects.equals(id, original.getId()))
-        apiRequest.addVars("id");
-      if(!Objects.equals(entityShortId, original.getEntityShortId()))
-        apiRequest.addVars("entityShortId");
-      if(!Objects.equals(ngsildTenant, original.getNgsildTenant()))
-        apiRequest.addVars("ngsildTenant");
-      if(!Objects.equals(ngsildPath, original.getNgsildPath()))
-        apiRequest.addVars("ngsildPath");
-      if(!Objects.equals(ngsildContext, original.getNgsildContext()))
-        apiRequest.addVars("ngsildContext");
-      if(!Objects.equals(ngsildData, original.getNgsildData()))
-        apiRequest.addVars("ngsildData");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(hubId, original.getHubId()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_hubId, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_hubId, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_hubId);
+      if(!Objects.equals(hubResource, original.getHubResource()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_hubResource, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_hubResource, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_hubResource);
+      if(!Objects.equals(clusterName, original.getClusterName()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_clusterName, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_clusterName, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_clusterName);
+      if(!Objects.equals(clusterResource, original.getClusterResource()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_clusterResource, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_clusterResource, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_clusterResource);
+      if(!Objects.equals(vmProject, original.getVmProject()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_vmProject, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_vmProject, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_vmProject);
+      if(!Objects.equals(vmName, original.getVmName()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_vmName, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_vmName, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_vmName);
+      if(!Objects.equals(os, original.getOs()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_os, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_os, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_os);
+      if(!Objects.equals(vmResource, original.getVmResource()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_vmResource, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_vmResource, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_vmResource);
+      if(!Objects.equals(vmDisplayName, original.getVmDisplayName()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_vmDisplayName, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_vmDisplayName, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_vmDisplayName);
+      if(!Objects.equals(description, original.getDescription()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_description, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_description, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_description);
+      if(!Objects.equals(locationColors, original.getLocationColors()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_locationColors, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_locationColors, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_locationColors);
+      if(!Objects.equals(locationTitles, original.getLocationTitles()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_locationTitles, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_locationTitles, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_locationTitles);
+      if(!Objects.equals(locationLinks, original.getLocationLinks()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_locationLinks, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_locationLinks, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_locationLinks);
+      if(!Objects.equals(location, original.getLocation()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_location, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_location, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_location);
+      if(!Objects.equals(id, original.getId()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_id, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_id, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_id);
+      if(!Objects.equals(entityShortId, original.getEntityShortId()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_entityShortId, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_entityShortId, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_entityShortId);
+      if(!Objects.equals(ngsildTenant, original.getNgsildTenant()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_ngsildTenant, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_ngsildTenant, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_ngsildTenant);
+      if(!Objects.equals(ngsildPath, original.getNgsildPath()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_ngsildPath, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_ngsildPath, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_ngsildPath);
+      if(!Objects.equals(ngsildContext, original.getNgsildContext()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_ngsildContext, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_ngsildContext, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_ngsildContext);
+      if(!Objects.equals(ngsildData, original.getNgsildData()) || jsonObject.containsKey(VirtualMachine.varJson(VirtualMachine.VAR_ngsildData, patch)) && jsonObject.getValue(VirtualMachine.varJson(VirtualMachine.VAR_ngsildData, patch)) == null)
+        apiRequest.addVars(VirtualMachine.VAR_ngsildData);
+      super.apiRequestBaseModel(patch);
     }
   }
 

@@ -1532,30 +1532,31 @@ public abstract class BareMetalNodeGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestBareMetalNode() {
+  public void apiRequestBareMetalNode(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof BareMetalNode) {
       BareMetalNode original = (BareMetalNode)o;
-      if(!Objects.equals(leaseInfo, original.getLeaseInfo()))
-        apiRequest.addVars("leaseInfo");
-      if(!Objects.equals(networkInfo, original.getNetworkInfo()))
-        apiRequest.addVars("networkInfo");
-      if(!Objects.equals(nodeId, original.getNodeId()))
-        apiRequest.addVars("nodeId");
-      if(!Objects.equals(nodeIsMaintenance, original.getNodeIsMaintenance()))
-        apiRequest.addVars("nodeIsMaintenance");
-      if(!Objects.equals(nodeLinks, original.getNodeLinks()))
-        apiRequest.addVars("nodeLinks");
-      if(!Objects.equals(nodeName, original.getNodeName()))
-        apiRequest.addVars("nodeName");
-      if(!Objects.equals(nodePowerState, original.getNodePowerState()))
-        apiRequest.addVars("nodePowerState");
-      if(!Objects.equals(nodeProvisionState, original.getNodeProvisionState()))
-        apiRequest.addVars("nodeProvisionState");
-      if(!Objects.equals(nodeResourceClass, original.getNodeResourceClass()))
-        apiRequest.addVars("nodeResourceClass");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(leaseInfo, original.getLeaseInfo()) || jsonObject.containsKey(BareMetalNode.varJson(BareMetalNode.VAR_leaseInfo, patch)) && jsonObject.getValue(BareMetalNode.varJson(BareMetalNode.VAR_leaseInfo, patch)) == null)
+        apiRequest.addVars(BareMetalNode.VAR_leaseInfo);
+      if(!Objects.equals(networkInfo, original.getNetworkInfo()) || jsonObject.containsKey(BareMetalNode.varJson(BareMetalNode.VAR_networkInfo, patch)) && jsonObject.getValue(BareMetalNode.varJson(BareMetalNode.VAR_networkInfo, patch)) == null)
+        apiRequest.addVars(BareMetalNode.VAR_networkInfo);
+      if(!Objects.equals(nodeId, original.getNodeId()) || jsonObject.containsKey(BareMetalNode.varJson(BareMetalNode.VAR_nodeId, patch)) && jsonObject.getValue(BareMetalNode.varJson(BareMetalNode.VAR_nodeId, patch)) == null)
+        apiRequest.addVars(BareMetalNode.VAR_nodeId);
+      if(!Objects.equals(nodeIsMaintenance, original.getNodeIsMaintenance()) || jsonObject.containsKey(BareMetalNode.varJson(BareMetalNode.VAR_nodeIsMaintenance, patch)) && jsonObject.getValue(BareMetalNode.varJson(BareMetalNode.VAR_nodeIsMaintenance, patch)) == null)
+        apiRequest.addVars(BareMetalNode.VAR_nodeIsMaintenance);
+      if(!Objects.equals(nodeLinks, original.getNodeLinks()) || jsonObject.containsKey(BareMetalNode.varJson(BareMetalNode.VAR_nodeLinks, patch)) && jsonObject.getValue(BareMetalNode.varJson(BareMetalNode.VAR_nodeLinks, patch)) == null)
+        apiRequest.addVars(BareMetalNode.VAR_nodeLinks);
+      if(!Objects.equals(nodeName, original.getNodeName()) || jsonObject.containsKey(BareMetalNode.varJson(BareMetalNode.VAR_nodeName, patch)) && jsonObject.getValue(BareMetalNode.varJson(BareMetalNode.VAR_nodeName, patch)) == null)
+        apiRequest.addVars(BareMetalNode.VAR_nodeName);
+      if(!Objects.equals(nodePowerState, original.getNodePowerState()) || jsonObject.containsKey(BareMetalNode.varJson(BareMetalNode.VAR_nodePowerState, patch)) && jsonObject.getValue(BareMetalNode.varJson(BareMetalNode.VAR_nodePowerState, patch)) == null)
+        apiRequest.addVars(BareMetalNode.VAR_nodePowerState);
+      if(!Objects.equals(nodeProvisionState, original.getNodeProvisionState()) || jsonObject.containsKey(BareMetalNode.varJson(BareMetalNode.VAR_nodeProvisionState, patch)) && jsonObject.getValue(BareMetalNode.varJson(BareMetalNode.VAR_nodeProvisionState, patch)) == null)
+        apiRequest.addVars(BareMetalNode.VAR_nodeProvisionState);
+      if(!Objects.equals(nodeResourceClass, original.getNodeResourceClass()) || jsonObject.containsKey(BareMetalNode.varJson(BareMetalNode.VAR_nodeResourceClass, patch)) && jsonObject.getValue(BareMetalNode.varJson(BareMetalNode.VAR_nodeResourceClass, patch)) == null)
+        apiRequest.addVars(BareMetalNode.VAR_nodeResourceClass);
+      super.apiRequestBaseModel(patch);
     }
   }
 

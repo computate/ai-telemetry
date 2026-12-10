@@ -584,7 +584,7 @@ public class ClusterRequestEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
                     if(apiRequest != null) {
                       apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                       if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                        o2.apiRequestClusterRequest();
+                        o2.apiRequestClusterRequest(true);
                         if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                           eventBus.publish("websocketClusterRequest", JsonObject.mapFrom(apiRequest).toString());
                       }
@@ -1040,7 +1040,7 @@ public class ClusterRequestEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
             ApiRequest apiRequest = siteRequest.getApiRequest_();
             if(apiRequest != null) {
               apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-              clusterRequest.apiRequestClusterRequest();
+              clusterRequest.apiRequestClusterRequest(false);
               eventBus.publish("websocketClusterRequest", JsonObject.mapFrom(apiRequest).toString());
             }
             promise2.complete(clusterRequest);
@@ -1057,7 +1057,7 @@ public class ClusterRequestEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
           ApiRequest apiRequest = siteRequest.getApiRequest_();
           if(apiRequest != null) {
             apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-            clusterRequest.apiRequestClusterRequest();
+            clusterRequest.apiRequestClusterRequest(true);
             eventBus.publish("websocketClusterRequest", JsonObject.mapFrom(apiRequest).toString());
           }
           promise.complete(clusterRequest);
@@ -1301,47 +1301,39 @@ public class ClusterRequestEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
     user(serviceRequest, SiteRequest.class, SiteUser.class, SiteUser.getClassApiAddress(), "postSiteUserFuture", "patchSiteUserFuture", classPublicRead).onSuccess(siteRequest -> {
       try {
         siteRequest.setLang("enUS");
-        ClusterRequest.authorizationClusterRequest(siteRequest, webClient, classPublicRead, "DELETE", "DELETE", "DELETE").onSuccess(authorizationDecisionResponse -> {
-          ClusterRequest.authorizationScopesClusterRequest(authorizationDecisionResponse, siteRequest, webClient, classPublicRead, "DELETE", "DELETE", "DELETE").onSuccess(siteRequest2 -> {
-            List<String> scopes2 = siteRequest2.getScopes();
-            searchClusterRequestList(siteRequest2, false, true, true, "DELETE").onSuccess(listClusterRequest -> {
-              try {
-                ApiRequest apiRequest = new ApiRequest();
-                apiRequest.setRows(listClusterRequest.getRequest().getRows());
-                apiRequest.setNumFound(listClusterRequest.getResponse().getResponse().getNumFound());
-                apiRequest.setNumPATCH(0L);
-                apiRequest.initDeepApiRequest(siteRequest2);
-                siteRequest2.setApiRequest_(apiRequest);
-                if(apiRequest.getNumFound() == 1L)
-                  apiRequest.setOriginal(listClusterRequest.first());
-                apiRequest.setSolrId(Optional.ofNullable(listClusterRequest.first()).map(o2 -> o2.getSolrId()).orElse(null));
-                eventBus.publish("websocketClusterRequest", JsonObject.mapFrom(apiRequest).toString());
+        SiteRequest siteRequest2 = siteRequest;
+        searchClusterRequestList(siteRequest2, false, true, true, "DELETE").onSuccess(listClusterRequest -> {
+          try {
+            ApiRequest apiRequest = new ApiRequest();
+            apiRequest.setRows(listClusterRequest.getRequest().getRows());
+            apiRequest.setNumFound(listClusterRequest.getResponse().getResponse().getNumFound());
+            apiRequest.setNumPATCH(0L);
+            apiRequest.initDeepApiRequest(siteRequest2);
+            siteRequest2.setApiRequest_(apiRequest);
+            if(apiRequest.getNumFound() == 1L)
+              apiRequest.setOriginal(listClusterRequest.first());
+            apiRequest.setSolrId(Optional.ofNullable(listClusterRequest.first()).map(o2 -> o2.getSolrId()).orElse(null));
+            eventBus.publish("websocketClusterRequest", JsonObject.mapFrom(apiRequest).toString());
 
-                listDELETEClusterRequest(apiRequest, listClusterRequest).onSuccess(e -> {
-                  response200DELETEClusterRequest(siteRequest2).onSuccess(response -> {
-                    LOG.debug(String.format("deleteClusterRequest succeeded. "));
-                    eventHandler.handle(Future.succeededFuture(response));
-                  }).onFailure(ex -> {
-                    LOG.error(String.format("deleteClusterRequest failed. "), ex);
-                    error(siteRequest2, eventHandler, ex);
-                  });
-                }).onFailure(ex -> {
-                  LOG.error(String.format("deleteClusterRequest failed. "), ex);
-                  error(siteRequest2, eventHandler, ex);
-                });
-              } catch(Exception ex) {
+            listDELETEClusterRequest(apiRequest, listClusterRequest).onSuccess(e -> {
+              response200DELETEClusterRequest(siteRequest2).onSuccess(response -> {
+                LOG.debug(String.format("deleteClusterRequest succeeded. "));
+                eventHandler.handle(Future.succeededFuture(response));
+              }).onFailure(ex -> {
                 LOG.error(String.format("deleteClusterRequest failed. "), ex);
                 error(siteRequest2, eventHandler, ex);
-              }
+              });
             }).onFailure(ex -> {
               LOG.error(String.format("deleteClusterRequest failed. "), ex);
               error(siteRequest2, eventHandler, ex);
             });
-          }).onFailure(ex -> {
-            error(null, eventHandler, ex);
-          });
+          } catch(Exception ex) {
+            LOG.error(String.format("deleteClusterRequest failed. "), ex);
+            error(siteRequest2, eventHandler, ex);
+          }
         }).onFailure(ex -> {
-          error(null, eventHandler, ex);
+          LOG.error(String.format("deleteClusterRequest failed. "), ex);
+          error(siteRequest2, eventHandler, ex);
         });
       } catch(Exception ex) {
         LOG.error(String.format("deleteClusterRequest failed. "), ex);
@@ -1489,7 +1481,7 @@ public class ClusterRequestEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestClusterRequest();
+                    o2.apiRequestClusterRequest(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketClusterRequest", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -1651,39 +1643,31 @@ public class ClusterRequestEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
     user(serviceRequest, SiteRequest.class, SiteUser.class, SiteUser.getClassApiAddress(), "postSiteUserFuture", "patchSiteUserFuture", classPublicRead).onSuccess(siteRequest -> {
       try {
         siteRequest.setLang("enUS");
-        ClusterRequest.authorizationClusterRequest(siteRequest, webClient, classPublicRead, "PUTImport", "PUT", "PUT").onSuccess(authorizationDecisionResponse -> {
-          ClusterRequest.authorizationScopesClusterRequest(authorizationDecisionResponse, siteRequest, webClient, classPublicRead, "PUTImport", "PUT", "PUT").onSuccess(siteRequest2 -> {
-            List<String> scopes2 = siteRequest2.getScopes();
-            ApiRequest apiRequest = new ApiRequest();
-            JsonArray jsonArray = Optional.ofNullable(siteRequest2.getJsonObject()).map(o -> o.getJsonArray("list")).orElse(new JsonArray());
-            apiRequest.setRows(Long.valueOf(jsonArray.size()));
-            apiRequest.setNumFound(Long.valueOf(jsonArray.size()));
-            apiRequest.setNumPATCH(0L);
-            apiRequest.initDeepApiRequest(siteRequest2);
-            siteRequest2.setApiRequest_(apiRequest);
-            eventBus.publish("websocketClusterRequest", JsonObject.mapFrom(apiRequest).toString());
-            varsClusterRequest(siteRequest2).onSuccess(d -> {
-              listPUTImportClusterRequest(apiRequest, siteRequest2).onSuccess(e -> {
-                response200PUTImportClusterRequest(siteRequest2).onSuccess(response -> {
-                  LOG.debug(String.format("putimportClusterRequest succeeded. "));
-                  eventHandler.handle(Future.succeededFuture(response));
-                }).onFailure(ex -> {
-                  LOG.error(String.format("putimportClusterRequest failed. "), ex);
-                  error(siteRequest2, eventHandler, ex);
-                });
-              }).onFailure(ex -> {
-                LOG.error(String.format("putimportClusterRequest failed. "), ex);
-                error(siteRequest2, eventHandler, ex);
-              });
+        SiteRequest siteRequest2 = siteRequest;
+        ApiRequest apiRequest = new ApiRequest();
+        JsonArray jsonArray = Optional.ofNullable(siteRequest2.getJsonObject()).map(o -> o.getJsonArray("list")).orElse(new JsonArray());
+        apiRequest.setRows(Long.valueOf(jsonArray.size()));
+        apiRequest.setNumFound(Long.valueOf(jsonArray.size()));
+        apiRequest.setNumPATCH(0L);
+        apiRequest.initDeepApiRequest(siteRequest2);
+        siteRequest2.setApiRequest_(apiRequest);
+        eventBus.publish("websocketClusterRequest", JsonObject.mapFrom(apiRequest).toString());
+        varsClusterRequest(siteRequest2).onSuccess(d -> {
+          listPUTImportClusterRequest(apiRequest, siteRequest2).onSuccess(e -> {
+            response200PUTImportClusterRequest(siteRequest2).onSuccess(response -> {
+              LOG.debug(String.format("putimportClusterRequest succeeded. "));
+              eventHandler.handle(Future.succeededFuture(response));
             }).onFailure(ex -> {
               LOG.error(String.format("putimportClusterRequest failed. "), ex);
               error(siteRequest2, eventHandler, ex);
             });
           }).onFailure(ex -> {
-            error(null, eventHandler, ex);
+            LOG.error(String.format("putimportClusterRequest failed. "), ex);
+            error(siteRequest2, eventHandler, ex);
           });
         }).onFailure(ex -> {
-          error(null, eventHandler, ex);
+          LOG.error(String.format("putimportClusterRequest failed. "), ex);
+          error(siteRequest2, eventHandler, ex);
         });
       } catch(Exception ex) {
         LOG.error(String.format("putimportClusterRequest failed. "), ex);
@@ -2198,25 +2182,17 @@ public class ClusterRequestEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
     user(serviceRequest, SiteRequest.class, SiteUser.class, SiteUser.getClassApiAddress(), "postSiteUserFuture", "patchSiteUserFuture", classPublicRead).onSuccess(siteRequest -> {
       try {
         siteRequest.setLang("enUS");
-        ClusterRequest.authorizationClusterRequest(siteRequest, webClient, classPublicRead, "EditPage", "GET", "GET").onSuccess(authorizationDecisionResponse -> {
-          ClusterRequest.authorizationScopesClusterRequest(authorizationDecisionResponse, siteRequest, webClient, classPublicRead, "EditPage", "GET", "GET").onSuccess(siteRequest2 -> {
-            searchClusterRequestList(siteRequest2, false, true, false, "GET").onSuccess(listClusterRequest -> {
-              response200EditPageClusterRequest(listClusterRequest).onSuccess(response -> {
-                eventHandler.handle(Future.succeededFuture(response));
-                LOG.debug(String.format("editpageClusterRequest succeeded. "));
-              }).onFailure(ex -> {
-                LOG.error(String.format("editpageClusterRequest failed. "), ex);
-                error(siteRequest, eventHandler, ex);
-              });
+        searchClusterRequestList(siteRequest, false, true, false, "GET").onSuccess(listClusterRequest -> {
+          response200EditPageClusterRequest(listClusterRequest).onSuccess(response -> {
+            eventHandler.handle(Future.succeededFuture(response));
+            LOG.debug(String.format("editpageClusterRequest succeeded. "));
           }).onFailure(ex -> {
-              LOG.error(String.format("editpageClusterRequest failed. "), ex);
-              error(siteRequest, eventHandler, ex);
-            });
-          }).onFailure(ex -> {
-            error(null, eventHandler, ex);
+            LOG.error(String.format("editpageClusterRequest failed. "), ex);
+            error(siteRequest, eventHandler, ex);
           });
-        }).onFailure(ex -> {
-          error(null, eventHandler, ex);
+          }).onFailure(ex -> {
+          LOG.error(String.format("editpageClusterRequest failed. "), ex);
+          error(siteRequest, eventHandler, ex);
         });
       } catch(Exception ex) {
         LOG.error(String.format("editpageClusterRequest failed. "), ex);
@@ -2469,25 +2445,17 @@ public class ClusterRequestEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
     user(serviceRequest, SiteRequest.class, SiteUser.class, SiteUser.getClassApiAddress(), "postSiteUserFuture", "patchSiteUserFuture", classPublicRead).onSuccess(siteRequest -> {
       try {
         siteRequest.setLang("enUS");
-        ClusterRequest.authorizationClusterRequest(siteRequest, webClient, classPublicRead, "UserPage", "GET", "GET").onSuccess(authorizationDecisionResponse -> {
-          ClusterRequest.authorizationScopesClusterRequest(authorizationDecisionResponse, siteRequest, webClient, classPublicRead, "UserPage", "GET", "GET").onSuccess(siteRequest2 -> {
-            searchClusterRequestList(siteRequest2, false, true, false, "GET").onSuccess(listClusterRequest -> {
-              response200UserPageClusterRequest(listClusterRequest).onSuccess(response -> {
-                eventHandler.handle(Future.succeededFuture(response));
-                LOG.debug(String.format("userpageClusterRequest succeeded. "));
-              }).onFailure(ex -> {
-                LOG.error(String.format("userpageClusterRequest failed. "), ex);
-                error(siteRequest, eventHandler, ex);
-              });
+        searchClusterRequestList(siteRequest, false, true, false, "GET").onSuccess(listClusterRequest -> {
+          response200UserPageClusterRequest(listClusterRequest).onSuccess(response -> {
+            eventHandler.handle(Future.succeededFuture(response));
+            LOG.debug(String.format("userpageClusterRequest succeeded. "));
           }).onFailure(ex -> {
-              LOG.error(String.format("userpageClusterRequest failed. "), ex);
-              error(siteRequest, eventHandler, ex);
-            });
-          }).onFailure(ex -> {
-            error(null, eventHandler, ex);
+            LOG.error(String.format("userpageClusterRequest failed. "), ex);
+            error(siteRequest, eventHandler, ex);
           });
-        }).onFailure(ex -> {
-          error(null, eventHandler, ex);
+          }).onFailure(ex -> {
+          LOG.error(String.format("userpageClusterRequest failed. "), ex);
+          error(siteRequest, eventHandler, ex);
         });
       } catch(Exception ex) {
         LOG.error(String.format("userpageClusterRequest failed. "), ex);
@@ -2741,47 +2709,39 @@ public class ClusterRequestEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
     user(serviceRequest, SiteRequest.class, SiteUser.class, SiteUser.getClassApiAddress(), "postSiteUserFuture", "patchSiteUserFuture", classPublicRead).onSuccess(siteRequest -> {
       try {
         siteRequest.setLang("enUS");
-        ClusterRequest.authorizationClusterRequest(siteRequest, webClient, classPublicRead, "DELETEFilter", "DELETE", "DELETE").onSuccess(authorizationDecisionResponse -> {
-          ClusterRequest.authorizationScopesClusterRequest(authorizationDecisionResponse, siteRequest, webClient, classPublicRead, "DELETEFilter", "DELETE", "DELETE").onSuccess(siteRequest2 -> {
-            List<String> scopes2 = siteRequest2.getScopes();
-            searchClusterRequestList(siteRequest2, false, true, true, "DELETE").onSuccess(listClusterRequest -> {
-              try {
-                ApiRequest apiRequest = new ApiRequest();
-                apiRequest.setRows(listClusterRequest.getRequest().getRows());
-                apiRequest.setNumFound(listClusterRequest.getResponse().getResponse().getNumFound());
-                apiRequest.setNumPATCH(0L);
-                apiRequest.initDeepApiRequest(siteRequest2);
-                siteRequest2.setApiRequest_(apiRequest);
-                if(apiRequest.getNumFound() == 1L)
-                  apiRequest.setOriginal(listClusterRequest.first());
-                apiRequest.setSolrId(Optional.ofNullable(listClusterRequest.first()).map(o2 -> o2.getSolrId()).orElse(null));
-                eventBus.publish("websocketClusterRequest", JsonObject.mapFrom(apiRequest).toString());
+        SiteRequest siteRequest2 = siteRequest;
+        searchClusterRequestList(siteRequest2, false, true, true, "DELETE").onSuccess(listClusterRequest -> {
+          try {
+            ApiRequest apiRequest = new ApiRequest();
+            apiRequest.setRows(listClusterRequest.getRequest().getRows());
+            apiRequest.setNumFound(listClusterRequest.getResponse().getResponse().getNumFound());
+            apiRequest.setNumPATCH(0L);
+            apiRequest.initDeepApiRequest(siteRequest2);
+            siteRequest2.setApiRequest_(apiRequest);
+            if(apiRequest.getNumFound() == 1L)
+              apiRequest.setOriginal(listClusterRequest.first());
+            apiRequest.setSolrId(Optional.ofNullable(listClusterRequest.first()).map(o2 -> o2.getSolrId()).orElse(null));
+            eventBus.publish("websocketClusterRequest", JsonObject.mapFrom(apiRequest).toString());
 
-                listDELETEFilterClusterRequest(apiRequest, listClusterRequest).onSuccess(e -> {
-                  response200DELETEFilterClusterRequest(siteRequest2).onSuccess(response -> {
-                    LOG.debug(String.format("deletefilterClusterRequest succeeded. "));
-                    eventHandler.handle(Future.succeededFuture(response));
-                  }).onFailure(ex -> {
-                    LOG.error(String.format("deletefilterClusterRequest failed. "), ex);
-                    error(siteRequest2, eventHandler, ex);
-                  });
-                }).onFailure(ex -> {
-                  LOG.error(String.format("deletefilterClusterRequest failed. "), ex);
-                  error(siteRequest2, eventHandler, ex);
-                });
-              } catch(Exception ex) {
+            listDELETEFilterClusterRequest(apiRequest, listClusterRequest).onSuccess(e -> {
+              response200DELETEFilterClusterRequest(siteRequest2).onSuccess(response -> {
+                LOG.debug(String.format("deletefilterClusterRequest succeeded. "));
+                eventHandler.handle(Future.succeededFuture(response));
+              }).onFailure(ex -> {
                 LOG.error(String.format("deletefilterClusterRequest failed. "), ex);
                 error(siteRequest2, eventHandler, ex);
-              }
+              });
             }).onFailure(ex -> {
               LOG.error(String.format("deletefilterClusterRequest failed. "), ex);
               error(siteRequest2, eventHandler, ex);
             });
-          }).onFailure(ex -> {
-            error(null, eventHandler, ex);
-          });
+          } catch(Exception ex) {
+            LOG.error(String.format("deletefilterClusterRequest failed. "), ex);
+            error(siteRequest2, eventHandler, ex);
+          }
         }).onFailure(ex -> {
-          error(null, eventHandler, ex);
+          LOG.error(String.format("deletefilterClusterRequest failed. "), ex);
+          error(siteRequest2, eventHandler, ex);
         });
       } catch(Exception ex) {
         LOG.error(String.format("deletefilterClusterRequest failed. "), ex);
@@ -2929,7 +2889,7 @@ public class ClusterRequestEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestClusterRequest();
+                    o2.apiRequestClusterRequest(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketClusterRequest", JsonObject.mapFrom(apiRequest).toString());
                   }

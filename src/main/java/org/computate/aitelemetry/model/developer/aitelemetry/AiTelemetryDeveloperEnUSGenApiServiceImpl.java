@@ -594,7 +594,7 @@ public class AiTelemetryDeveloperEnUSGenApiServiceImpl extends BaseApiServiceImp
           if(apiRequest != null) {
             apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
             if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-              o.apiRequestAiTelemetryDeveloper();
+              o.apiRequestAiTelemetryDeveloper(true);
               if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                 eventBus.publish("websocketAiTelemetryDeveloper", JsonObject.mapFrom(apiRequest).toString());
             }

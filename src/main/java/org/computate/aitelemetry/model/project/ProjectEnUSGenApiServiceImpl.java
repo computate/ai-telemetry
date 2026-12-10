@@ -303,7 +303,7 @@ public class ProjectEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/project/ProjectGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/project/ProjectEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -885,7 +885,7 @@ public class ProjectEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
                     if(apiRequest != null) {
                       apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                       if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                        o2.apiRequestProject();
+                        o2.apiRequestProject(true);
                         if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                           eventBus.publish("websocketProject", JsonObject.mapFrom(apiRequest).toString());
                       }
@@ -1541,7 +1541,7 @@ public class ProjectEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
             ApiRequest apiRequest = siteRequest.getApiRequest_();
             if(apiRequest != null) {
               apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-              project.apiRequestProject();
+              project.apiRequestProject(false);
               eventBus.publish("websocketProject", JsonObject.mapFrom(apiRequest).toString());
             }
             promise2.complete(project);
@@ -1558,7 +1558,7 @@ public class ProjectEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
           ApiRequest apiRequest = siteRequest.getApiRequest_();
           if(apiRequest != null) {
             apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-            project.apiRequestProject();
+            project.apiRequestProject(true);
             eventBus.publish("websocketProject", JsonObject.mapFrom(apiRequest).toString());
           }
           promise.complete(project);
@@ -2190,7 +2190,7 @@ public class ProjectEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestProject();
+                    o2.apiRequestProject(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketProject", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -2782,7 +2782,7 @@ public class ProjectEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/project/ProjectGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/project/ProjectEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -3053,7 +3053,7 @@ public class ProjectEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/project/ProjectGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/project/ProjectEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -3413,7 +3413,7 @@ public class ProjectEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestProject();
+                    o2.apiRequestProject(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketProject", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -3927,41 +3927,26 @@ public class ProjectEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
           Tenant.authorizationScopesTenant(tenantResourceAuthorizationDecisionResponse, siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(tenantResourceSiteRequest -> {
             Tenant.fqTenant(tenantResourceSiteRequest, Tenant.VAR_tenantResource, tenantResource).onSuccess(oTenant -> {
               try {
-                if(oTenant == null) {
-                  RuntimeException ex = new RuntimeException(String.format("Could not find a matching Tenant %s", tenantResource));
-                  LOG.error(ex.getMessage(), ex);
-                  promise.fail(ex);
-                } else {
-                  if(!Objects.equals(old_tenantResource, tenantResource))
-                    json.put(Tenant.varJson(Tenant.VAR_tenantResource, patch), tenantResource);
-                  String old_hubResource = Project.staticJsonHubResource(o.getHubResource());
-                  String new_hubResource = json.getString(Project.varJson(Project.VAR_hubResource, patch));
-                  String hubResource = Optional.ofNullable(Optional.ofNullable(new_hubResource).orElse(old_hubResource)).orElse(null);
-                  Hub.authorizationHub(siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(hubResourceAuthorizationDecisionResponse -> {
-                    Hub.authorizationScopesHub(hubResourceAuthorizationDecisionResponse, siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(hubResourceSiteRequest -> {
-                      Hub.fqHub(hubResourceSiteRequest, Hub.VAR_hubResource, hubResource).onSuccess(oHub -> {
-                        try {
-                          if(oHub == null) {
-                            RuntimeException ex = new RuntimeException(String.format("Could not find a matching Hub %s", hubResource));
-                            LOG.error(ex.getMessage(), ex);
-                            promise.fail(ex);
-                          } else {
-                            if(!Objects.equals(old_hubResource, hubResource))
-                              json.put(Hub.varJson(Hub.VAR_hubResource, patch), hubResource);
-                            String old_clusterResource = Project.staticJsonClusterResource(o.getClusterResource());
-                            String new_clusterResource = json.getString(Project.varJson(Project.VAR_clusterResource, patch));
-                            String clusterResource = Optional.ofNullable(Optional.ofNullable(new_clusterResource).orElse(old_clusterResource)).orElse(null);
-                            Cluster.authorizationCluster(siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceAuthorizationDecisionResponse -> {
-                              Cluster.authorizationScopesCluster(clusterResourceAuthorizationDecisionResponse, siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceSiteRequest -> {
-                                Cluster.fqCluster(clusterResourceSiteRequest, Cluster.VAR_clusterResource, clusterResource).onSuccess(oCluster -> {
-                                  try {
-                                    if(oCluster == null) {
-                                      RuntimeException ex = new RuntimeException(String.format("Could not find a matching Cluster %s", clusterResource));
-                                      LOG.error(ex.getMessage(), ex);
-                                      promise.fail(ex);
-                                    } else {
-                                      if(!Objects.equals(old_clusterResource, clusterResource))
-                                        json.put(Cluster.varJson(Cluster.VAR_clusterResource, patch), clusterResource);
+                if(!Objects.equals(old_tenantResource, tenantResource))
+                  json.put(Tenant.varJson(Tenant.VAR_tenantResource, patch), tenantResource);
+                String old_hubResource = Project.staticJsonHubResource(o.getHubResource());
+                String new_hubResource = json.getString(Project.varJson(Project.VAR_hubResource, patch));
+                String hubResource = Optional.ofNullable(Optional.ofNullable(new_hubResource).orElse(old_hubResource)).orElse(null);
+                Hub.authorizationHub(siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(hubResourceAuthorizationDecisionResponse -> {
+                  Hub.authorizationScopesHub(hubResourceAuthorizationDecisionResponse, siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(hubResourceSiteRequest -> {
+                    Hub.fqHub(hubResourceSiteRequest, Hub.VAR_hubResource, hubResource).onSuccess(oHub -> {
+                      try {
+                        if(!Objects.equals(old_hubResource, hubResource))
+                          json.put(Hub.varJson(Hub.VAR_hubResource, patch), hubResource);
+                        String old_clusterResource = Project.staticJsonClusterResource(o.getClusterResource());
+                        String new_clusterResource = json.getString(Project.varJson(Project.VAR_clusterResource, patch));
+                        String clusterResource = Optional.ofNullable(Optional.ofNullable(new_clusterResource).orElse(old_clusterResource)).orElse(null);
+                        Cluster.authorizationCluster(siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceAuthorizationDecisionResponse -> {
+                          Cluster.authorizationScopesCluster(clusterResourceAuthorizationDecisionResponse, siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceSiteRequest -> {
+                            Cluster.fqCluster(clusterResourceSiteRequest, Cluster.VAR_clusterResource, clusterResource).onSuccess(oCluster -> {
+                              try {
+                                if(!Objects.equals(old_clusterResource, clusterResource))
+                                  json.put(Cluster.varJson(Cluster.VAR_clusterResource, patch), clusterResource);
 
                                       String old_localClusterName = Project.staticJsonLocalClusterName(o.getLocalClusterName());
                                       String new_localClusterName = json.getString(Project.varJson(Project.VAR_localClusterName, patch));
@@ -4121,7 +4106,6 @@ public class ProjectEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
                                         // json.put(Project.varJson(Project.VAR_statusPageTemplateUri, patch), statusPageTemplateUri);
 
                                       promise.complete(json);
-                                    }
                                   } catch(Exception ex) {
                                     LOG.error(String.format("upsertProject failed. "), ex);
                                     promise.tryFail(ex);
@@ -4135,7 +4119,6 @@ public class ProjectEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
                             }).onFailure(ex -> {
                               promise.fail(ex);
                             });
-                          }
                         } catch(Exception ex) {
                           LOG.error(String.format("upsertProject failed. "), ex);
                           promise.tryFail(ex);
@@ -4149,7 +4132,6 @@ public class ProjectEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
                   }).onFailure(ex -> {
                     promise.fail(ex);
                   });
-                }
               } catch(Exception ex) {
                 LOG.error(String.format("upsertProject failed. "), ex);
                 promise.tryFail(ex);

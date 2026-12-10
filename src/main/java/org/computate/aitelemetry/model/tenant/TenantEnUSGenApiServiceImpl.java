@@ -604,7 +604,7 @@ public class TenantEnUSGenApiServiceImpl extends BaseApiServiceImpl implements T
                     if(apiRequest != null) {
                       apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                       if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                        o2.apiRequestTenant();
+                        o2.apiRequestTenant(true);
                         if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                           eventBus.publish("websocketTenant", JsonObject.mapFrom(apiRequest).toString());
                       }
@@ -1055,7 +1055,7 @@ public class TenantEnUSGenApiServiceImpl extends BaseApiServiceImpl implements T
             ApiRequest apiRequest = siteRequest.getApiRequest_();
             if(apiRequest != null) {
               apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-              tenant.apiRequestTenant();
+              tenant.apiRequestTenant(false);
               eventBus.publish("websocketTenant", JsonObject.mapFrom(apiRequest).toString());
             }
             promise2.complete(tenant);
@@ -1072,7 +1072,7 @@ public class TenantEnUSGenApiServiceImpl extends BaseApiServiceImpl implements T
           ApiRequest apiRequest = siteRequest.getApiRequest_();
           if(apiRequest != null) {
             apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-            tenant.apiRequestTenant();
+            tenant.apiRequestTenant(true);
             eventBus.publish("websocketTenant", JsonObject.mapFrom(apiRequest).toString());
           }
           promise.complete(tenant);
@@ -1518,7 +1518,7 @@ public class TenantEnUSGenApiServiceImpl extends BaseApiServiceImpl implements T
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestTenant();
+                    o2.apiRequestTenant(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketTenant", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -2681,7 +2681,7 @@ public class TenantEnUSGenApiServiceImpl extends BaseApiServiceImpl implements T
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestTenant();
+                    o2.apiRequestTenant(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketTenant", JsonObject.mapFrom(apiRequest).toString());
                   }

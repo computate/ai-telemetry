@@ -63,8 +63,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.math.RoundingMode;
 import java.util.Map;
-import java.lang.Boolean;
 import java.lang.String;
+import java.lang.Boolean;
 import java.lang.Integer;
 import org.computate.vertx.search.list.SearchList;
 import org.computate.aitelemetry.page.SitePage;
@@ -248,21 +248,83 @@ public abstract class SitePageGen<DEV> extends BaseResult {
   public static final String DELETE_enUS_OpenApiUri = "/en-us/api/article/{pageId}";
   public static final String DELETE_enUS_StringFormatUri = "/en-us/api/article/%s";
   public static final String DELETE_enUS_StringFormatUrl = "%s/en-us/api/article/%s";
+  public static final String DisplayPage_enUS_OpenApiUri = "/en-us/view/article/{pageId}";
+  public static final String DisplayPage_enUS_StringFormatUri = "/en-us/view/article/%s";
+  public static final String DisplayPage_enUS_StringFormatUrl = "%s/en-us/view/article/%s";
   public static final String SearchPage_enUS_OpenApiUri = "/en-us/search/article";
   public static final String SearchPage_enUS_StringFormatUri = "/en-us/search/article";
   public static final String SearchPage_enUS_StringFormatUrl = "%s/en-us/search/article";
   public static final String EditPage_enUS_OpenApiUri = "/en-us/edit/article/{pageId}";
   public static final String EditPage_enUS_StringFormatUri = "/en-us/edit/article/%s";
   public static final String EditPage_enUS_StringFormatUrl = "%s/en-us/edit/article/%s";
-  public static final String DisplayPage_enUS_OpenApiUri = "/en-us/view/article/{pageId}";
-  public static final String DisplayPage_enUS_StringFormatUri = "/en-us/view/article/%s";
-  public static final String DisplayPage_enUS_StringFormatUrl = "%s/en-us/view/article/%s";
   public static final String DELETEFilter_enUS_OpenApiUri = "/en-us/api/article";
   public static final String DELETEFilter_enUS_StringFormatUri = "/en-us/api/article";
   public static final String DELETEFilter_enUS_StringFormatUrl = "%s/en-us/api/article";
 
   public static final String Icon = "<i class=\"{{ FONTAWESOME_STYLE }} fa-newspaper\"></i>";
   public static final Integer Rows = 100;
+
+	////////////////////////////
+  // displayPageTemplateUri //
+	////////////////////////////
+
+
+  /**
+   *  The entity displayPageTemplateUri
+   *	 is defined as null before being initialized. 
+   */
+  @JsonProperty
+  @JsonInclude(Include.NON_NULL)
+  protected String displayPageTemplateUri;
+
+  /**
+   * <br> The entity displayPageTemplateUri
+   *  is defined as null before being initialized. 
+   * <br><a href="https://solr.apps-crc.testing/solr/#/computate/query?q=*:*&fq=partEstEntite_indexed_boolean:true&fq=classeNomCanonique_enUS_indexed_string:org.computate.aitelemetry.page.SitePage&fq=entiteVar_enUS_indexed_string:displayPageTemplateUri">Find the entity displayPageTemplateUri in Solr</a>
+   * <br>
+   * @param w is for wrapping a value to assign to this entity during initialization. 
+   **/
+  protected abstract void _displayPageTemplateUri(Wrap<String> w);
+
+  public String getDisplayPageTemplateUri() {
+    return displayPageTemplateUri;
+  }
+  public void setDisplayPageTemplateUri(String o) {
+    this.displayPageTemplateUri = SitePage.staticSetDisplayPageTemplateUri(siteRequest_, o);
+  }
+  public static String staticSetDisplayPageTemplateUri(SiteRequest siteRequest_, String o) {
+    return o;
+  }
+  protected SitePage displayPageTemplateUriInit() {
+    Wrap<String> displayPageTemplateUriWrap = new Wrap<String>().var("displayPageTemplateUri");
+    if(displayPageTemplateUri == null) {
+      _displayPageTemplateUri(displayPageTemplateUriWrap);
+      Optional.ofNullable(displayPageTemplateUriWrap.getO()).ifPresent(o -> {
+        setDisplayPageTemplateUri(o);
+      });
+    }
+    return (SitePage)this;
+  }
+
+  public static String staticSearchDisplayPageTemplateUri(SiteRequest siteRequest_, String o) {
+    return o;
+  }
+
+  public static String staticSearchStrDisplayPageTemplateUri(SiteRequest siteRequest_, String o) {
+    return o == null ? null : o.toString();
+  }
+
+  public static String staticSearchFqDisplayPageTemplateUri(SiteRequest siteRequest_, String o) {
+    return SitePage.staticSearchDisplayPageTemplateUri(siteRequest_, SitePage.staticSetDisplayPageTemplateUri(siteRequest_, o)).toString();
+  }
+
+  public String sqlDisplayPageTemplateUri() {
+    return displayPageTemplateUri;
+  }
+
+  public static String staticJsonDisplayPageTemplateUri(String displayPageTemplateUri) {
+    return displayPageTemplateUri;
+  }
 
 	/////////////
   // article //
@@ -298,7 +360,7 @@ public abstract class SitePageGen<DEV> extends BaseResult {
     this.article = SitePage.staticSetArticle(siteRequest_, o);
   }
   public static Boolean staticSetArticle(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected SitePage articleInit() {
     Wrap<Boolean> articleWrap = new Wrap<Boolean>().var("article");
@@ -2390,6 +2452,7 @@ public abstract class SitePageGen<DEV> extends BaseResult {
     Future.future(a -> a.complete()).compose(a -> {
       Promise<Void> promise2 = Promise.promise();
       try {
+        displayPageTemplateUriInit();
         articleInit();
         githubOrgInit();
         siteNameInit();
@@ -2529,6 +2592,8 @@ public abstract class SitePageGen<DEV> extends BaseResult {
   public Object obtainSitePage(String var) {
     SitePage oSitePage = (SitePage)this;
     switch(var) {
+      case "displayPageTemplateUri":
+        return oSitePage.displayPageTemplateUri;
       case "article":
         return oSitePage.article;
       case "githubOrg":
@@ -2638,6 +2703,8 @@ public abstract class SitePageGen<DEV> extends BaseResult {
   }
   public static Object staticSetSitePage(String entityVar, SiteRequest siteRequest_, String v, SitePage o) {
     switch(entityVar) {
+    case "displayPageTemplateUri":
+      return SitePage.staticSetDisplayPageTemplateUri(siteRequest_, v);
     case "article":
       return SitePage.staticSetArticle(siteRequest_, v);
     case "githubOrg":
@@ -2813,6 +2880,8 @@ public abstract class SitePageGen<DEV> extends BaseResult {
   }
   public static Object staticSearchSitePage(String entityVar, SiteRequest siteRequest_, Object o) {
     switch(entityVar) {
+    case "displayPageTemplateUri":
+      return SitePage.staticSearchDisplayPageTemplateUri(siteRequest_, (String)o);
     case "article":
       return SitePage.staticSearchArticle(siteRequest_, (Boolean)o);
     case "githubOrg":
@@ -2891,6 +2960,8 @@ public abstract class SitePageGen<DEV> extends BaseResult {
   }
   public static String staticSearchStrSitePage(String entityVar, SiteRequest siteRequest_, Object o) {
     switch(entityVar) {
+    case "displayPageTemplateUri":
+      return SitePage.staticSearchStrDisplayPageTemplateUri(siteRequest_, (String)o);
     case "article":
       return SitePage.staticSearchStrArticle(siteRequest_, (Boolean)o);
     case "githubOrg":
@@ -2969,6 +3040,8 @@ public abstract class SitePageGen<DEV> extends BaseResult {
   }
   public static String staticSearchFqSitePage(String entityVar, SiteRequest siteRequest_, String o) {
     switch(entityVar) {
+    case "displayPageTemplateUri":
+      return SitePage.staticSearchFqDisplayPageTemplateUri(siteRequest_, o);
     case "article":
       return SitePage.staticSearchFqArticle(siteRequest_, o);
     case "githubOrg":
@@ -3059,7 +3132,13 @@ public abstract class SitePageGen<DEV> extends BaseResult {
   }
   public Object persistSitePage(String var, Object val) {
     String varLower = var.toLowerCase();
-      if("coursenum".equals(varLower)) {
+      if("displaypagetemplateuri".equals(varLower)) {
+        if(val instanceof String) {
+          setDisplayPageTemplateUri((String)val);
+        }
+        saves.add("displayPageTemplateUri");
+        return val;
+      } else if("coursenum".equals(varLower)) {
         if(val instanceof Integer) {
           setCourseNum((Integer)val);
         } else {
@@ -3175,6 +3254,12 @@ public abstract class SitePageGen<DEV> extends BaseResult {
     SitePage oSitePage = (SitePage)this;
     saves = Optional.ofNullable((ArrayList<String>)doc.get("saves_docvalues_strings")).orElse(new ArrayList<String>());
     if(saves != null) {
+
+      if(saves.contains("displayPageTemplateUri")) {
+        String displayPageTemplateUri = (String)doc.get("displayPageTemplateUri_docvalues_string");
+        if(displayPageTemplateUri != null)
+          oSitePage.setDisplayPageTemplateUri(displayPageTemplateUri);
+      }
 
       if(saves.contains("courseNum")) {
         Integer courseNum = (Integer)doc.get("courseNum_docvalues_int");
@@ -3310,6 +3395,9 @@ public abstract class SitePageGen<DEV> extends BaseResult {
   }
 
   public void indexSitePage(JsonObject doc) {
+    if(displayPageTemplateUri != null) {
+      doc.put("displayPageTemplateUri_docvalues_string", displayPageTemplateUri);
+    }
     if(courseNum != null) {
       doc.put("courseNum_docvalues_int", courseNum);
     }
@@ -3383,6 +3471,8 @@ public abstract class SitePageGen<DEV> extends BaseResult {
 
   public static String varStoredSitePage(String entityVar) {
     switch(entityVar) {
+      case "displayPageTemplateUri":
+        return "displayPageTemplateUri_docvalues_string";
       case "courseNum":
         return "courseNum_docvalues_int";
       case "lessonNum":
@@ -3432,6 +3522,8 @@ public abstract class SitePageGen<DEV> extends BaseResult {
 
   public static String varIndexedSitePage(String entityVar) {
     switch(entityVar) {
+      case "displayPageTemplateUri":
+        return "displayPageTemplateUri_docvalues_string";
       case "courseNum":
         return "courseNum_docvalues_int";
       case "lessonNum":
@@ -3473,6 +3565,8 @@ public abstract class SitePageGen<DEV> extends BaseResult {
 
   public static String searchVarSitePage(String searchVar) {
     switch(searchVar) {
+      case "displayPageTemplateUri_docvalues_string":
+        return "displayPageTemplateUri";
       case "courseNum_docvalues_int":
         return "courseNum";
       case "lessonNum_docvalues_int":
@@ -3537,6 +3631,7 @@ public abstract class SitePageGen<DEV> extends BaseResult {
     SitePage oSitePage = (SitePage)this;
     SiteRequest siteRequest = oSitePage.getSiteRequest_();
 
+    oSitePage.setDisplayPageTemplateUri(Optional.ofNullable(doc.get("displayPageTemplateUri_docvalues_string")).map(v -> v.toString()).orElse(null));
     oSitePage.setCourseNum(Optional.ofNullable(doc.get("courseNum_docvalues_int")).map(v -> v.toString()).orElse(null));
     oSitePage.setLessonNum(Optional.ofNullable(doc.get("lessonNum_docvalues_int")).map(v -> v.toString()).orElse(null));
     oSitePage.setName(Optional.ofNullable(doc.get("name_docvalues_string")).map(v -> v.toString()).orElse(null));
@@ -3568,54 +3663,57 @@ public abstract class SitePageGen<DEV> extends BaseResult {
   // apiRequest //
   //////////////////
 
-  public void apiRequestSitePage() {
+  public void apiRequestSitePage(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof SitePage) {
       SitePage original = (SitePage)o;
-      if(!Objects.equals(courseNum, original.getCourseNum()))
-        apiRequest.addVars("courseNum");
-      if(!Objects.equals(lessonNum, original.getLessonNum()))
-        apiRequest.addVars("lessonNum");
-      if(!Objects.equals(name, original.getName()))
-        apiRequest.addVars("name");
-      if(!Objects.equals(description, original.getDescription()))
-        apiRequest.addVars("description");
-      if(!Objects.equals(authorName, original.getAuthorName()))
-        apiRequest.addVars("authorName");
-      if(!Objects.equals(authorUrl, original.getAuthorUrl()))
-        apiRequest.addVars("authorUrl");
-      if(!Objects.equals(pageId, original.getPageId()))
-        apiRequest.addVars("pageId");
-      if(!Objects.equals(pageImageUri, original.getPageImageUri()))
-        apiRequest.addVars("pageImageUri");
-      if(!Objects.equals(pageImageWidth, original.getPageImageWidth()))
-        apiRequest.addVars("pageImageWidth");
-      if(!Objects.equals(pageImageHeight, original.getPageImageHeight()))
-        apiRequest.addVars("pageImageHeight");
-      if(!Objects.equals(pageImageType, original.getPageImageType()))
-        apiRequest.addVars("pageImageType");
-      if(!Objects.equals(pageImageAlt, original.getPageImageAlt()))
-        apiRequest.addVars("pageImageAlt");
-      if(!Objects.equals(pageTemplate, original.getPageTemplate()))
-        apiRequest.addVars("pageTemplate");
-      if(!Objects.equals(prerequisiteArticleIds, original.getPrerequisiteArticleIds()))
-        apiRequest.addVars("prerequisiteArticleIds");
-      if(!Objects.equals(prerequisiteArticles, original.getPrerequisiteArticles()))
-        apiRequest.addVars("prerequisiteArticles");
-      if(!Objects.equals(nextArticleIds, original.getNextArticleIds()))
-        apiRequest.addVars("nextArticleIds");
-      if(!Objects.equals(nextArticles, original.getNextArticles()))
-        apiRequest.addVars("nextArticles");
-      if(!Objects.equals(labelsString, original.getLabelsString()))
-        apiRequest.addVars("labelsString");
-      if(!Objects.equals(labels, original.getLabels()))
-        apiRequest.addVars("labels");
-      if(!Objects.equals(relatedArticleIds, original.getRelatedArticleIds()))
-        apiRequest.addVars("relatedArticleIds");
-      if(!Objects.equals(relatedArticles, original.getRelatedArticles()))
-        apiRequest.addVars("relatedArticles");
-      super.apiRequestBaseResult();
+      if(!Objects.equals(displayPageTemplateUri, original.getDisplayPageTemplateUri()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_displayPageTemplateUri, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_displayPageTemplateUri, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_displayPageTemplateUri);
+      if(!Objects.equals(courseNum, original.getCourseNum()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_courseNum, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_courseNum, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_courseNum);
+      if(!Objects.equals(lessonNum, original.getLessonNum()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_lessonNum, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_lessonNum, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_lessonNum);
+      if(!Objects.equals(name, original.getName()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_name, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_name, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_name);
+      if(!Objects.equals(description, original.getDescription()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_description, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_description, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_description);
+      if(!Objects.equals(authorName, original.getAuthorName()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_authorName, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_authorName, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_authorName);
+      if(!Objects.equals(authorUrl, original.getAuthorUrl()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_authorUrl, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_authorUrl, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_authorUrl);
+      if(!Objects.equals(pageId, original.getPageId()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_pageId, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_pageId, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_pageId);
+      if(!Objects.equals(pageImageUri, original.getPageImageUri()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_pageImageUri, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_pageImageUri, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_pageImageUri);
+      if(!Objects.equals(pageImageWidth, original.getPageImageWidth()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_pageImageWidth, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_pageImageWidth, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_pageImageWidth);
+      if(!Objects.equals(pageImageHeight, original.getPageImageHeight()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_pageImageHeight, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_pageImageHeight, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_pageImageHeight);
+      if(!Objects.equals(pageImageType, original.getPageImageType()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_pageImageType, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_pageImageType, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_pageImageType);
+      if(!Objects.equals(pageImageAlt, original.getPageImageAlt()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_pageImageAlt, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_pageImageAlt, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_pageImageAlt);
+      if(!Objects.equals(pageTemplate, original.getPageTemplate()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_pageTemplate, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_pageTemplate, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_pageTemplate);
+      if(!Objects.equals(prerequisiteArticleIds, original.getPrerequisiteArticleIds()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_prerequisiteArticleIds, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_prerequisiteArticleIds, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_prerequisiteArticleIds);
+      if(!Objects.equals(prerequisiteArticles, original.getPrerequisiteArticles()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_prerequisiteArticles, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_prerequisiteArticles, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_prerequisiteArticles);
+      if(!Objects.equals(nextArticleIds, original.getNextArticleIds()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_nextArticleIds, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_nextArticleIds, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_nextArticleIds);
+      if(!Objects.equals(nextArticles, original.getNextArticles()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_nextArticles, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_nextArticles, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_nextArticles);
+      if(!Objects.equals(labelsString, original.getLabelsString()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_labelsString, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_labelsString, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_labelsString);
+      if(!Objects.equals(labels, original.getLabels()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_labels, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_labels, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_labels);
+      if(!Objects.equals(relatedArticleIds, original.getRelatedArticleIds()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_relatedArticleIds, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_relatedArticleIds, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_relatedArticleIds);
+      if(!Objects.equals(relatedArticles, original.getRelatedArticles()) || jsonObject.containsKey(SitePage.varJson(SitePage.VAR_relatedArticles, patch)) && jsonObject.getValue(SitePage.varJson(SitePage.VAR_relatedArticles, patch)) == null)
+        apiRequest.addVars(SitePage.VAR_relatedArticles);
+      super.apiRequestBaseResult(patch);
     }
   }
 
@@ -3626,6 +3724,7 @@ public abstract class SitePageGen<DEV> extends BaseResult {
   @Override public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append(super.toString());
+    sb.append(Optional.ofNullable(displayPageTemplateUri).map(v -> "displayPageTemplateUri: \"" + v + "\"\n" ).orElse(""));
     sb.append(Optional.ofNullable(courseNum).map(v -> "courseNum: " + v + "\n").orElse(""));
     sb.append(Optional.ofNullable(lessonNum).map(v -> "lessonNum: " + v + "\n").orElse(""));
     sb.append(Optional.ofNullable(name).map(v -> "name: \"" + v + "\"\n" ).orElse(""));
@@ -3657,6 +3756,8 @@ public abstract class SitePageGen<DEV> extends BaseResult {
   public static String getClassApiAddress() {
     return CLASS_API_ADDRESS_SitePage;
   }
+  public static final String VAR_displayPageTemplateUri = "displayPageTemplateUri";
+  public static final String SET_displayPageTemplateUri = "setDisplayPageTemplateUri";
   public static final String VAR_article = "article";
   public static final String SET_article = "setArticle";
   public static final String VAR_githubOrg = "githubOrg";
@@ -3760,6 +3861,7 @@ public abstract class SitePageGen<DEV> extends BaseResult {
     return vars;
   }
 
+  public static final String DISPLAY_NAME_displayPageTemplateUri = "display page template URI";
   public static final String DISPLAY_NAME_article = "";
   public static final String DISPLAY_NAME_githubOrg = "";
   public static final String DISPLAY_NAME_siteName = "";
@@ -3841,6 +3943,8 @@ public abstract class SitePageGen<DEV> extends BaseResult {
   }
   public static String varJsonSitePage(String var, Boolean patch) {
     switch(var) {
+    case VAR_displayPageTemplateUri:
+      return patch ? SET_displayPageTemplateUri : VAR_displayPageTemplateUri;
     case VAR_article:
       return patch ? SET_article : VAR_article;
     case VAR_githubOrg:
@@ -3921,6 +4025,8 @@ public abstract class SitePageGen<DEV> extends BaseResult {
   }
   public static String displayNameSitePage(String var) {
     switch(var) {
+    case VAR_displayPageTemplateUri:
+      return DISPLAY_NAME_displayPageTemplateUri;
     case VAR_article:
       return DISPLAY_NAME_article;
     case VAR_githubOrg:
@@ -4000,6 +4106,8 @@ public abstract class SitePageGen<DEV> extends BaseResult {
     if(var == null)
       return null;
     switch(var) {
+    case VAR_displayPageTemplateUri:
+      return "The relative path in the static content to the page template for this display page. ";
     case VAR_courseNum:
       return "The course number for this page. ";
     case VAR_lessonNum:
@@ -4049,6 +4157,8 @@ public abstract class SitePageGen<DEV> extends BaseResult {
 
   public static String classSimpleNameSitePage(String var) {
     switch(var) {
+    case VAR_displayPageTemplateUri:
+      return "String";
     case VAR_article:
       return "Boolean";
     case VAR_githubOrg:

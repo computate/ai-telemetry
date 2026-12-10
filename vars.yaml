@@ -92,9 +92,9 @@ SITE_STATIC_REPO: "git@github.com:{{ GIT_ORG }}/{{ SITE_NAME }}-static.git"
 # The static files https git repository for the project. 
 SITE_STATIC_REPO_HTTPS: "https://github.com/{{ GIT_ORG }}/{{ SITE_NAME }}-static.git"
 # The developer tools ssh repo for this site. 
-DEVELOPER_REPO: "ssh://git@ssh.computate.org/{{ GIT_ORG }}/{{ SITE_NAME }}-developer.git"
+DEVELOPER_REPO: "ssh://git@ssh.computate.org/{{ GIT_ORG }}/{{ DEVELOPER_PROJECT_NAME }}.git"
 # The developer tools https repo for this site. 
-DEVELOPER_REPO_HTTPS: "https://git.computate.org/{{ GIT_ORG }}/{{ SITE_NAME }}-developer.git"
+DEVELOPER_REPO_HTTPS: "https://git.computate.org/{{ GIT_ORG }}/{{ DEVELOPER_PROJECT_NAME }}.git"
 
 #########################
 # Mailing list defaults #
@@ -372,7 +372,7 @@ DATABASE_PASSWORD: "{{ lookup('env', 'DATABASE_PASSWORD_' + SITE_SHORT_NAME) | d
 # The PostgreSQL database name of the site. 
 DATABASE_DATABASE: "{{ lookup('env', 'DATABASE_DATABASE_' + SITE_SHORT_NAME) | default(SITE_SHORT_NAME + 'local', true) }}"
 # The PostgreSQL database max pool size. 
-DATABASE_MAX_POOL_SIZE: 10
+DATABASE_MAX_POOL_SIZE: 2
 # The PostgreSQL database max wait queue size. 
 DATABASE_MAX_WAIT_QUEUE_SIZE: 1000
 # The PostgreSQL database max idle time in seconds. 

@@ -1660,7 +1660,7 @@ public abstract class BareMetalNetworkGen<DEV> extends BaseModel {
     this.isAdminStateUp = BareMetalNetwork.staticSetIsAdminStateUp(siteRequest_, o);
   }
   public static Boolean staticSetIsAdminStateUp(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected BareMetalNetwork isAdminStateUpInit() {
     Wrap<Boolean> isAdminStateUpWrap = new Wrap<Boolean>().var("isAdminStateUp");
@@ -1729,7 +1729,7 @@ public abstract class BareMetalNetworkGen<DEV> extends BaseModel {
     this.isDefault = BareMetalNetwork.staticSetIsDefault(siteRequest_, o);
   }
   public static Boolean staticSetIsDefault(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected BareMetalNetwork isDefaultInit() {
     Wrap<Boolean> isDefaultWrap = new Wrap<Boolean>().var("isDefault");
@@ -1798,7 +1798,7 @@ public abstract class BareMetalNetworkGen<DEV> extends BaseModel {
     this.isPortSecurityEnabled = BareMetalNetwork.staticSetIsPortSecurityEnabled(siteRequest_, o);
   }
   public static Boolean staticSetIsPortSecurityEnabled(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected BareMetalNetwork isPortSecurityEnabledInit() {
     Wrap<Boolean> isPortSecurityEnabledWrap = new Wrap<Boolean>().var("isPortSecurityEnabled");
@@ -1867,7 +1867,7 @@ public abstract class BareMetalNetworkGen<DEV> extends BaseModel {
     this.isRouterExternal = BareMetalNetwork.staticSetIsRouterExternal(siteRequest_, o);
   }
   public static Boolean staticSetIsRouterExternal(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected BareMetalNetwork isRouterExternalInit() {
     Wrap<Boolean> isRouterExternalWrap = new Wrap<Boolean>().var("isRouterExternal");
@@ -1936,7 +1936,7 @@ public abstract class BareMetalNetworkGen<DEV> extends BaseModel {
     this.isShared = BareMetalNetwork.staticSetIsShared(siteRequest_, o);
   }
   public static Boolean staticSetIsShared(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected BareMetalNetwork isSharedInit() {
     Wrap<Boolean> isSharedWrap = new Wrap<Boolean>().var("isShared");
@@ -2005,7 +2005,7 @@ public abstract class BareMetalNetworkGen<DEV> extends BaseModel {
     this.isVlanQueing = BareMetalNetwork.staticSetIsVlanQueing(siteRequest_, o);
   }
   public static Boolean staticSetIsVlanQueing(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected BareMetalNetwork isVlanQueingInit() {
     Wrap<Boolean> isVlanQueingWrap = new Wrap<Boolean>().var("isVlanQueing");
@@ -2074,7 +2074,7 @@ public abstract class BareMetalNetworkGen<DEV> extends BaseModel {
     this.isVlanTransparent = BareMetalNetwork.staticSetIsVlanTransparent(siteRequest_, o);
   }
   public static Boolean staticSetIsVlanTransparent(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected BareMetalNetwork isVlanTransparentInit() {
     Wrap<Boolean> isVlanTransparentWrap = new Wrap<Boolean>().var("isVlanTransparent");
@@ -2143,7 +2143,7 @@ public abstract class BareMetalNetworkGen<DEV> extends BaseModel {
     this.l2Adjacency = BareMetalNetwork.staticSetL2Adjacency(siteRequest_, o);
   }
   public static Boolean staticSetL2Adjacency(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected BareMetalNetwork l2AdjacencyInit() {
     Wrap<Boolean> l2AdjacencyWrap = new Wrap<Boolean>().var("l2Adjacency");
@@ -4209,80 +4209,81 @@ public abstract class BareMetalNetworkGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestBareMetalNetwork() {
+  public void apiRequestBareMetalNetwork(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof BareMetalNetwork) {
       BareMetalNetwork original = (BareMetalNetwork)o;
-      if(!Objects.equals(id, original.getId()))
-        apiRequest.addVars("id");
-      if(!Objects.equals(name, original.getName()))
-        apiRequest.addVars("name");
-      if(!Objects.equals(description, original.getDescription()))
-        apiRequest.addVars("description");
-      if(!Objects.equals(availabilityZoneHints, original.getAvailabilityZoneHints()))
-        apiRequest.addVars("availabilityZoneHints");
-      if(!Objects.equals(availabilityZones, original.getAvailabilityZones()))
-        apiRequest.addVars("availabilityZones");
-      if(!Objects.equals(createdAt, original.getCreatedAt()))
-        apiRequest.addVars("createdAt");
-      if(!Objects.equals(dnsDomain, original.getDnsDomain()))
-        apiRequest.addVars("dnsDomain");
-      if(!Objects.equals(mtu, original.getMtu()))
-        apiRequest.addVars("mtu");
-      if(!Objects.equals(projectId, original.getProjectId()))
-        apiRequest.addVars("projectId");
-      if(!Objects.equals(providerNetworkType, original.getProviderNetworkType()))
-        apiRequest.addVars("providerNetworkType");
-      if(!Objects.equals(providerPhysicalNetwork, original.getProviderPhysicalNetwork()))
-        apiRequest.addVars("providerPhysicalNetwork");
-      if(!Objects.equals(providerSegmentationId, original.getProviderSegmentationId()))
-        apiRequest.addVars("providerSegmentationId");
-      if(!Objects.equals(qosPolicyId, original.getQosPolicyId()))
-        apiRequest.addVars("qosPolicyId");
-      if(!Objects.equals(revisionNumber, original.getRevisionNumber()))
-        apiRequest.addVars("revisionNumber");
-      if(!Objects.equals(status, original.getStatus()))
-        apiRequest.addVars("status");
-      if(!Objects.equals(subnetIds, original.getSubnetIds()))
-        apiRequest.addVars("subnetIds");
-      if(!Objects.equals(tags, original.getTags()))
-        apiRequest.addVars("tags");
-      if(!Objects.equals(tenantId, original.getTenantId()))
-        apiRequest.addVars("tenantId");
-      if(!Objects.equals(updatedAt, original.getUpdatedAt()))
-        apiRequest.addVars("updatedAt");
-      if(!Objects.equals(isAdminStateUp, original.getIsAdminStateUp()))
-        apiRequest.addVars("isAdminStateUp");
-      if(!Objects.equals(isDefault, original.getIsDefault()))
-        apiRequest.addVars("isDefault");
-      if(!Objects.equals(isPortSecurityEnabled, original.getIsPortSecurityEnabled()))
-        apiRequest.addVars("isPortSecurityEnabled");
-      if(!Objects.equals(isRouterExternal, original.getIsRouterExternal()))
-        apiRequest.addVars("isRouterExternal");
-      if(!Objects.equals(isShared, original.getIsShared()))
-        apiRequest.addVars("isShared");
-      if(!Objects.equals(isVlanQueing, original.getIsVlanQueing()))
-        apiRequest.addVars("isVlanQueing");
-      if(!Objects.equals(isVlanTransparent, original.getIsVlanTransparent()))
-        apiRequest.addVars("isVlanTransparent");
-      if(!Objects.equals(l2Adjacency, original.getL2Adjacency()))
-        apiRequest.addVars("l2Adjacency");
-      if(!Objects.equals(locationCloud, original.getLocationCloud()))
-        apiRequest.addVars("locationCloud");
-      if(!Objects.equals(locationProjectDomainId, original.getLocationProjectDomainId()))
-        apiRequest.addVars("locationProjectDomainId");
-      if(!Objects.equals(locationProjectDomainName, original.getLocationProjectDomainName()))
-        apiRequest.addVars("locationProjectDomainName");
-      if(!Objects.equals(locationProjectId, original.getLocationProjectId()))
-        apiRequest.addVars("locationProjectId");
-      if(!Objects.equals(locationProjectName, original.getLocationProjectName()))
-        apiRequest.addVars("locationProjectName");
-      if(!Objects.equals(locationRegionName, original.getLocationRegionName()))
-        apiRequest.addVars("locationRegionName");
-      if(!Objects.equals(locationZone, original.getLocationZone()))
-        apiRequest.addVars("locationZone");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(id, original.getId()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_id, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_id, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_id);
+      if(!Objects.equals(name, original.getName()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_name, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_name, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_name);
+      if(!Objects.equals(description, original.getDescription()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_description, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_description, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_description);
+      if(!Objects.equals(availabilityZoneHints, original.getAvailabilityZoneHints()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_availabilityZoneHints, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_availabilityZoneHints, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_availabilityZoneHints);
+      if(!Objects.equals(availabilityZones, original.getAvailabilityZones()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_availabilityZones, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_availabilityZones, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_availabilityZones);
+      if(!Objects.equals(createdAt, original.getCreatedAt()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_createdAt, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_createdAt, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_createdAt);
+      if(!Objects.equals(dnsDomain, original.getDnsDomain()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_dnsDomain, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_dnsDomain, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_dnsDomain);
+      if(!Objects.equals(mtu, original.getMtu()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_mtu, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_mtu, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_mtu);
+      if(!Objects.equals(projectId, original.getProjectId()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_projectId, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_projectId, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_projectId);
+      if(!Objects.equals(providerNetworkType, original.getProviderNetworkType()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_providerNetworkType, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_providerNetworkType, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_providerNetworkType);
+      if(!Objects.equals(providerPhysicalNetwork, original.getProviderPhysicalNetwork()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_providerPhysicalNetwork, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_providerPhysicalNetwork, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_providerPhysicalNetwork);
+      if(!Objects.equals(providerSegmentationId, original.getProviderSegmentationId()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_providerSegmentationId, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_providerSegmentationId, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_providerSegmentationId);
+      if(!Objects.equals(qosPolicyId, original.getQosPolicyId()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_qosPolicyId, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_qosPolicyId, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_qosPolicyId);
+      if(!Objects.equals(revisionNumber, original.getRevisionNumber()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_revisionNumber, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_revisionNumber, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_revisionNumber);
+      if(!Objects.equals(status, original.getStatus()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_status, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_status, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_status);
+      if(!Objects.equals(subnetIds, original.getSubnetIds()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_subnetIds, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_subnetIds, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_subnetIds);
+      if(!Objects.equals(tags, original.getTags()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_tags, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_tags, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_tags);
+      if(!Objects.equals(tenantId, original.getTenantId()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_tenantId, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_tenantId, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_tenantId);
+      if(!Objects.equals(updatedAt, original.getUpdatedAt()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_updatedAt, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_updatedAt, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_updatedAt);
+      if(!Objects.equals(isAdminStateUp, original.getIsAdminStateUp()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_isAdminStateUp, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_isAdminStateUp, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_isAdminStateUp);
+      if(!Objects.equals(isDefault, original.getIsDefault()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_isDefault, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_isDefault, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_isDefault);
+      if(!Objects.equals(isPortSecurityEnabled, original.getIsPortSecurityEnabled()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_isPortSecurityEnabled, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_isPortSecurityEnabled, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_isPortSecurityEnabled);
+      if(!Objects.equals(isRouterExternal, original.getIsRouterExternal()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_isRouterExternal, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_isRouterExternal, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_isRouterExternal);
+      if(!Objects.equals(isShared, original.getIsShared()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_isShared, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_isShared, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_isShared);
+      if(!Objects.equals(isVlanQueing, original.getIsVlanQueing()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_isVlanQueing, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_isVlanQueing, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_isVlanQueing);
+      if(!Objects.equals(isVlanTransparent, original.getIsVlanTransparent()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_isVlanTransparent, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_isVlanTransparent, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_isVlanTransparent);
+      if(!Objects.equals(l2Adjacency, original.getL2Adjacency()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_l2Adjacency, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_l2Adjacency, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_l2Adjacency);
+      if(!Objects.equals(locationCloud, original.getLocationCloud()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_locationCloud, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_locationCloud, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_locationCloud);
+      if(!Objects.equals(locationProjectDomainId, original.getLocationProjectDomainId()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_locationProjectDomainId, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_locationProjectDomainId, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_locationProjectDomainId);
+      if(!Objects.equals(locationProjectDomainName, original.getLocationProjectDomainName()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_locationProjectDomainName, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_locationProjectDomainName, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_locationProjectDomainName);
+      if(!Objects.equals(locationProjectId, original.getLocationProjectId()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_locationProjectId, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_locationProjectId, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_locationProjectId);
+      if(!Objects.equals(locationProjectName, original.getLocationProjectName()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_locationProjectName, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_locationProjectName, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_locationProjectName);
+      if(!Objects.equals(locationRegionName, original.getLocationRegionName()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_locationRegionName, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_locationRegionName, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_locationRegionName);
+      if(!Objects.equals(locationZone, original.getLocationZone()) || jsonObject.containsKey(BareMetalNetwork.varJson(BareMetalNetwork.VAR_locationZone, patch)) && jsonObject.getValue(BareMetalNetwork.varJson(BareMetalNetwork.VAR_locationZone, patch)) == null)
+        apiRequest.addVars(BareMetalNetwork.VAR_locationZone);
+      super.apiRequestBaseModel(patch);
     }
   }
 

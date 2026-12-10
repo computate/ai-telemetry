@@ -496,7 +496,7 @@ public abstract class BaseModelGen<DEV> extends Object {
     this.archived = BaseModel.staticSetArchived(siteRequest_, o);
   }
   public static Boolean staticSetArchived(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected BaseModel archivedInit() {
     Wrap<Boolean> archivedWrap = new Wrap<Boolean>().var("archived");
@@ -2340,49 +2340,50 @@ public abstract class BaseModelGen<DEV> extends Object {
   // apiRequest //
   //////////////////
 
-  public void apiRequestBaseModel() {
+  public void apiRequestBaseModel(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof BaseModel) {
       BaseModel original = (BaseModel)o;
-      if(!Objects.equals(pk, original.getPk()))
-        apiRequest.addVars("pk");
-      if(!Objects.equals(created, original.getCreated()))
-        apiRequest.addVars("created");
-      if(!Objects.equals(modified, original.getModified()))
-        apiRequest.addVars("modified");
-      if(!Objects.equals(archived, original.getArchived()))
-        apiRequest.addVars("archived");
-      if(!Objects.equals(classCanonicalName, original.getClassCanonicalName()))
-        apiRequest.addVars("classCanonicalName");
-      if(!Objects.equals(classSimpleName, original.getClassSimpleName()))
-        apiRequest.addVars("classSimpleName");
-      if(!Objects.equals(classCanonicalNames, original.getClassCanonicalNames()))
-        apiRequest.addVars("classCanonicalNames");
-      if(!Objects.equals(sessionId, original.getSessionId()))
-        apiRequest.addVars("sessionId");
-      if(!Objects.equals(userKey, original.getUserKey()))
-        apiRequest.addVars("userKey");
-      if(!Objects.equals(saves, original.getSaves()))
-        apiRequest.addVars("saves");
-      if(!Objects.equals(objectTitle, original.getObjectTitle()))
-        apiRequest.addVars("objectTitle");
-      if(!Objects.equals(apiUrl, original.getApiUrl()))
-        apiRequest.addVars("apiUrl");
-      if(!Objects.equals(displayPage, original.getDisplayPage()))
-        apiRequest.addVars("displayPage");
-      if(!Objects.equals(editPage, original.getEditPage()))
-        apiRequest.addVars("editPage");
-      if(!Objects.equals(userPage, original.getUserPage()))
-        apiRequest.addVars("userPage");
-      if(!Objects.equals(download, original.getDownload()))
-        apiRequest.addVars("download");
-      if(!Objects.equals(objectSuggest, original.getObjectSuggest()))
-        apiRequest.addVars("objectSuggest");
-      if(!Objects.equals(objectText, original.getObjectText()))
-        apiRequest.addVars("objectText");
-      if(!Objects.equals(solrId, original.getSolrId()))
-        apiRequest.addVars("solrId");
+      if(!Objects.equals(pk, original.getPk()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_pk, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_pk, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_pk);
+      if(!Objects.equals(created, original.getCreated()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_created, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_created, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_created);
+      if(!Objects.equals(modified, original.getModified()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_modified, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_modified, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_modified);
+      if(!Objects.equals(archived, original.getArchived()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_archived, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_archived, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_archived);
+      if(!Objects.equals(classCanonicalName, original.getClassCanonicalName()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_classCanonicalName, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_classCanonicalName, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_classCanonicalName);
+      if(!Objects.equals(classSimpleName, original.getClassSimpleName()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_classSimpleName, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_classSimpleName, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_classSimpleName);
+      if(!Objects.equals(classCanonicalNames, original.getClassCanonicalNames()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_classCanonicalNames, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_classCanonicalNames, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_classCanonicalNames);
+      if(!Objects.equals(sessionId, original.getSessionId()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_sessionId, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_sessionId, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_sessionId);
+      if(!Objects.equals(userKey, original.getUserKey()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_userKey, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_userKey, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_userKey);
+      if(!Objects.equals(saves, original.getSaves()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_saves, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_saves, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_saves);
+      if(!Objects.equals(objectTitle, original.getObjectTitle()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_objectTitle, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_objectTitle, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_objectTitle);
+      if(!Objects.equals(apiUrl, original.getApiUrl()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_apiUrl, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_apiUrl, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_apiUrl);
+      if(!Objects.equals(displayPage, original.getDisplayPage()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_displayPage, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_displayPage, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_displayPage);
+      if(!Objects.equals(editPage, original.getEditPage()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_editPage, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_editPage, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_editPage);
+      if(!Objects.equals(userPage, original.getUserPage()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_userPage, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_userPage, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_userPage);
+      if(!Objects.equals(download, original.getDownload()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_download, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_download, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_download);
+      if(!Objects.equals(objectSuggest, original.getObjectSuggest()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_objectSuggest, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_objectSuggest, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_objectSuggest);
+      if(!Objects.equals(objectText, original.getObjectText()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_objectText, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_objectText, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_objectText);
+      if(!Objects.equals(solrId, original.getSolrId()) || jsonObject.containsKey(BaseModel.varJson(BaseModel.VAR_solrId, patch)) && jsonObject.getValue(BaseModel.varJson(BaseModel.VAR_solrId, patch)) == null)
+        apiRequest.addVars(BaseModel.VAR_solrId);
     }
   }
 

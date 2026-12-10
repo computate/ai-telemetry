@@ -2379,46 +2379,47 @@ public abstract class MapModelGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestMapModel() {
+  public void apiRequestMapModel(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof MapModel) {
       MapModel original = (MapModel)o;
-      if(!Objects.equals(name, original.getName()))
-        apiRequest.addVars("name");
-      if(!Objects.equals(description, original.getDescription()))
-        apiRequest.addVars("description");
-      if(!Objects.equals(location, original.getLocation()))
-        apiRequest.addVars("location");
-      if(!Objects.equals(id, original.getId()))
-        apiRequest.addVars("id");
-      if(!Objects.equals(entityShortId, original.getEntityShortId()))
-        apiRequest.addVars("entityShortId");
-      if(!Objects.equals(ngsildTenant, original.getNgsildTenant()))
-        apiRequest.addVars("ngsildTenant");
-      if(!Objects.equals(ngsildPath, original.getNgsildPath()))
-        apiRequest.addVars("ngsildPath");
-      if(!Objects.equals(ngsildContext, original.getNgsildContext()))
-        apiRequest.addVars("ngsildContext");
-      if(!Objects.equals(ngsildData, original.getNgsildData()))
-        apiRequest.addVars("ngsildData");
-      if(!Objects.equals(color, original.getColor()))
-        apiRequest.addVars("color");
-      if(!Objects.equals(altitude, original.getAltitude()))
-        apiRequest.addVars("altitude");
-      if(!Objects.equals(altitudeMeters, original.getAltitudeMeters()))
-        apiRequest.addVars("altitudeMeters");
-      if(!Objects.equals(pitch, original.getPitch()))
-        apiRequest.addVars("pitch");
-      if(!Objects.equals(yaw, original.getYaw()))
-        apiRequest.addVars("yaw");
-      if(!Objects.equals(roll, original.getRoll()))
-        apiRequest.addVars("roll");
-      if(!Objects.equals(rotation, original.getRotation()))
-        apiRequest.addVars("rotation");
-      if(!Objects.equals(gltfPath, original.getGltfPath()))
-        apiRequest.addVars("gltfPath");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(name, original.getName()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_name, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_name, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_name);
+      if(!Objects.equals(description, original.getDescription()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_description, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_description, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_description);
+      if(!Objects.equals(location, original.getLocation()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_location, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_location, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_location);
+      if(!Objects.equals(id, original.getId()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_id, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_id, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_id);
+      if(!Objects.equals(entityShortId, original.getEntityShortId()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_entityShortId, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_entityShortId, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_entityShortId);
+      if(!Objects.equals(ngsildTenant, original.getNgsildTenant()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_ngsildTenant, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_ngsildTenant, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_ngsildTenant);
+      if(!Objects.equals(ngsildPath, original.getNgsildPath()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_ngsildPath, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_ngsildPath, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_ngsildPath);
+      if(!Objects.equals(ngsildContext, original.getNgsildContext()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_ngsildContext, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_ngsildContext, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_ngsildContext);
+      if(!Objects.equals(ngsildData, original.getNgsildData()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_ngsildData, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_ngsildData, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_ngsildData);
+      if(!Objects.equals(color, original.getColor()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_color, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_color, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_color);
+      if(!Objects.equals(altitude, original.getAltitude()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_altitude, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_altitude, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_altitude);
+      if(!Objects.equals(altitudeMeters, original.getAltitudeMeters()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_altitudeMeters, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_altitudeMeters, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_altitudeMeters);
+      if(!Objects.equals(pitch, original.getPitch()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_pitch, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_pitch, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_pitch);
+      if(!Objects.equals(yaw, original.getYaw()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_yaw, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_yaw, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_yaw);
+      if(!Objects.equals(roll, original.getRoll()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_roll, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_roll, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_roll);
+      if(!Objects.equals(rotation, original.getRotation()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_rotation, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_rotation, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_rotation);
+      if(!Objects.equals(gltfPath, original.getGltfPath()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_gltfPath, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_gltfPath, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_gltfPath);
+      super.apiRequestBaseModel(patch);
     }
   }
 

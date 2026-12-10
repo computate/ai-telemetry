@@ -254,15 +254,15 @@ public class MapModel extends MapModelGen<BaseModel> {
    * {@inheritDoc}
    * DocValues: true
    * Persist: true
-   * DisplayName.enUS: pitch
-   * Description.enUS: Rotation around the side-to-side (lateral) axis (e.g., tilting the nose up or down). 
+   * DisplayName.enUS: roll
+   * Description.enUS: Rotation around the front-to-back (longitudinal) axis (e.g., tilting wings left or right). 
    * HtmRow: 6
-   * HtmCell: 1
+   * HtmCell: 3
    * Facet: true
-   * Pitch: true
+   * Roll: true
    **/
-  protected void _pitch(Wrap<Quantity<Angle>> w) {
-    w.o(Quantities.getQuantity(Math.PI / 2, Units.RADIAN));
+  protected void _roll(Wrap<Quantity<Angle>> w) {
+    w.o(Quantities.getQuantity(BigDecimal.ZERO, Units.RADIAN));
   }
 
   /**
@@ -284,36 +284,36 @@ public class MapModel extends MapModelGen<BaseModel> {
    * {@inheritDoc}
    * DocValues: true
    * Persist: true
-   * DisplayName.enUS: roll
-   * Description.enUS: Rotation around the front-to-back (longitudinal) axis (e.g., tilting wings left or right). 
+   * DisplayName.enUS: pitch
+   * Description.enUS: Rotation around the side-to-side (lateral) axis (e.g., tilting the nose up or down). 
    * HtmRow: 6
-   * HtmCell: 3
+   * HtmCell: 1
    * Facet: true
-   * Roll: true
+   * Pitch: true
    **/
-  protected void _roll(Wrap<Quantity<Angle>> w) {
-    w.o(Quantities.getQuantity(BigDecimal.ZERO, Units.RADIAN));
+  protected void _pitch(Wrap<Quantity<Angle>> w) {
+    w.o(Quantities.getQuantity(Math.PI / 2, Units.RADIAN));
   }
 
   /**
    * {@inheritDoc}
    * DocValues: true
-   * DisplayName.enUS: yaw
+   * DisplayName.enUS: rotation values
    * Description.enUS: Rotation around the vertical axis (e.g., turning the nose left or right). 
    * Rotation: true
    **/
   protected void _rotation(List<Double> l) {
-    l.add(pitch.to(Units.RADIAN).getValue().doubleValue());
-    l.add(yaw.to(Units.RADIAN).getValue().doubleValue());
     l.add(roll.to(Units.RADIAN).getValue().doubleValue());
+    l.add(yaw.to(Units.RADIAN).getValue().doubleValue());
+    l.add(pitch.to(Units.RADIAN).getValue().doubleValue());
   }
 
   /**
    * {@inheritDoc}
    * DocValues: true
    * Persist: true
-   * DisplayName.enUS: GLTF path
-   * Description.enUS: The path within the static content where the 3D GLTF file for this model is found. 
+   * DisplayName.enUS: GLB or GLTF path
+   * Description.enUS: The path within the static content where the 3D GLB or GLTF file for this model is found. 
    * HtmRow: 6
    * HtmCell: 4
    * Facet: true

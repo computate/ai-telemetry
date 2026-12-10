@@ -2905,56 +2905,57 @@ public abstract class GpuDeviceGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestGpuDevice() {
+  public void apiRequestGpuDevice(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof GpuDevice) {
       GpuDevice original = (GpuDevice)o;
-      if(!Objects.equals(hubId, original.getHubId()))
-        apiRequest.addVars("hubId");
-      if(!Objects.equals(hubResource, original.getHubResource()))
-        apiRequest.addVars("hubResource");
-      if(!Objects.equals(clusterName, original.getClusterName()))
-        apiRequest.addVars("clusterName");
-      if(!Objects.equals(clusterResource, original.getClusterResource()))
-        apiRequest.addVars("clusterResource");
-      if(!Objects.equals(nodeName, original.getNodeName()))
-        apiRequest.addVars("nodeName");
-      if(!Objects.equals(nodeResource, original.getNodeResource()))
-        apiRequest.addVars("nodeResource");
-      if(!Objects.equals(gpuDeviceNumber, original.getGpuDeviceNumber()))
-        apiRequest.addVars("gpuDeviceNumber");
-      if(!Objects.equals(gpuDeviceResource, original.getGpuDeviceResource()))
-        apiRequest.addVars("gpuDeviceResource");
-      if(!Objects.equals(gpuDeviceDisplayName, original.getGpuDeviceDisplayName()))
-        apiRequest.addVars("gpuDeviceDisplayName");
-      if(!Objects.equals(modelName, original.getModelName()))
-        apiRequest.addVars("modelName");
-      if(!Objects.equals(gpuDeviceUtilization, original.getGpuDeviceUtilization()))
-        apiRequest.addVars("gpuDeviceUtilization");
-      if(!Objects.equals(description, original.getDescription()))
-        apiRequest.addVars("description");
-      if(!Objects.equals(locationColors, original.getLocationColors()))
-        apiRequest.addVars("locationColors");
-      if(!Objects.equals(locationTitles, original.getLocationTitles()))
-        apiRequest.addVars("locationTitles");
-      if(!Objects.equals(locationLinks, original.getLocationLinks()))
-        apiRequest.addVars("locationLinks");
-      if(!Objects.equals(location, original.getLocation()))
-        apiRequest.addVars("location");
-      if(!Objects.equals(id, original.getId()))
-        apiRequest.addVars("id");
-      if(!Objects.equals(entityShortId, original.getEntityShortId()))
-        apiRequest.addVars("entityShortId");
-      if(!Objects.equals(ngsildTenant, original.getNgsildTenant()))
-        apiRequest.addVars("ngsildTenant");
-      if(!Objects.equals(ngsildPath, original.getNgsildPath()))
-        apiRequest.addVars("ngsildPath");
-      if(!Objects.equals(ngsildContext, original.getNgsildContext()))
-        apiRequest.addVars("ngsildContext");
-      if(!Objects.equals(ngsildData, original.getNgsildData()))
-        apiRequest.addVars("ngsildData");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(hubId, original.getHubId()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_hubId, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_hubId, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_hubId);
+      if(!Objects.equals(hubResource, original.getHubResource()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_hubResource, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_hubResource, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_hubResource);
+      if(!Objects.equals(clusterName, original.getClusterName()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_clusterName, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_clusterName, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_clusterName);
+      if(!Objects.equals(clusterResource, original.getClusterResource()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_clusterResource, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_clusterResource, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_clusterResource);
+      if(!Objects.equals(nodeName, original.getNodeName()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_nodeName, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_nodeName, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_nodeName);
+      if(!Objects.equals(nodeResource, original.getNodeResource()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_nodeResource, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_nodeResource, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_nodeResource);
+      if(!Objects.equals(gpuDeviceNumber, original.getGpuDeviceNumber()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_gpuDeviceNumber, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_gpuDeviceNumber, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_gpuDeviceNumber);
+      if(!Objects.equals(gpuDeviceResource, original.getGpuDeviceResource()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_gpuDeviceResource, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_gpuDeviceResource, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_gpuDeviceResource);
+      if(!Objects.equals(gpuDeviceDisplayName, original.getGpuDeviceDisplayName()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_gpuDeviceDisplayName, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_gpuDeviceDisplayName, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_gpuDeviceDisplayName);
+      if(!Objects.equals(modelName, original.getModelName()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_modelName, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_modelName, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_modelName);
+      if(!Objects.equals(gpuDeviceUtilization, original.getGpuDeviceUtilization()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_gpuDeviceUtilization, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_gpuDeviceUtilization, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_gpuDeviceUtilization);
+      if(!Objects.equals(description, original.getDescription()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_description, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_description, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_description);
+      if(!Objects.equals(locationColors, original.getLocationColors()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_locationColors, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_locationColors, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_locationColors);
+      if(!Objects.equals(locationTitles, original.getLocationTitles()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_locationTitles, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_locationTitles, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_locationTitles);
+      if(!Objects.equals(locationLinks, original.getLocationLinks()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_locationLinks, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_locationLinks, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_locationLinks);
+      if(!Objects.equals(location, original.getLocation()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_location, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_location, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_location);
+      if(!Objects.equals(id, original.getId()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_id, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_id, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_id);
+      if(!Objects.equals(entityShortId, original.getEntityShortId()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_entityShortId, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_entityShortId, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_entityShortId);
+      if(!Objects.equals(ngsildTenant, original.getNgsildTenant()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_ngsildTenant, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_ngsildTenant, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_ngsildTenant);
+      if(!Objects.equals(ngsildPath, original.getNgsildPath()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_ngsildPath, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_ngsildPath, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_ngsildPath);
+      if(!Objects.equals(ngsildContext, original.getNgsildContext()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_ngsildContext, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_ngsildContext, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_ngsildContext);
+      if(!Objects.equals(ngsildData, original.getNgsildData()) || jsonObject.containsKey(GpuDevice.varJson(GpuDevice.VAR_ngsildData, patch)) && jsonObject.getValue(GpuDevice.varJson(GpuDevice.VAR_ngsildData, patch)) == null)
+        apiRequest.addVars(GpuDevice.VAR_ngsildData);
+      super.apiRequestBaseModel(patch);
     }
   }
 

@@ -610,7 +610,7 @@ public class GpuDeviceEnUSGenApiServiceImpl extends BaseApiServiceImpl implement
                     if(apiRequest != null) {
                       apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                       if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                        o2.apiRequestGpuDevice();
+                        o2.apiRequestGpuDevice(true);
                         if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                           eventBus.publish("websocketGpuDevice", JsonObject.mapFrom(apiRequest).toString());
                       }
@@ -1210,7 +1210,7 @@ public class GpuDeviceEnUSGenApiServiceImpl extends BaseApiServiceImpl implement
             ApiRequest apiRequest = siteRequest.getApiRequest_();
             if(apiRequest != null) {
               apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-              gpuDevice.apiRequestGpuDevice();
+              gpuDevice.apiRequestGpuDevice(false);
               eventBus.publish("websocketGpuDevice", JsonObject.mapFrom(apiRequest).toString());
             }
             promise2.complete(gpuDevice);
@@ -1227,7 +1227,7 @@ public class GpuDeviceEnUSGenApiServiceImpl extends BaseApiServiceImpl implement
           ApiRequest apiRequest = siteRequest.getApiRequest_();
           if(apiRequest != null) {
             apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-            gpuDevice.apiRequestGpuDevice();
+            gpuDevice.apiRequestGpuDevice(true);
             eventBus.publish("websocketGpuDevice", JsonObject.mapFrom(apiRequest).toString());
           }
           promise.complete(gpuDevice);
@@ -1796,7 +1796,7 @@ public class GpuDeviceEnUSGenApiServiceImpl extends BaseApiServiceImpl implement
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestGpuDevice();
+                    o2.apiRequestGpuDevice(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketGpuDevice", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -3290,7 +3290,7 @@ public class GpuDeviceEnUSGenApiServiceImpl extends BaseApiServiceImpl implement
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestGpuDevice();
+                    o2.apiRequestGpuDevice(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketGpuDevice", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -3803,27 +3803,17 @@ public class GpuDeviceEnUSGenApiServiceImpl extends BaseApiServiceImpl implement
           Hub.authorizationScopesHub(hubResourceAuthorizationDecisionResponse, siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(hubResourceSiteRequest -> {
             Hub.fqHub(hubResourceSiteRequest, Hub.VAR_hubResource, hubResource).onSuccess(oHub -> {
               try {
-                if(oHub == null) {
-                  RuntimeException ex = new RuntimeException(String.format("Could not find a matching Hub %s", hubResource));
-                  LOG.error(ex.getMessage(), ex);
-                  promise.fail(ex);
-                } else {
-                  if(!Objects.equals(old_hubResource, hubResource))
-                    json.put(Hub.varJson(Hub.VAR_hubResource, patch), hubResource);
-                  String old_clusterResource = GpuDevice.staticJsonClusterResource(o.getClusterResource());
-                  String new_clusterResource = json.getString(GpuDevice.varJson(GpuDevice.VAR_clusterResource, patch));
-                  String clusterResource = Optional.ofNullable(Optional.ofNullable(new_clusterResource).orElse(old_clusterResource)).orElse(null);
-                  Cluster.authorizationCluster(siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceAuthorizationDecisionResponse -> {
-                    Cluster.authorizationScopesCluster(clusterResourceAuthorizationDecisionResponse, siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceSiteRequest -> {
-                      Cluster.fqCluster(clusterResourceSiteRequest, Cluster.VAR_clusterResource, clusterResource).onSuccess(oCluster -> {
-                        try {
-                          if(oCluster == null) {
-                            RuntimeException ex = new RuntimeException(String.format("Could not find a matching Cluster %s", clusterResource));
-                            LOG.error(ex.getMessage(), ex);
-                            promise.fail(ex);
-                          } else {
-                            if(!Objects.equals(old_clusterResource, clusterResource))
-                              json.put(Cluster.varJson(Cluster.VAR_clusterResource, patch), clusterResource);
+                if(!Objects.equals(old_hubResource, hubResource))
+                  json.put(Hub.varJson(Hub.VAR_hubResource, patch), hubResource);
+                String old_clusterResource = GpuDevice.staticJsonClusterResource(o.getClusterResource());
+                String new_clusterResource = json.getString(GpuDevice.varJson(GpuDevice.VAR_clusterResource, patch));
+                String clusterResource = Optional.ofNullable(Optional.ofNullable(new_clusterResource).orElse(old_clusterResource)).orElse(null);
+                Cluster.authorizationCluster(siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceAuthorizationDecisionResponse -> {
+                  Cluster.authorizationScopesCluster(clusterResourceAuthorizationDecisionResponse, siteRequest, webClient, false, "GET", "GET", "GET").onSuccess(clusterResourceSiteRequest -> {
+                    Cluster.fqCluster(clusterResourceSiteRequest, Cluster.VAR_clusterResource, clusterResource).onSuccess(oCluster -> {
+                      try {
+                        if(!Objects.equals(old_clusterResource, clusterResource))
+                          json.put(Cluster.varJson(Cluster.VAR_clusterResource, patch), clusterResource);
 
                             String old_hubId = GpuDevice.staticJsonHubId(o.getHubId());
                             String new_hubId = json.getString(GpuDevice.varJson(GpuDevice.VAR_hubId, patch));
@@ -3947,7 +3937,6 @@ public class GpuDeviceEnUSGenApiServiceImpl extends BaseApiServiceImpl implement
                               // json.put(GpuDevice.varJson(GpuDevice.VAR_ngsildData, patch), ngsildData);
 
                             promise.complete(json);
-                          }
                         } catch(Exception ex) {
                           LOG.error(String.format("upsertGpuDevice failed. "), ex);
                           promise.tryFail(ex);
@@ -3961,7 +3950,6 @@ public class GpuDeviceEnUSGenApiServiceImpl extends BaseApiServiceImpl implement
                   }).onFailure(ex -> {
                     promise.fail(ex);
                   });
-                }
               } catch(Exception ex) {
                 LOG.error(String.format("upsertGpuDevice failed. "), ex);
                 promise.tryFail(ex);

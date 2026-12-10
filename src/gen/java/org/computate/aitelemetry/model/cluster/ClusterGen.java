@@ -500,7 +500,7 @@ public abstract class ClusterGen<DEV> extends BaseModel {
     this.hubCluster = Cluster.staticSetHubCluster(siteRequest_, o);
   }
   public static Boolean staticSetHubCluster(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected Cluster hubClusterInit() {
     Wrap<Boolean> hubClusterWrap = new Wrap<Boolean>().var("hubCluster");
@@ -3732,72 +3732,73 @@ public abstract class ClusterGen<DEV> extends BaseModel {
   // apiRequest //
   //////////////////
 
-  public void apiRequestCluster() {
+  public void apiRequestCluster(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof Cluster) {
       Cluster original = (Cluster)o;
-      if(!Objects.equals(hubId, original.getHubId()))
-        apiRequest.addVars("hubId");
-      if(!Objects.equals(hubResource, original.getHubResource()))
-        apiRequest.addVars("hubResource");
-      if(!Objects.equals(clusterName, original.getClusterName()))
-        apiRequest.addVars("clusterName");
-      if(!Objects.equals(hubCluster, original.getHubCluster()))
-        apiRequest.addVars("hubCluster");
-      if(!Objects.equals(clusterNameMetrics, original.getClusterNameMetrics()))
-        apiRequest.addVars("clusterNameMetrics");
-      if(!Objects.equals(clusterResource, original.getClusterResource()))
-        apiRequest.addVars("clusterResource");
-      if(!Objects.equals(uniqueName, original.getUniqueName()))
-        apiRequest.addVars("uniqueName");
-      if(!Objects.equals(description, original.getDescription()))
-        apiRequest.addVars("description");
-      if(!Objects.equals(locationColors, original.getLocationColors()))
-        apiRequest.addVars("locationColors");
-      if(!Objects.equals(locationTitles, original.getLocationTitles()))
-        apiRequest.addVars("locationTitles");
-      if(!Objects.equals(locationLinks, original.getLocationLinks()))
-        apiRequest.addVars("locationLinks");
-      if(!Objects.equals(location, original.getLocation()))
-        apiRequest.addVars("location");
-      if(!Objects.equals(id, original.getId()))
-        apiRequest.addVars("id");
-      if(!Objects.equals(entityShortId, original.getEntityShortId()))
-        apiRequest.addVars("entityShortId");
-      if(!Objects.equals(ngsildTenant, original.getNgsildTenant()))
-        apiRequest.addVars("ngsildTenant");
-      if(!Objects.equals(ngsildPath, original.getNgsildPath()))
-        apiRequest.addVars("ngsildPath");
-      if(!Objects.equals(ngsildContext, original.getNgsildContext()))
-        apiRequest.addVars("ngsildContext");
-      if(!Objects.equals(ngsildData, original.getNgsildData()))
-        apiRequest.addVars("ngsildData");
-      if(!Objects.equals(nodesReadyTotal, original.getNodesReadyTotal()))
-        apiRequest.addVars("nodesReadyTotal");
-      if(!Objects.equals(nodesNotReadyTotal, original.getNodesNotReadyTotal()))
-        apiRequest.addVars("nodesNotReadyTotal");
-      if(!Objects.equals(aiNodesTotal, original.getAiNodesTotal()))
-        apiRequest.addVars("aiNodesTotal");
-      if(!Objects.equals(gpuDevicesTotal, original.getGpuDevicesTotal()))
-        apiRequest.addVars("gpuDevicesTotal");
-      if(!Objects.equals(vmsTotal, original.getVmsTotal()))
-        apiRequest.addVars("vmsTotal");
-      if(!Objects.equals(cpuCoresTotal, original.getCpuCoresTotal()))
-        apiRequest.addVars("cpuCoresTotal");
-      if(!Objects.equals(memoryBytesTotal, original.getMemoryBytesTotal()))
-        apiRequest.addVars("memoryBytesTotal");
-      if(!Objects.equals(cephUsedBytes, original.getCephUsedBytes()))
-        apiRequest.addVars("cephUsedBytes");
-      if(!Objects.equals(cephCapacityBytes, original.getCephCapacityBytes()))
-        apiRequest.addVars("cephCapacityBytes");
-      if(!Objects.equals(grafanaUrl, original.getGrafanaUrl()))
-        apiRequest.addVars("grafanaUrl");
-      if(!Objects.equals(statusStorage, original.getStatusStorage()))
-        apiRequest.addVars("statusStorage");
-      if(!Objects.equals(statusNodes, original.getStatusNodes()))
-        apiRequest.addVars("statusNodes");
-      super.apiRequestBaseModel();
+      if(!Objects.equals(hubId, original.getHubId()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_hubId, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_hubId, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_hubId);
+      if(!Objects.equals(hubResource, original.getHubResource()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_hubResource, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_hubResource, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_hubResource);
+      if(!Objects.equals(clusterName, original.getClusterName()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_clusterName, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_clusterName, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_clusterName);
+      if(!Objects.equals(hubCluster, original.getHubCluster()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_hubCluster, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_hubCluster, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_hubCluster);
+      if(!Objects.equals(clusterNameMetrics, original.getClusterNameMetrics()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_clusterNameMetrics, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_clusterNameMetrics, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_clusterNameMetrics);
+      if(!Objects.equals(clusterResource, original.getClusterResource()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_clusterResource, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_clusterResource, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_clusterResource);
+      if(!Objects.equals(uniqueName, original.getUniqueName()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_uniqueName, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_uniqueName, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_uniqueName);
+      if(!Objects.equals(description, original.getDescription()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_description, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_description, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_description);
+      if(!Objects.equals(locationColors, original.getLocationColors()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_locationColors, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_locationColors, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_locationColors);
+      if(!Objects.equals(locationTitles, original.getLocationTitles()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_locationTitles, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_locationTitles, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_locationTitles);
+      if(!Objects.equals(locationLinks, original.getLocationLinks()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_locationLinks, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_locationLinks, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_locationLinks);
+      if(!Objects.equals(location, original.getLocation()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_location, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_location, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_location);
+      if(!Objects.equals(id, original.getId()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_id, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_id, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_id);
+      if(!Objects.equals(entityShortId, original.getEntityShortId()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_entityShortId, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_entityShortId, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_entityShortId);
+      if(!Objects.equals(ngsildTenant, original.getNgsildTenant()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_ngsildTenant, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_ngsildTenant, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_ngsildTenant);
+      if(!Objects.equals(ngsildPath, original.getNgsildPath()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_ngsildPath, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_ngsildPath, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_ngsildPath);
+      if(!Objects.equals(ngsildContext, original.getNgsildContext()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_ngsildContext, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_ngsildContext, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_ngsildContext);
+      if(!Objects.equals(ngsildData, original.getNgsildData()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_ngsildData, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_ngsildData, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_ngsildData);
+      if(!Objects.equals(nodesReadyTotal, original.getNodesReadyTotal()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_nodesReadyTotal, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_nodesReadyTotal, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_nodesReadyTotal);
+      if(!Objects.equals(nodesNotReadyTotal, original.getNodesNotReadyTotal()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_nodesNotReadyTotal, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_nodesNotReadyTotal, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_nodesNotReadyTotal);
+      if(!Objects.equals(aiNodesTotal, original.getAiNodesTotal()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_aiNodesTotal, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_aiNodesTotal, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_aiNodesTotal);
+      if(!Objects.equals(gpuDevicesTotal, original.getGpuDevicesTotal()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_gpuDevicesTotal, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_gpuDevicesTotal, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_gpuDevicesTotal);
+      if(!Objects.equals(vmsTotal, original.getVmsTotal()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_vmsTotal, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_vmsTotal, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_vmsTotal);
+      if(!Objects.equals(cpuCoresTotal, original.getCpuCoresTotal()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_cpuCoresTotal, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_cpuCoresTotal, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_cpuCoresTotal);
+      if(!Objects.equals(memoryBytesTotal, original.getMemoryBytesTotal()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_memoryBytesTotal, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_memoryBytesTotal, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_memoryBytesTotal);
+      if(!Objects.equals(cephUsedBytes, original.getCephUsedBytes()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_cephUsedBytes, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_cephUsedBytes, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_cephUsedBytes);
+      if(!Objects.equals(cephCapacityBytes, original.getCephCapacityBytes()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_cephCapacityBytes, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_cephCapacityBytes, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_cephCapacityBytes);
+      if(!Objects.equals(grafanaUrl, original.getGrafanaUrl()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_grafanaUrl, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_grafanaUrl, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_grafanaUrl);
+      if(!Objects.equals(statusStorage, original.getStatusStorage()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_statusStorage, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_statusStorage, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_statusStorage);
+      if(!Objects.equals(statusNodes, original.getStatusNodes()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_statusNodes, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_statusNodes, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_statusNodes);
+      super.apiRequestBaseModel(patch);
     }
   }
 

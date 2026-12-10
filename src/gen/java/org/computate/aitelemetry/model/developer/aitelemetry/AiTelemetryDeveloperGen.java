@@ -303,7 +303,7 @@ public abstract class AiTelemetryDeveloperGen<DEV> extends BaseResult {
     this.article = AiTelemetryDeveloper.staticSetArticle(siteRequest_, o);
   }
   public static Boolean staticSetArticle(SiteRequest siteRequest_, String o) {
-    return Boolean.parseBoolean(o);
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
   }
   protected AiTelemetryDeveloper articleInit() {
     Wrap<Boolean> articleWrap = new Wrap<Boolean>().var("article");
@@ -2832,52 +2832,53 @@ public abstract class AiTelemetryDeveloperGen<DEV> extends BaseResult {
   // apiRequest //
   //////////////////
 
-  public void apiRequestAiTelemetryDeveloper() {
+  public void apiRequestAiTelemetryDeveloper(Boolean patch) {
     ApiRequest apiRequest = Optional.ofNullable(siteRequest_).map(r -> r.getApiRequest_()).orElse(null);
+    JsonObject jsonObject = siteRequest_.getJsonObject();
     Object o = Optional.ofNullable(apiRequest).map(ApiRequest::getOriginal).orElse(null);
     if(o != null && o instanceof AiTelemetryDeveloper) {
       AiTelemetryDeveloper original = (AiTelemetryDeveloper)o;
-      if(!Objects.equals(name, original.getName()))
-        apiRequest.addVars("name");
-      if(!Objects.equals(description, original.getDescription()))
-        apiRequest.addVars("description");
-      if(!Objects.equals(pageId, original.getPageId()))
-        apiRequest.addVars("pageId");
-      if(!Objects.equals(courseNum, original.getCourseNum()))
-        apiRequest.addVars("courseNum");
-      if(!Objects.equals(lessonNum, original.getLessonNum()))
-        apiRequest.addVars("lessonNum");
-      if(!Objects.equals(authorName, original.getAuthorName()))
-        apiRequest.addVars("authorName");
-      if(!Objects.equals(authorUrl, original.getAuthorUrl()))
-        apiRequest.addVars("authorUrl");
-      if(!Objects.equals(pageImageUri, original.getPageImageUri()))
-        apiRequest.addVars("pageImageUri");
-      if(!Objects.equals(pageImageWidth, original.getPageImageWidth()))
-        apiRequest.addVars("pageImageWidth");
-      if(!Objects.equals(pageImageHeight, original.getPageImageHeight()))
-        apiRequest.addVars("pageImageHeight");
-      if(!Objects.equals(pageImageType, original.getPageImageType()))
-        apiRequest.addVars("pageImageType");
-      if(!Objects.equals(pageImageAlt, original.getPageImageAlt()))
-        apiRequest.addVars("pageImageAlt");
-      if(!Objects.equals(prerequisiteArticleIds, original.getPrerequisiteArticleIds()))
-        apiRequest.addVars("prerequisiteArticleIds");
-      if(!Objects.equals(prerequisiteArticles, original.getPrerequisiteArticles()))
-        apiRequest.addVars("prerequisiteArticles");
-      if(!Objects.equals(nextArticleIds, original.getNextArticleIds()))
-        apiRequest.addVars("nextArticleIds");
-      if(!Objects.equals(nextArticles, original.getNextArticles()))
-        apiRequest.addVars("nextArticles");
-      if(!Objects.equals(labelsString, original.getLabelsString()))
-        apiRequest.addVars("labelsString");
-      if(!Objects.equals(labels, original.getLabels()))
-        apiRequest.addVars("labels");
-      if(!Objects.equals(relatedArticleIds, original.getRelatedArticleIds()))
-        apiRequest.addVars("relatedArticleIds");
-      if(!Objects.equals(relatedArticles, original.getRelatedArticles()))
-        apiRequest.addVars("relatedArticles");
-      super.apiRequestBaseResult();
+      if(!Objects.equals(name, original.getName()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_name, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_name, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_name);
+      if(!Objects.equals(description, original.getDescription()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_description, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_description, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_description);
+      if(!Objects.equals(pageId, original.getPageId()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_pageId, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_pageId, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_pageId);
+      if(!Objects.equals(courseNum, original.getCourseNum()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_courseNum, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_courseNum, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_courseNum);
+      if(!Objects.equals(lessonNum, original.getLessonNum()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_lessonNum, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_lessonNum, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_lessonNum);
+      if(!Objects.equals(authorName, original.getAuthorName()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_authorName, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_authorName, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_authorName);
+      if(!Objects.equals(authorUrl, original.getAuthorUrl()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_authorUrl, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_authorUrl, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_authorUrl);
+      if(!Objects.equals(pageImageUri, original.getPageImageUri()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_pageImageUri, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_pageImageUri, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_pageImageUri);
+      if(!Objects.equals(pageImageWidth, original.getPageImageWidth()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_pageImageWidth, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_pageImageWidth, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_pageImageWidth);
+      if(!Objects.equals(pageImageHeight, original.getPageImageHeight()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_pageImageHeight, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_pageImageHeight, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_pageImageHeight);
+      if(!Objects.equals(pageImageType, original.getPageImageType()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_pageImageType, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_pageImageType, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_pageImageType);
+      if(!Objects.equals(pageImageAlt, original.getPageImageAlt()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_pageImageAlt, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_pageImageAlt, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_pageImageAlt);
+      if(!Objects.equals(prerequisiteArticleIds, original.getPrerequisiteArticleIds()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_prerequisiteArticleIds, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_prerequisiteArticleIds, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_prerequisiteArticleIds);
+      if(!Objects.equals(prerequisiteArticles, original.getPrerequisiteArticles()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_prerequisiteArticles, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_prerequisiteArticles, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_prerequisiteArticles);
+      if(!Objects.equals(nextArticleIds, original.getNextArticleIds()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_nextArticleIds, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_nextArticleIds, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_nextArticleIds);
+      if(!Objects.equals(nextArticles, original.getNextArticles()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_nextArticles, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_nextArticles, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_nextArticles);
+      if(!Objects.equals(labelsString, original.getLabelsString()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_labelsString, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_labelsString, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_labelsString);
+      if(!Objects.equals(labels, original.getLabels()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_labels, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_labels, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_labels);
+      if(!Objects.equals(relatedArticleIds, original.getRelatedArticleIds()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_relatedArticleIds, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_relatedArticleIds, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_relatedArticleIds);
+      if(!Objects.equals(relatedArticles, original.getRelatedArticles()) || jsonObject.containsKey(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_relatedArticles, patch)) && jsonObject.getValue(AiTelemetryDeveloper.varJson(AiTelemetryDeveloper.VAR_relatedArticles, patch)) == null)
+        apiRequest.addVars(AiTelemetryDeveloper.VAR_relatedArticles);
+      super.apiRequestBaseResult(patch);
     }
   }
 

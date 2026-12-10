@@ -604,7 +604,7 @@ public class BareMetalNetworkEnUSGenApiServiceImpl extends BaseApiServiceImpl im
                     if(apiRequest != null) {
                       apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                       if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                        o2.apiRequestBareMetalNetwork();
+                        o2.apiRequestBareMetalNetwork(true);
                         if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                           eventBus.publish("websocketBareMetalNetwork", JsonObject.mapFrom(apiRequest).toString());
                       }
@@ -1271,7 +1271,7 @@ public class BareMetalNetworkEnUSGenApiServiceImpl extends BaseApiServiceImpl im
             ApiRequest apiRequest = siteRequest.getApiRequest_();
             if(apiRequest != null) {
               apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-              bareMetalNetwork.apiRequestBareMetalNetwork();
+              bareMetalNetwork.apiRequestBareMetalNetwork(false);
               eventBus.publish("websocketBareMetalNetwork", JsonObject.mapFrom(apiRequest).toString());
             }
             promise2.complete(bareMetalNetwork);
@@ -1288,7 +1288,7 @@ public class BareMetalNetworkEnUSGenApiServiceImpl extends BaseApiServiceImpl im
           ApiRequest apiRequest = siteRequest.getApiRequest_();
           if(apiRequest != null) {
             apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
-            bareMetalNetwork.apiRequestBareMetalNetwork();
+            bareMetalNetwork.apiRequestBareMetalNetwork(true);
             eventBus.publish("websocketBareMetalNetwork", JsonObject.mapFrom(apiRequest).toString());
           }
           promise.complete(bareMetalNetwork);
@@ -1977,7 +1977,7 @@ public class BareMetalNetworkEnUSGenApiServiceImpl extends BaseApiServiceImpl im
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestBareMetalNetwork();
+                    o2.apiRequestBareMetalNetwork(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketBareMetalNetwork", JsonObject.mapFrom(apiRequest).toString());
                   }
@@ -3114,7 +3114,7 @@ public class BareMetalNetworkEnUSGenApiServiceImpl extends BaseApiServiceImpl im
                 if(apiRequest != null) {
                   apiRequest.setNumPATCH(apiRequest.getNumPATCH() + 1);
                   if(apiRequest.getNumFound() == 1L && Optional.ofNullable(siteRequest.getJsonObject()).map(json -> json.size() > 0).orElse(false)) {
-                    o2.apiRequestBareMetalNetwork();
+                    o2.apiRequestBareMetalNetwork(false);
                     if(apiRequest.getVars().size() > 0 && Optional.ofNullable(siteRequest.getRequestVars().get("refresh")).map(refresh -> !refresh.equals("false")).orElse(true))
                       eventBus.publish("websocketBareMetalNetwork", JsonObject.mapFrom(apiRequest).toString());
                   }
