@@ -24,6 +24,7 @@ import systems.uom.quantity.Information;
  * Description: A Red Hat OpenShift cluster containing GPUs
  * AName: an OpenShift cluster
  * Icon: <i class="{{ FONTAWESOME_STYLE }} fa-server"></i>
+ * Sort.asc: retired
  * Sort.asc: hubId
  * Sort.asc: clusterName
  * Rows: 100
@@ -312,7 +313,7 @@ public class Cluster extends ClusterGen<BaseModel> {
    * {@inheritDoc}
    * DocValues: true
    * Persist: true
-   * DisplayName: nodes ready total
+   * DisplayName: ready nodes
    * Description: The total number of ready nodes on this cluster. 
    * HtmRowTitleOpen: cluster totals
    * HtmRow: 5
@@ -325,13 +326,29 @@ public class Cluster extends ClusterGen<BaseModel> {
    * {@inheritDoc}
    * DocValues: true
    * Persist: true
-   * DisplayName: nodes not ready total
+   * DisplayName: not ready nodes
    * Description: The total number of not ready nodes on this cluster. 
    * HtmRow: 5
    * HtmCell: 1
+   * HtmColumn: 3
    * Facet: true
    */
   protected void _nodesNotReadyTotal(Wrap<Integer> w) {}
+
+  /**
+   * {@inheritDoc}
+   * DocValues: true
+   * Persist: true
+   * DisplayName: retired
+   * Description: Whether this cluster is retired. 
+   * HtmRow: 5
+   * HtmCell: 1
+   * HtmColumn: 4
+   * Facet: true
+   **/
+  protected void _retired(Wrap<Boolean> w) {
+    w.o(nodesReadyTotal != null && nodesNotReadyTotal != null && nodesReadyTotal == 0 && nodesNotReadyTotal == 0);
+  }
 
   /**
    * {@inheritDoc}
@@ -434,19 +451,11 @@ public class Cluster extends ClusterGen<BaseModel> {
     w.o(String.format("%s/explore?orgId=1&left=%s"
         , siteRequest_.getConfig().getString(ConfigKeys.GRAFANA_BASE_URL, ConfigKeys.GRAFANA_BASE_URL)
         , BaseApiServiceImpl.urlEncode(
-            String.format("[\"now-1h\",\"now\",\"observability-metrics\",{\"exemplar\":true,\"expr\":\"DCGM_FI_DEV_GPU_UTIL{cluster=\\\"%s\\\"}\"}]"
+            String.format("[\"now-1h\",\"now\",\"observability-metrics\",{\"exemplar\":true,\"expr\":\"DCGM_FI_DEV_GPU_UTIL_RATIO{cluster=\\\"%s\\\"}\"}]"
                 , Optional.ofNullable(clusterName).map(n -> BaseApiServiceImpl.urlEncode(n)).orElse("-----")
             )
         )
     ));
-  }
-
-  /**
-   * HtmColumn: 3
-   */
-  @Override
-  protected void _modified(Wrap<ZonedDateTime> w) {
-    super._modified(w);
   }
 
   /**
@@ -487,13 +496,36 @@ public class Cluster extends ClusterGen<BaseModel> {
    *   warning: Warning
    *   danger: Danger
    * wa-step:
-   *   end: true
    *   completed: "{{ result.statusNodes == 'success' }}"
    *   variant: "{{ result.statusNodes }}"
    * Icon: <i slot="icon" class="{{ FONTAWESOME_STYLE }} fa-{{ 'check' if result.statusNodes == 'success' else ('check' if result.statusNodes == 'neutral' else ('bell-exclamation' if result.statusNodes == 'danger' else result.statusNodes)) }}"></i>
    **/
   protected void _statusNodes(Wrap<String> w) {
     w.o((nodesReadyTotal == null || nodesNotReadyTotal > 0) ? "warning" : "success");
+  }
+
+  /**
+   * {@inheritDoc}
+   * DocValues: true
+   * Persist: true
+   * DisplayName: Retired
+   * Label: {{ 'Retired' if result.retired else 'Running' }}
+   * Description: {{ 'This cluster has been retired. ' if (result.nodesReadyTotal is defined and result.nodesNotReadyTotal is defined and result.nodesReadyTotal == 0 and result.nodesNotReadyTotal == 0) else 'This cluster is currently running. ' }}
+   * HtmRow: 3
+   * HtmCell: 0
+   * Option:
+   *   success: Running
+   *   neutral: Retired
+   *   warning: Warning
+   *   danger: Danger
+   * wa-step:
+   *   end: true
+   *   completed: "{{ result.retired }}"
+   *   variant: "{{ 'neutral' if result.retired else 'success' }}"
+   * Icon: <i slot="icon" class="{{ FONTAWESOME_STYLE }} fa-{{ 'trash' if result.retired else 'toggle-large-on' }}"></i>
+   **/
+  protected void _statusRetired(Wrap<String> w) {
+    w.o("neutral");
   }
 }
 

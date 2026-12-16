@@ -2011,7 +2011,7 @@ public class ClusterRequestEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/cluster-request/ClusterRequestGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/cluster-request/ClusterRequestEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -2274,7 +2274,7 @@ public class ClusterRequestEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/cluster-request/ClusterRequestGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/cluster-request/ClusterRequestEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -2537,7 +2537,7 @@ public class ClusterRequestEnUSGenApiServiceImpl extends BaseApiServiceImpl impl
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/cluster-request/ClusterRequestGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/cluster-request/ClusterRequestEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {

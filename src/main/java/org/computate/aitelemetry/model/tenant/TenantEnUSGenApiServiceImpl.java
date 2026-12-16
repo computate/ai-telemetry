@@ -2050,7 +2050,7 @@ public class TenantEnUSGenApiServiceImpl extends BaseApiServiceImpl implements T
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/tenant/TenantGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/tenant/TenantEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -2321,7 +2321,7 @@ public class TenantEnUSGenApiServiceImpl extends BaseApiServiceImpl implements T
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/tenant/TenantGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/tenant/TenantEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {

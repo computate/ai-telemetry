@@ -73,6 +73,7 @@ public class BaseModel extends BaseModelGen<Object> implements ComputateBaseMode
   /**
    * {@inheritDoc}
    * DocValues: true
+   * Persist: true
    * Modify: false
    * VarModified: true
    * HtmRow: 1
@@ -82,7 +83,7 @@ public class BaseModel extends BaseModelGen<Object> implements ComputateBaseMode
    * DisplayName.enUS: modified
    * Description: A modified timestamp for this record in the database
    * Facet: true
-   * UpsertFormat: ZonedDateTime.now(ZoneId.of(siteRequest_.getConfig().getString(ConfigKeys.SITE_ZONE)))
+   * UpsertFormat: BaseModel.staticJsonModified(ZonedDateTime.now(ZoneId.of(siteRequest.getConfig().getString(ConfigKeys.SITE_ZONE))))
    */
   protected void _modified(Wrap<ZonedDateTime> w) {
   }

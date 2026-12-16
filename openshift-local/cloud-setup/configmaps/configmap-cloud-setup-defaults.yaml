@@ -156,11 +156,11 @@ data:
     ###################
 
     # The number of Vert.x instances to run per pod. 
-    SITE_INSTANCES: 3
+    SITE_INSTANCES: 12
     # The number of Vert.x worker instances to run per pod. 
     WORKER_POOL_SIZE: 2
     # The max event loop execute time in seconds. 
-    VERTX_MAX_EVENT_LOOP_EXECUTE_TIME: 30
+    VERTX_MAX_EVENT_LOOP_EXECUTE_TIME: 300
     # The max worker execute time in seconds. 
     VERTX_MAX_WORKER_EXECUTE_TIME: 6000
     # The time before showing a warning of blocking threads in seconds. 
@@ -261,7 +261,7 @@ data:
     ZOOKEEPER_HOST_NAME: "{{ lookup('env', 'ZOOKEEPER_HOST_NAME') | default('zookeeper-client.zookeeper.svc', true) }}"
     # The default port that Zookeeper runs to manage the cluster. 
     ZOOKEEPER_PORT: "{{ lookup('env', 'ZOOKEEPER_PORT') | default('2181', true) }}"
-    ZOOKEEPER_MAX_RETRIES: 0
+    ZOOKEEPER_MAX_RETRIES: 10
     ZOOKEEPER_BASE_SLEEP_TIME_MILLIS: 5000
     ZOOKEEPER_MAX_SLEEP_MILLIS: 5000
     ZOOKEEPER_CONNECTION_TIMEOUT_MILLIS: 3000
@@ -328,7 +328,7 @@ data:
     # The PostgreSQL database name of the site. 
     DATABASE_DATABASE: "{{ lookup('env', 'DATABASE_DATABASE_' + SITE_SHORT_NAME) | default(SITE_SHORT_NAME + 'cloud', true) }}"
     # The PostgreSQL database max pool size. 
-    DATABASE_MAX_POOL_SIZE: 10
+    DATABASE_MAX_POOL_SIZE: 2
     # The PostgreSQL database max wait queue size. 
     DATABASE_MAX_WAIT_QUEUE_SIZE: 1000
     # The PostgreSQL database max idle time in seconds. 
@@ -571,3 +571,10 @@ data:
     ENABLE_FEATURE_ORDER_CLUSTER: "{{ lookup('env', 'ENABLE_FEATURE_ORDER_CLUSTER') | default('false', true) | bool }}"
     ENABLE_FEATURE_OBSERVE_BARE_METAL: "{{ lookup('env', 'ENABLE_FEATURE_OBSERVE_BARE_METAL') | default('true', true) | bool }}"
     ENABLE_FEATURE_OBSERVE_CLUSTER: "{{ lookup('env', 'ENABLE_FEATURE_OBSERVE_CLUSTER') | default('false', true) | bool }}"
+
+    HOURLY_PRICING_GPU_NVIDIA_H100_80GB_HBM3: '4'
+    HOURLY_PRICING_GPU_NVIDIA_A100_SXM4_40GB: '2.078'
+    HOURLY_PRICING_GPU_Tesla_V100_PCIE_32GB: '1.214'
+    HOURLY_PRICING_CPU: '0.013'
+    HOURLY_PRICING_MEMORY: '0.013 / 1073741824 / 4'
+    HOURLY_PRICING_STORAGE: '0.000009 / 1073741824'

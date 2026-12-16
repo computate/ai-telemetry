@@ -1386,7 +1386,7 @@ public class AiTelemetryDeveloperEnUSGenApiServiceImpl extends BaseApiServiceImp
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/ai-telemetry-developer/AiTelemetryDeveloperGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/ai-telemetry-developer/AiTelemetryDeveloperEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -1655,7 +1655,7 @@ public class AiTelemetryDeveloperEnUSGenApiServiceImpl extends BaseApiServiceImp
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/ai-telemetry-developer/AiTelemetryDeveloperGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/ai-telemetry-developer/AiTelemetryDeveloperEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -1924,7 +1924,7 @@ public class AiTelemetryDeveloperEnUSGenApiServiceImpl extends BaseApiServiceImp
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/ai-telemetry-developer/AiTelemetryDeveloperGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/ai-telemetry-developer/AiTelemetryDeveloperEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {

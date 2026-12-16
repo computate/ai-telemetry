@@ -2483,7 +2483,7 @@ public class BareMetalNetworkEnUSGenApiServiceImpl extends BaseApiServiceImpl im
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/bare-metal-network/BareMetalNetworkGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/bare-metal-network/BareMetalNetworkEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -2754,7 +2754,7 @@ public class BareMetalNetworkEnUSGenApiServiceImpl extends BaseApiServiceImpl im
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/bare-metal-network/BareMetalNetworkGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/bare-metal-network/BareMetalNetworkEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {

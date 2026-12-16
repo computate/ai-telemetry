@@ -2388,7 +2388,7 @@ public class GpuDeviceEnUSGenApiServiceImpl extends BaseApiServiceImpl implement
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/gpu-device/GpuDeviceGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/gpu-device/GpuDeviceEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -2659,7 +2659,7 @@ public class GpuDeviceEnUSGenApiServiceImpl extends BaseApiServiceImpl implement
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/gpu-device/GpuDeviceGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/gpu-device/GpuDeviceEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {
@@ -2930,7 +2930,7 @@ public class GpuDeviceEnUSGenApiServiceImpl extends BaseApiServiceImpl implement
             }
           });
         }
-        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/gpu-device/GpuDeviceGenEditPage.htm")).orElse("en-us/Article.htm");
+        String pageExtends = Optional.ofNullable(Optional.ofNullable((String)data.get("extends")).orElse("en-us/edit/gpu-device/GpuDeviceEditPage.htm")).orElse("en-us/Article.htm");
         StringBuilder sb = new StringBuilder();
         sb.append("{% extends \"").append(pageExtends).append("\" %}\n");
         if(mapResult.containsKey("block")) {

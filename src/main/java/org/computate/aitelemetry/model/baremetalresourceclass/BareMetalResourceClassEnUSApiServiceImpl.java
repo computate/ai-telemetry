@@ -109,7 +109,7 @@ public class BareMetalResourceClassEnUSApiServiceImpl extends BareMetalResourceC
       searchList.setStore(true);
       searchList.q("*:*");
       searchList.setC(BareMetalResourceClass.class);
-      searchList.fq(String.format("modified_docvalues_date:[* TO %s]", BareMetalResourceClass.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
+      searchList.fq(String.format("!modified_docvalues_date:[* TO *] OR modified_docvalues_date:[* TO %s]", BareMetalResourceClass.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
       searchList.rows(100);
       searchList.promiseDeepForClass(siteRequest).onSuccess(oldBareMetalResourceClasses -> {
         try {

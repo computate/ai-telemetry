@@ -19004,11 +19004,11 @@ components:
                     type: string
                   altitudeMeters:
                     type: string
-                  pitch:
+                  roll:
                     type: string
                   yaw:
                     type: string
-                  roll:
+                  pitch:
                     type: string
                   rotation:
                     type: array
@@ -19048,11 +19048,11 @@ components:
               type: string
             altitudeMeters:
               type: string
-            pitch:
+            roll:
               type: string
             yaw:
               type: string
-            roll:
+            pitch:
               type: string
             rotation:
               type: array
@@ -21535,6 +21535,8 @@ components:
                     type: string
                   nodesNotReadyTotal:
                     type: string
+                  retired:
+                    type: boolean
                   aiNodesTotal:
                     type: string
                   gpuDevicesTotal:
@@ -21551,11 +21553,11 @@ components:
                     type: string
                   grafanaUrl:
                     type: string
-                  modified:
-                    type: string
                   statusStorage:
                     type: string
                   statusNodes:
+                    type: string
+                  statusRetired:
                     type: string
     PATCHClusterRequest:
       allOf:
@@ -21731,6 +21733,13 @@ components:
               type: string
             removeAllNodesNotReadyTotal:
               type: string
+            setRetired:
+              type: boolean
+              nullable: true
+            removeRetired:
+              type: boolean
+            removeAllRetired:
+              type: boolean
             setAiNodesTotal:
               type: string
               nullable: true
@@ -21787,13 +21796,6 @@ components:
               type: string
             removeAllGrafanaUrl:
               type: string
-            setModified:
-              type: string
-              nullable: true
-            removeModified:
-              type: string
-            removeAllModified:
-              type: string
             setStatusStorage:
               type: string
               nullable: true
@@ -21807,6 +21809,13 @@ components:
             removeStatusNodes:
               type: string
             removeAllStatusNodes:
+              type: string
+            setStatusRetired:
+              type: string
+              nullable: true
+            removeStatusRetired:
+              type: string
+            removeAllStatusRetired:
               type: string
     PATCHClusterResponse:
       allOf:
@@ -21982,6 +21991,13 @@ components:
               type: string
             removeAllNodesNotReadyTotal:
               type: string
+            setRetired:
+              type: boolean
+              nullable: true
+            removeRetired:
+              type: boolean
+            removeAllRetired:
+              type: boolean
             setAiNodesTotal:
               type: string
               nullable: true
@@ -22038,13 +22054,6 @@ components:
               type: string
             removeAllGrafanaUrl:
               type: string
-            setModified:
-              type: string
-              nullable: true
-            removeModified:
-              type: string
-            removeAllModified:
-              type: string
             setStatusStorage:
               type: string
               nullable: true
@@ -22058,6 +22067,13 @@ components:
             removeStatusNodes:
               type: string
             removeAllStatusNodes:
+              type: string
+            setStatusRetired:
+              type: string
+              nullable: true
+            removeStatusRetired:
+              type: string
+            removeAllStatusRetired:
               type: string
     POSTClusterRequest:
       allOf:
@@ -22109,6 +22125,8 @@ components:
               type: string
             nodesNotReadyTotal:
               type: string
+            retired:
+              type: boolean
             aiNodesTotal:
               type: string
             gpuDevicesTotal:
@@ -22125,11 +22143,11 @@ components:
               type: string
             grafanaUrl:
               type: string
-            modified:
-              type: string
             statusStorage:
               type: string
             statusNodes:
+              type: string
+            statusRetired:
               type: string
     POSTClusterResponse:
       allOf:
@@ -22181,6 +22199,8 @@ components:
               type: string
             nodesNotReadyTotal:
               type: string
+            retired:
+              type: boolean
             aiNodesTotal:
               type: string
             gpuDevicesTotal:
@@ -22197,11 +22217,11 @@ components:
               type: string
             grafanaUrl:
               type: string
-            modified:
-              type: string
             statusStorage:
               type: string
             statusNodes:
+              type: string
+            statusRetired:
               type: string
     DELETEFilterClusterResponse:
       allOf:
@@ -22253,6 +22273,8 @@ components:
               type: string
             nodesNotReadyTotal:
               type: string
+            retired:
+              type: boolean
             aiNodesTotal:
               type: string
             gpuDevicesTotal:
@@ -22269,11 +22291,11 @@ components:
               type: string
             grafanaUrl:
               type: string
-            modified:
-              type: string
             statusStorage:
               type: string
             statusNodes:
+              type: string
+            statusRetired:
               type: string
     PUTImportClusterRequest:
       allOf:
@@ -22330,6 +22352,8 @@ components:
                     type: string
                   nodesNotReadyTotal:
                     type: string
+                  retired:
+                    type: boolean
                   aiNodesTotal:
                     type: string
                   gpuDevicesTotal:
@@ -22346,11 +22370,11 @@ components:
                     type: string
                   grafanaUrl:
                     type: string
-                  modified:
-                    type: string
                   statusStorage:
                     type: string
                   statusNodes:
+                    type: string
+                  statusRetired:
                     type: string
     PUTImportClusterResponse:
       allOf:
@@ -22402,6 +22426,8 @@ components:
                     type: string
                   nodesNotReadyTotal:
                     type: string
+                  retired:
+                    type: boolean
                   aiNodesTotal:
                     type: string
                   gpuDevicesTotal:
@@ -22418,11 +22444,11 @@ components:
                     type: string
                   grafanaUrl:
                     type: string
-                  modified:
-                    type: string
                   statusStorage:
                     type: string
                   statusNodes:
+                    type: string
+                  statusRetired:
                     type: string
     GETClusterResponse:
       allOf:
@@ -22474,6 +22500,8 @@ components:
               type: string
             nodesNotReadyTotal:
               type: string
+            retired:
+              type: boolean
             aiNodesTotal:
               type: string
             gpuDevicesTotal:
@@ -22490,11 +22518,11 @@ components:
               type: string
             grafanaUrl:
               type: string
-            modified:
-              type: string
             statusStorage:
               type: string
             statusNodes:
+              type: string
+            statusRetired:
               type: string
     DELETEClusterResponse:
       allOf:
@@ -22546,6 +22574,8 @@ components:
               type: string
             nodesNotReadyTotal:
               type: string
+            retired:
+              type: boolean
             aiNodesTotal:
               type: string
             gpuDevicesTotal:
@@ -22562,11 +22592,11 @@ components:
               type: string
             grafanaUrl:
               type: string
-            modified:
-              type: string
             statusStorage:
               type: string
             statusNodes:
+              type: string
+            statusRetired:
               type: string
     EditPageClusterResponse:
       allOf:

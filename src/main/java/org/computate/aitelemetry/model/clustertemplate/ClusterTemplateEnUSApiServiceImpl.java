@@ -104,7 +104,7 @@ public class ClusterTemplateEnUSApiServiceImpl extends ClusterTemplateEnUSGenApi
       searchList.setStore(true);
       searchList.q("*:*");
       searchList.setC(ClusterTemplate.class);
-      searchList.fq(String.format("modified_docvalues_date:[* TO %s]", ClusterTemplate.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
+      searchList.fq(String.format("!modified_docvalues_date:[* TO *] OR modified_docvalues_date:[* TO %s]", ClusterTemplate.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
       searchList.rows(100);
       searchList.promiseDeepForClass(siteRequest).onSuccess(oldClusterTemplates -> {
         try {

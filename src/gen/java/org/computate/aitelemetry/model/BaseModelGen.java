@@ -462,6 +462,14 @@ public abstract class BaseModelGen<DEV> extends Object {
     return BaseModel.staticSearchModified(siteRequest_, BaseModel.staticSetModified(siteRequest_, o, zoneId)).toString();
   }
 
+  public OffsetDateTime sqlModified() {
+    return modified == null ? null : modified.toOffsetDateTime();
+  }
+
+  public static String staticJsonModified(ZonedDateTime modified) {
+    return Optional.ofNullable(modified).map(v -> v.format(ComputateZonedDateTimeSerializer.ZONED_DATE_TIME_FORMATTER)).orElse(null);
+  }
+
 	//////////////
   // archived //
 	//////////////
@@ -1891,6 +1899,16 @@ public abstract class BaseModelGen<DEV> extends Object {
           setCreated((ZonedDateTime)val);
         }
         saves.add("created");
+        return val;
+      } else if("modified".equals(varLower)) {
+        if(val instanceof String) {
+          setModified((String)val);
+        } else if(val instanceof OffsetDateTime) {
+          setModified(((OffsetDateTime)val).atZoneSameInstant(ZoneId.of(siteRequest_.getConfig().getString(ConfigKeys.SITE_ZONE))));
+        } else if(val instanceof ZonedDateTime) {
+          setModified((ZonedDateTime)val);
+        }
+        saves.add("modified");
         return val;
       } else if("archived".equals(varLower)) {
         if(val instanceof Boolean) {

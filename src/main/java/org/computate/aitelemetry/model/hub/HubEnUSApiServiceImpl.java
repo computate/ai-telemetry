@@ -21,6 +21,7 @@ import io.vertx.sqlclient.Pool;
 
 import java.net.URLEncoder;
 import java.nio.file.Path;
+import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -66,14 +67,8 @@ public class HubEnUSApiServiceImpl extends HubEnUSGenApiServiceImpl {
     super.patchHubFuture(o, inheritPrimaryKey).onSuccess(o2 -> {
       postOrPatchHubFuture(o2).onSuccess(a -> {
         promise.complete();
-      }).onFailure(ex -> {
-        LOG.error(String.format("patchHubFuture failed. "), ex);
-        promise.tryFail(ex);
-      });
-    }).onFailure(ex -> {
-      LOG.error(String.format("patchHubFuture failed. "), ex);
-      promise.tryFail(ex);
-    });
+      }).onFailure(ex -> promise.fail(ex));
+    }).onFailure(ex -> promise.fail(ex));
     return promise.future();
   }
 
@@ -83,14 +78,8 @@ public class HubEnUSApiServiceImpl extends HubEnUSGenApiServiceImpl {
     super.postHubFuture(siteRequest, hubResource).onSuccess(o -> {
       postOrPatchHubFuture(o).onSuccess(a -> {
         promise.complete();
-      }).onFailure(ex -> {
-        LOG.error(String.format("postHubFuture failed. "), ex);
-        promise.tryFail(ex);
-      });
-    }).onFailure(ex -> {
-      LOG.error(String.format("postHubFuture failed. "), ex);
-      promise.tryFail(ex);
-    });
+      }).onFailure(ex -> promise.fail(ex));
+    }).onFailure(ex -> promise.fail(ex));
     return promise.future();
   }
 
@@ -183,6 +172,81 @@ public class HubEnUSApiServiceImpl extends HubEnUSGenApiServiceImpl {
     return promise.future();
   }
 
+  protected Future<SearchList<Cluster>> cleanupOldClusters(ComputateSiteRequest siteRequest, ZonedDateTime dateTimeStarted, String classSimpleName) {
+    Promise<SearchList<Cluster>> promise = Promise.promise();
+    try {
+      SearchList<Cluster> searchList = new SearchList<Cluster>();
+      searchList.setStore(true);
+      searchList.q("*:*");
+      searchList.setC(Cluster.class);
+      searchList.fq(String.format("(*:* -modified_docvalues_date:[* TO *]) OR modified_docvalues_date:[* TO %s]", Cluster.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
+      searchList.rows(1000);
+      searchList.promiseDeepForClass(siteRequest).onSuccess(oldClusters -> {
+        try {
+          List<Future<?>> futures = new ArrayList<>();
+          for(Integer i = 0; i < oldClusters.getList().size(); i++) {
+            Cluster oldCluster = oldClusters.getList().get(i);
+            futures.add(Future.future(promise1 -> {
+              try {
+                String id = oldCluster.getId();
+
+                JsonObject pageParams = new JsonObject();
+                JsonObject body = new JsonObject();
+                body.put("setNodesReadyTotal", "0");
+                body.put("setNodesNotReadyTotal", "0");
+                body.put("setNodesNotReadyTotal", "0");
+                body.put("setModified", Cluster.staticJsonModified(ZonedDateTime.now(ZoneId.of(config.getString(ConfigKeys.SITE_ZONE)))));
+                body.put("setRetired", true);
+                pageParams.put("scopes", new JsonArray().add("GET").add("PATCH"));
+                pageParams.put("body", body);
+                pageParams.put("path", new JsonObject());
+                pageParams.put("cookie", new JsonObject());
+                pageParams.put("query", new JsonObject()
+                  .put("softCommit", true)
+                  .put("q", "*:*")
+                  .put("var", new JsonArray().add("refresh:false"))
+                  .put("fq", String.format("%s:%s", Cluster.VAR_id, id))
+                  );
+                JsonObject pageContext = new JsonObject().put("params", pageParams);
+                JsonObject pageRequest = new JsonObject().put("context", pageContext);
+
+                vertx.eventBus().request(Cluster.CLASS_API_ADDRESS_Cluster, pageRequest, new DeliveryOptions()
+                    .setSendTimeout(config.getLong(ComputateConfigKeys.VERTX_MAX_EVENT_LOOP_EXECUTE_TIME) * 1000)
+                    .addHeader("action", String.format("patch%sFuture", classSimpleName))
+                    ).onSuccess(message -> {
+                  LOG.info(String.format("Deleted %s %s", Cluster.SingularName_enUS, id));
+                  promise1.complete(oldClusters);
+                }).onFailure(ex -> {
+                  LOG.error(String.format(importDataFail, classSimpleName), ex);
+                  promise1.fail(ex);
+                });
+              } catch(Exception ex) {
+                LOG.error(String.format(importDataFail, classSimpleName), ex);
+                promise1.fail(ex);
+              }
+            }));
+          }
+          Future.all(futures).onSuccess(b -> {
+            promise.complete();
+          }).onFailure(ex -> {
+            LOG.error(String.format(importDataFail, classSimpleName), ex);
+            promise.fail(ex);
+          });
+        } catch(Throwable ex) {
+          LOG.error(String.format(importDataFail, classSimpleName), ex);
+          promise.fail(ex);
+        }
+      }).onFailure(ex -> {
+        LOG.error(String.format(importDataFail, classSimpleName), ex);
+        promise.fail(ex);
+      });
+    } catch(Throwable ex) {
+      LOG.error(String.format(importDataFail, classSimpleName), ex);
+      promise.fail(ex);
+    }
+    return promise.future();
+  }
+
   public Future<Void> importHub(JsonObject hubData, String classSimpleName, String classApiAddress, String hubId) {
     Promise<Void> promise = Promise.promise();
     try {
@@ -262,7 +326,6 @@ public class HubEnUSApiServiceImpl extends HubEnUSGenApiServiceImpl {
           importHub(hubData, Hub.CLASS_SIMPLE_NAME, Hub.CLASS_API_ADDRESS_Hub, hubId).onComplete(b -> {
             promise1.complete();
           }).onFailure(ex -> {
-            LOG.error(String.format(importDataFail, Hub.CLASS_SIMPLE_NAME), ex);
             promise1.tryFail(ex);
           });
         }));
@@ -270,11 +333,9 @@ public class HubEnUSApiServiceImpl extends HubEnUSGenApiServiceImpl {
       Future.all(futures).onSuccess(b -> {
         promise.complete();
       }).onFailure(ex -> {
-        LOG.error(String.format(importDataFail, Hub.CLASS_SIMPLE_NAME), ex);
         promise.tryFail(ex);
       });
     } catch(Throwable ex) {
-      LOG.error(String.format(importDataFail, Hub.CLASS_SIMPLE_NAME), ex);
       promise.tryFail(ex);
     }
     return promise.future();
@@ -286,46 +347,12 @@ public class HubEnUSApiServiceImpl extends HubEnUSGenApiServiceImpl {
       String varPageId, String varUserUrl, String varDownload) {
     Promise<Void> promise = Promise.promise();
     // ZonedDateTime dateTimeStarted = ZonedDateTime.now();
+    ZonedDateTime dateTimeStarted = ZonedDateTime.now();
     importHubsFromEnv(pagePath, vertx, siteRequest, classCanonicalName, classSimpleName, classApiAddress, classAuthResource, varPageId, varUserUrl, varDownload).onSuccess(a -> {
-      try {
-        String authHostName = config.getString(ConfigKeys.AUTH_HOST_NAME);
-        Integer authPort = config.getInteger(ConfigKeys.AUTH_PORT);
-        String authTokenUri = config.getString(ConfigKeys.AUTH_TOKEN_URI);
-        Boolean authSsl = config.getBoolean(ConfigKeys.AUTH_SSL);
-        String authClient = config.getString(ConfigKeys.AUTH_CLIENT_SA);
-        String authSecret = config.getString(ConfigKeys.AUTH_SECRET_SA);
-        MultiMap form = MultiMap.caseInsensitiveMultiMap();
-        form.add("grant_type", "client_credentials");
-        UsernamePasswordCredentials credentials = new UsernamePasswordCredentials(authClient, authSecret);
-        webClient.post(authPort, authHostName, authTokenUri).ssl(authSsl).authentication(credentials)
-            .putHeader("Content-Type", "application/json")
-            .sendForm(form)
-            .expecting(HttpResponseExpectation.SC_OK)
-            .onSuccess(requestAuthResponse -> {
-          try {
-            // String accessToken = requestAuthResponse.bodyAsJsonObject().getString("access_token");
-            // cleanupNonAiNodesTotal(siteRequest, dateTimeStarted, Cluster.CLASS_SIMPLE_NAME, accessToken).onSuccess(oldAiNodes -> {
-              promise.complete();
-            // }).onFailure(ex -> {
-            //   LOG.error(String.format(importDataFail, classSimpleName), ex);
-            //   promise.tryFail(ex);
-            // });
-          } catch(Throwable ex) {
-            LOG.error(String.format(importDataFail, classSimpleName), ex);
-            promise.tryFail(ex);
-          }
-        }).onFailure(ex -> {
-          LOG.error(String.format(importDataFail, classSimpleName), ex);
-          promise.tryFail(ex);
-        });
-      } catch(Throwable ex) {
-        LOG.error(String.format(importDataFail, classSimpleName), ex);
-        promise.tryFail(ex);
-      }
-    }).onFailure(ex -> {
-      LOG.error(String.format(importDataFail, classSimpleName), ex);
-      promise.tryFail(ex);
-    });
+      cleanupOldClusters(siteRequest, dateTimeStarted, Cluster.CLASS_SIMPLE_NAME).onSuccess(b -> {
+        promise.complete();
+      }).onFailure(ex -> promise.fail(ex));
+    }).onFailure(ex -> promise.fail(ex));
     return promise.future();
   }
 }

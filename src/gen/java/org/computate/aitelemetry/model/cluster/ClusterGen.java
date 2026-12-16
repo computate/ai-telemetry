@@ -76,16 +76,6 @@ import tech.units.indriya.format.SimpleUnitFormat;
 import org.computate.vertx.tool.GeoTool;
 import org.computate.vertx.serialize.unit.QuantitySerializer;
 import org.computate.vertx.serialize.unit.QuantityDeserializer;
-import java.time.ZonedDateTime;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
-import java.time.LocalDateTime;
-import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
-import java.time.format.DateTimeFormatter;
-import java.time.Instant;
-import java.util.Locale;
-import java.time.OffsetDateTime;
 import org.computate.search.wrap.Wrap;
 import io.vertx.ext.web.client.WebClient;
 import io.vertx.core.MultiMap;
@@ -1618,6 +1608,73 @@ public abstract class ClusterGen<DEV> extends BaseModel {
     return Optional.ofNullable(nodesNotReadyTotal).map(v -> v.toString()).orElse(null);
   }
 
+	/////////////
+  // retired //
+	/////////////
+
+
+  /**
+   *  The entity retired
+   *	 is defined as null before being initialized. 
+   */
+  @JsonProperty
+  @JsonInclude(Include.NON_NULL)
+  protected Boolean retired;
+
+  /**
+   * <br> The entity retired
+   *  is defined as null before being initialized. 
+   * <br><a href="https://solr.apps-crc.testing/solr/#/computate/query?q=*:*&fq=partEstEntite_indexed_boolean:true&fq=classeNomCanonique_enUS_indexed_string:org.computate.aitelemetry.model.cluster.Cluster&fq=entiteVar_enUS_indexed_string:retired">Find the entity retired in Solr</a>
+   * <br>
+   * @param w is for wrapping a value to assign to this entity during initialization. 
+   **/
+  protected abstract void _retired(Wrap<Boolean> w);
+
+  public Boolean getRetired() {
+    return retired;
+  }
+
+  public void setRetired(Boolean retired) {
+    this.retired = retired;
+  }
+  @JsonIgnore
+  public void setRetired(String o) {
+    this.retired = Cluster.staticSetRetired(siteRequest_, o);
+  }
+  public static Boolean staticSetRetired(SiteRequest siteRequest_, String o) {
+    return Optional.ofNullable(o).map(o2 -> Boolean.parseBoolean(o2)).orElse(null);
+  }
+  protected Cluster retiredInit() {
+    Wrap<Boolean> retiredWrap = new Wrap<Boolean>().var("retired");
+    if(retired == null) {
+      _retired(retiredWrap);
+      Optional.ofNullable(retiredWrap.getO()).ifPresent(o -> {
+        setRetired(o);
+      });
+    }
+    return (Cluster)this;
+  }
+
+  public static Boolean staticSearchRetired(SiteRequest siteRequest_, Boolean o) {
+    return o;
+  }
+
+  public static String staticSearchStrRetired(SiteRequest siteRequest_, Boolean o) {
+    return o == null ? null : o.toString();
+  }
+
+  public static String staticSearchFqRetired(SiteRequest siteRequest_, String o) {
+    return Cluster.staticSearchRetired(siteRequest_, Cluster.staticSetRetired(siteRequest_, o)).toString();
+  }
+
+  public Boolean sqlRetired() {
+    return retired;
+  }
+
+  public static Boolean staticJsonRetired(Boolean retired) {
+    return retired;
+  }
+
 	//////////////////
   // aiNodesTotal //
 	//////////////////
@@ -2300,6 +2357,68 @@ public abstract class ClusterGen<DEV> extends BaseModel {
     return statusNodes;
   }
 
+	///////////////////
+  // statusRetired //
+	///////////////////
+
+
+  /**
+   *  The entity statusRetired
+   *	 is defined as null before being initialized. 
+   */
+  @JsonProperty
+  @JsonInclude(Include.NON_NULL)
+  protected String statusRetired;
+
+  /**
+   * <br> The entity statusRetired
+   *  is defined as null before being initialized. 
+   * <br><a href="https://solr.apps-crc.testing/solr/#/computate/query?q=*:*&fq=partEstEntite_indexed_boolean:true&fq=classeNomCanonique_enUS_indexed_string:org.computate.aitelemetry.model.cluster.Cluster&fq=entiteVar_enUS_indexed_string:statusRetired">Find the entity statusRetired in Solr</a>
+   * <br>
+   * @param w is for wrapping a value to assign to this entity during initialization. 
+   **/
+  protected abstract void _statusRetired(Wrap<String> w);
+
+  public String getStatusRetired() {
+    return statusRetired;
+  }
+  public void setStatusRetired(String o) {
+    this.statusRetired = Cluster.staticSetStatusRetired(siteRequest_, o);
+  }
+  public static String staticSetStatusRetired(SiteRequest siteRequest_, String o) {
+    return o;
+  }
+  protected Cluster statusRetiredInit() {
+    Wrap<String> statusRetiredWrap = new Wrap<String>().var("statusRetired");
+    if(statusRetired == null) {
+      _statusRetired(statusRetiredWrap);
+      Optional.ofNullable(statusRetiredWrap.getO()).ifPresent(o -> {
+        setStatusRetired(o);
+      });
+    }
+    return (Cluster)this;
+  }
+
+  public static String staticSearchStatusRetired(SiteRequest siteRequest_, String o) {
+    return o;
+  }
+
+  public static String staticSearchStrStatusRetired(SiteRequest siteRequest_, String o) {
+    return o == null ? null : o.toString();
+  }
+
+  public static String staticSearchFqStatusRetired(SiteRequest siteRequest_, String o) {
+    return Cluster.staticSearchStatusRetired(siteRequest_, Cluster.staticSetStatusRetired(siteRequest_, o)).toString();
+  }
+
+  public String sqlStatusRetired() {
+    return statusRetired;
+  }
+
+  public static String staticJsonStatusRetired(String statusRetired) {
+    return statusRetired;
+  }
+
   //////////////
   // initDeep //
   //////////////
@@ -2350,6 +2469,7 @@ public abstract class ClusterGen<DEV> extends BaseModel {
         ngsildDataInit();
         nodesReadyTotalInit();
         nodesNotReadyTotalInit();
+        retiredInit();
         aiNodesTotalInit();
         gpuDevicesTotalInit();
         vmsTotalInit();
@@ -2360,6 +2480,7 @@ public abstract class ClusterGen<DEV> extends BaseModel {
         grafanaUrlInit();
         statusStorageInit();
         statusNodesInit();
+        statusRetiredInit();
         promise2.complete();
       } catch(Exception ex) {
         promise2.fail(ex);
@@ -2453,6 +2574,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
         return oCluster.nodesReadyTotal;
       case "nodesNotReadyTotal":
         return oCluster.nodesNotReadyTotal;
+      case "retired":
+        return oCluster.retired;
       case "aiNodesTotal":
         return oCluster.aiNodesTotal;
       case "gpuDevicesTotal":
@@ -2473,6 +2596,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
         return oCluster.statusStorage;
       case "statusNodes":
         return oCluster.statusNodes;
+      case "statusRetired":
+        return oCluster.statusRetired;
       default:
         return super.obtainBaseModel(var);
     }
@@ -2558,6 +2683,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return Cluster.staticSetNodesReadyTotal(siteRequest_, v);
     case "nodesNotReadyTotal":
       return Cluster.staticSetNodesNotReadyTotal(siteRequest_, v);
+    case "retired":
+      return Cluster.staticSetRetired(siteRequest_, v);
     case "aiNodesTotal":
       return Cluster.staticSetAiNodesTotal(siteRequest_, v);
     case "gpuDevicesTotal":
@@ -2578,6 +2705,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return Cluster.staticSetStatusStorage(siteRequest_, v);
     case "statusNodes":
       return Cluster.staticSetStatusNodes(siteRequest_, v);
+    case "statusRetired":
+      return Cluster.staticSetStatusRetired(siteRequest_, v);
       default:
         return BaseModel.staticSetBaseModel(entityVar,  siteRequest_, v, o);
     }
@@ -2785,6 +2914,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return Cluster.staticSearchNodesReadyTotal(siteRequest_, (Integer)o);
     case "nodesNotReadyTotal":
       return Cluster.staticSearchNodesNotReadyTotal(siteRequest_, (Integer)o);
+    case "retired":
+      return Cluster.staticSearchRetired(siteRequest_, (Boolean)o);
     case "aiNodesTotal":
       return Cluster.staticSearchAiNodesTotal(siteRequest_, (Integer)o);
     case "gpuDevicesTotal":
@@ -2805,6 +2936,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return Cluster.staticSearchStatusStorage(siteRequest_, (String)o);
     case "statusNodes":
       return Cluster.staticSearchStatusNodes(siteRequest_, (String)o);
+    case "statusRetired":
+      return Cluster.staticSearchStatusRetired(siteRequest_, (String)o);
       default:
         return BaseModel.staticSearchBaseModel(entityVar,  siteRequest_, o);
     }
@@ -2859,6 +2992,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return Cluster.staticSearchStrNodesReadyTotal(siteRequest_, (Integer)o);
     case "nodesNotReadyTotal":
       return Cluster.staticSearchStrNodesNotReadyTotal(siteRequest_, (Integer)o);
+    case "retired":
+      return Cluster.staticSearchStrRetired(siteRequest_, (Boolean)o);
     case "aiNodesTotal":
       return Cluster.staticSearchStrAiNodesTotal(siteRequest_, (Integer)o);
     case "gpuDevicesTotal":
@@ -2879,6 +3014,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return Cluster.staticSearchStrStatusStorage(siteRequest_, (String)o);
     case "statusNodes":
       return Cluster.staticSearchStrStatusNodes(siteRequest_, (String)o);
+    case "statusRetired":
+      return Cluster.staticSearchStrStatusRetired(siteRequest_, (String)o);
       default:
         return BaseModel.staticSearchStrBaseModel(entityVar,  siteRequest_, o);
     }
@@ -2933,6 +3070,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return Cluster.staticSearchFqNodesReadyTotal(siteRequest_, o);
     case "nodesNotReadyTotal":
       return Cluster.staticSearchFqNodesNotReadyTotal(siteRequest_, o);
+    case "retired":
+      return Cluster.staticSearchFqRetired(siteRequest_, o);
     case "aiNodesTotal":
       return Cluster.staticSearchFqAiNodesTotal(siteRequest_, o);
     case "gpuDevicesTotal":
@@ -2953,6 +3092,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return Cluster.staticSearchFqStatusStorage(siteRequest_, o);
     case "statusNodes":
       return Cluster.staticSearchFqStatusNodes(siteRequest_, o);
+    case "statusRetired":
+      return Cluster.staticSearchFqStatusRetired(siteRequest_, o);
       default:
         return BaseModel.staticSearchFqBaseModel(entityVar,  siteRequest_, o);
     }
@@ -3079,6 +3220,14 @@ public abstract class ClusterGen<DEV> extends BaseModel {
         }
         saves.add("nodesNotReadyTotal");
         return val;
+      } else if("retired".equals(varLower)) {
+        if(val instanceof Boolean) {
+          setRetired((Boolean)val);
+        } else {
+          setRetired(val == null ? null : val.toString());
+        }
+        saves.add("retired");
+        return val;
       } else if("ainodestotal".equals(varLower)) {
         if(val instanceof Integer) {
           setAiNodesTotal((Integer)val);
@@ -3146,6 +3295,12 @@ public abstract class ClusterGen<DEV> extends BaseModel {
           setStatusNodes((String)val);
         }
         saves.add("statusNodes");
+        return val;
+      } else if("statusretired".equals(varLower)) {
+        if(val instanceof String) {
+          setStatusRetired((String)val);
+        }
+        saves.add("statusRetired");
         return val;
     } else {
       return super.persistBaseModel(var, val);
@@ -3291,6 +3446,12 @@ public abstract class ClusterGen<DEV> extends BaseModel {
           oCluster.setNodesNotReadyTotal(nodesNotReadyTotal);
       }
 
+      if(saves.contains("retired")) {
+        Boolean retired = (Boolean)doc.get("retired_docvalues_boolean");
+        if(retired != null)
+          oCluster.setRetired(retired);
+      }
+
       if(saves.contains("aiNodesTotal")) {
         Integer aiNodesTotal = (Integer)doc.get("aiNodesTotal_docvalues_int");
         if(aiNodesTotal != null)
@@ -3349,6 +3510,12 @@ public abstract class ClusterGen<DEV> extends BaseModel {
         String statusNodes = (String)doc.get("statusNodes_docvalues_string");
         if(statusNodes != null)
           oCluster.setStatusNodes(statusNodes);
+      }
+
+      if(saves.contains("statusRetired")) {
+        String statusRetired = (String)doc.get("statusRetired_docvalues_string");
+        if(statusRetired != null)
+          oCluster.setStatusRetired(statusRetired);
       }
     }
 
@@ -3428,6 +3595,9 @@ public abstract class ClusterGen<DEV> extends BaseModel {
     if(nodesNotReadyTotal != null) {
       doc.put("nodesNotReadyTotal_docvalues_int", nodesNotReadyTotal);
     }
+    if(retired != null) {
+      doc.put("retired_docvalues_boolean", retired);
+    }
     if(aiNodesTotal != null) {
       doc.put("aiNodesTotal_docvalues_int", aiNodesTotal);
     }
@@ -3457,6 +3627,9 @@ public abstract class ClusterGen<DEV> extends BaseModel {
     }
     if(statusNodes != null) {
       doc.put("statusNodes_docvalues_string", statusNodes);
+    }
+    if(statusRetired != null) {
+      doc.put("statusRetired_docvalues_string", statusRetired);
     }
     super.indexBaseModel(doc);
 
@@ -3504,6 +3677,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
         return "nodesReadyTotal_docvalues_int";
       case "nodesNotReadyTotal":
         return "nodesNotReadyTotal_docvalues_int";
+      case "retired":
+        return "retired_docvalues_boolean";
       case "aiNodesTotal":
         return "aiNodesTotal_docvalues_int";
       case "gpuDevicesTotal":
@@ -3524,6 +3699,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
         return "statusStorage_docvalues_string";
       case "statusNodes":
         return "statusNodes_docvalues_string";
+      case "statusRetired":
+        return "statusRetired_docvalues_string";
       default:
         return BaseModel.varStoredBaseModel(entityVar);
     }
@@ -3571,6 +3748,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
         return "nodesReadyTotal_docvalues_int";
       case "nodesNotReadyTotal":
         return "nodesNotReadyTotal_docvalues_int";
+      case "retired":
+        return "retired_docvalues_boolean";
       case "aiNodesTotal":
         return "aiNodesTotal_docvalues_int";
       case "gpuDevicesTotal":
@@ -3591,6 +3770,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
         return "statusStorage_docvalues_string";
       case "statusNodes":
         return "statusNodes_docvalues_string";
+      case "statusRetired":
+        return "statusRetired_docvalues_string";
       default:
         return BaseModel.varIndexedBaseModel(entityVar);
     }
@@ -3638,6 +3819,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
         return "nodesReadyTotal";
       case "nodesNotReadyTotal_docvalues_int":
         return "nodesNotReadyTotal";
+      case "retired_docvalues_boolean":
+        return "retired";
       case "aiNodesTotal_docvalues_int":
         return "aiNodesTotal";
       case "gpuDevicesTotal_docvalues_int":
@@ -3658,6 +3841,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
         return "statusStorage";
       case "statusNodes_docvalues_string":
         return "statusNodes";
+      case "statusRetired_docvalues_string":
+        return "statusRetired";
       default:
         return BaseModel.searchVarBaseModel(searchVar);
     }
@@ -3714,6 +3899,7 @@ public abstract class ClusterGen<DEV> extends BaseModel {
     oCluster.setNgsildData(Optional.ofNullable(doc.get("ngsildData_docvalues_string")).map(v -> v.toString()).orElse(null));
     oCluster.setNodesReadyTotal(Optional.ofNullable(doc.get("nodesReadyTotal_docvalues_int")).map(v -> v.toString()).orElse(null));
     oCluster.setNodesNotReadyTotal(Optional.ofNullable(doc.get("nodesNotReadyTotal_docvalues_int")).map(v -> v.toString()).orElse(null));
+    oCluster.setRetired(Optional.ofNullable(doc.get("retired_docvalues_boolean")).map(v -> v.toString()).orElse(null));
     oCluster.setAiNodesTotal(Optional.ofNullable(doc.get("aiNodesTotal_docvalues_int")).map(v -> v.toString()).orElse(null));
     oCluster.setGpuDevicesTotal(Optional.ofNullable(doc.get("gpuDevicesTotal_docvalues_int")).map(v -> v.toString()).orElse(null));
     oCluster.setVmsTotal(Optional.ofNullable(doc.get("vmsTotal_docvalues_int")).map(v -> v.toString()).orElse(null));
@@ -3724,6 +3910,7 @@ public abstract class ClusterGen<DEV> extends BaseModel {
     oCluster.setGrafanaUrl(Optional.ofNullable(doc.get("grafanaUrl_docvalues_string")).map(v -> v.toString()).orElse(null));
     oCluster.setStatusStorage(Optional.ofNullable(doc.get("statusStorage_docvalues_string")).map(v -> v.toString()).orElse(null));
     oCluster.setStatusNodes(Optional.ofNullable(doc.get("statusNodes_docvalues_string")).map(v -> v.toString()).orElse(null));
+    oCluster.setStatusRetired(Optional.ofNullable(doc.get("statusRetired_docvalues_string")).map(v -> v.toString()).orElse(null));
 
     super.storeBaseModel(doc);
   }
@@ -3778,6 +3965,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
         apiRequest.addVars(Cluster.VAR_nodesReadyTotal);
       if(!Objects.equals(nodesNotReadyTotal, original.getNodesNotReadyTotal()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_nodesNotReadyTotal, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_nodesNotReadyTotal, patch)) == null)
         apiRequest.addVars(Cluster.VAR_nodesNotReadyTotal);
+      if(!Objects.equals(retired, original.getRetired()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_retired, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_retired, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_retired);
       if(!Objects.equals(aiNodesTotal, original.getAiNodesTotal()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_aiNodesTotal, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_aiNodesTotal, patch)) == null)
         apiRequest.addVars(Cluster.VAR_aiNodesTotal);
       if(!Objects.equals(gpuDevicesTotal, original.getGpuDevicesTotal()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_gpuDevicesTotal, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_gpuDevicesTotal, patch)) == null)
@@ -3798,6 +3987,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
         apiRequest.addVars(Cluster.VAR_statusStorage);
       if(!Objects.equals(statusNodes, original.getStatusNodes()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_statusNodes, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_statusNodes, patch)) == null)
         apiRequest.addVars(Cluster.VAR_statusNodes);
+      if(!Objects.equals(statusRetired, original.getStatusRetired()) || jsonObject.containsKey(Cluster.varJson(Cluster.VAR_statusRetired, patch)) && jsonObject.getValue(Cluster.varJson(Cluster.VAR_statusRetired, patch)) == null)
+        apiRequest.addVars(Cluster.VAR_statusRetired);
       super.apiRequestBaseModel(patch);
     }
   }
@@ -3829,6 +4020,7 @@ public abstract class ClusterGen<DEV> extends BaseModel {
     sb.append(Optional.ofNullable(ngsildData).map(v -> "ngsildData: " + v + "\n").orElse(""));
     sb.append(Optional.ofNullable(nodesReadyTotal).map(v -> "nodesReadyTotal: " + v + "\n").orElse(""));
     sb.append(Optional.ofNullable(nodesNotReadyTotal).map(v -> "nodesNotReadyTotal: " + v + "\n").orElse(""));
+    sb.append(Optional.ofNullable(retired).map(v -> "retired: " + v + "\n").orElse(""));
     sb.append(Optional.ofNullable(aiNodesTotal).map(v -> "aiNodesTotal: " + v + "\n").orElse(""));
     sb.append(Optional.ofNullable(gpuDevicesTotal).map(v -> "gpuDevicesTotal: " + v + "\n").orElse(""));
     sb.append(Optional.ofNullable(vmsTotal).map(v -> "vmsTotal: " + v + "\n").orElse(""));
@@ -3839,6 +4031,7 @@ public abstract class ClusterGen<DEV> extends BaseModel {
     sb.append(Optional.ofNullable(grafanaUrl).map(v -> "grafanaUrl: \"" + v + "\"\n" ).orElse(""));
     sb.append(Optional.ofNullable(statusStorage).map(v -> "statusStorage: \"" + v + "\"\n" ).orElse(""));
     sb.append(Optional.ofNullable(statusNodes).map(v -> "statusNodes: \"" + v + "\"\n" ).orElse(""));
+    sb.append(Optional.ofNullable(statusRetired).map(v -> "statusRetired: \"" + v + "\"\n" ).orElse(""));
     return sb.toString();
   }
 
@@ -3889,6 +4082,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
   public static final String SET_nodesReadyTotal = "setNodesReadyTotal";
   public static final String VAR_nodesNotReadyTotal = "nodesNotReadyTotal";
   public static final String SET_nodesNotReadyTotal = "setNodesNotReadyTotal";
+  public static final String VAR_retired = "retired";
+  public static final String SET_retired = "setRetired";
   public static final String VAR_aiNodesTotal = "aiNodesTotal";
   public static final String SET_aiNodesTotal = "setAiNodesTotal";
   public static final String VAR_gpuDevicesTotal = "gpuDevicesTotal";
@@ -3909,6 +4104,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
   public static final String SET_statusStorage = "setStatusStorage";
   public static final String VAR_statusNodes = "statusNodes";
   public static final String SET_statusNodes = "setStatusNodes";
+  public static final String VAR_statusRetired = "statusRetired";
+  public static final String SET_statusRetired = "setStatusRetired";
 
   public static List<String> varsQForClass() {
     return Cluster.varsQCluster(new ArrayList<String>());
@@ -3938,6 +4135,7 @@ public abstract class ClusterGen<DEV> extends BaseModel {
     vars.add(VAR_ngsildData);
     vars.add(VAR_nodesReadyTotal);
     vars.add(VAR_nodesNotReadyTotal);
+    vars.add(VAR_retired);
     vars.add(VAR_aiNodesTotal);
     vars.add(VAR_gpuDevicesTotal);
     vars.add(VAR_vmsTotal);
@@ -3985,8 +4183,9 @@ public abstract class ClusterGen<DEV> extends BaseModel {
   public static final String DISPLAY_NAME_ngsildPath = "NGSILD-Path";
   public static final String DISPLAY_NAME_ngsildContext = "NGSILD context";
   public static final String DISPLAY_NAME_ngsildData = "NGSILD data";
-  public static final String DISPLAY_NAME_nodesReadyTotal = "nodes ready total";
-  public static final String DISPLAY_NAME_nodesNotReadyTotal = "nodes not ready total";
+  public static final String DISPLAY_NAME_nodesReadyTotal = "ready nodes";
+  public static final String DISPLAY_NAME_nodesNotReadyTotal = "not ready nodes";
+  public static final String DISPLAY_NAME_retired = "retired";
   public static final String DISPLAY_NAME_aiNodesTotal = "AI nodes total";
   public static final String DISPLAY_NAME_gpuDevicesTotal = "GPU devices total";
   public static final String DISPLAY_NAME_vmsTotal = "VMs total";
@@ -3997,6 +4196,7 @@ public abstract class ClusterGen<DEV> extends BaseModel {
   public static final String DISPLAY_NAME_grafanaUrl = "Grafana GPU utilization";
   public static final String DISPLAY_NAME_statusStorage = "Storage";
   public static final String DISPLAY_NAME_statusNodes = "Nodes";
+  public static final String DISPLAY_NAME_statusRetired = "Retired";
 
   @Override
   public String idForClass() {
@@ -4083,6 +4283,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return patch ? SET_nodesReadyTotal : VAR_nodesReadyTotal;
     case VAR_nodesNotReadyTotal:
       return patch ? SET_nodesNotReadyTotal : VAR_nodesNotReadyTotal;
+    case VAR_retired:
+      return patch ? SET_retired : VAR_retired;
     case VAR_aiNodesTotal:
       return patch ? SET_aiNodesTotal : VAR_aiNodesTotal;
     case VAR_gpuDevicesTotal:
@@ -4103,6 +4305,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return patch ? SET_statusStorage : VAR_statusStorage;
     case VAR_statusNodes:
       return patch ? SET_statusNodes : VAR_statusNodes;
+    case VAR_statusRetired:
+      return patch ? SET_statusRetired : VAR_statusRetired;
     default:
       return BaseModel.varJsonBaseModel(var, patch);
     }
@@ -4153,6 +4357,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return DISPLAY_NAME_nodesReadyTotal;
     case VAR_nodesNotReadyTotal:
       return DISPLAY_NAME_nodesNotReadyTotal;
+    case VAR_retired:
+      return DISPLAY_NAME_retired;
     case VAR_aiNodesTotal:
       return DISPLAY_NAME_aiNodesTotal;
     case VAR_gpuDevicesTotal:
@@ -4173,6 +4379,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return DISPLAY_NAME_statusStorage;
     case VAR_statusNodes:
       return DISPLAY_NAME_statusNodes;
+    case VAR_statusRetired:
+      return DISPLAY_NAME_statusRetired;
     default:
       return BaseModel.displayNameBaseModel(var);
     }
@@ -4222,6 +4430,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return "The total number of ready nodes on this cluster. ";
     case VAR_nodesNotReadyTotal:
       return "The total number of not ready nodes on this cluster. ";
+    case VAR_retired:
+      return "Whether this cluster is retired. ";
     case VAR_aiNodesTotal:
       return "The total number of AI nodes on this cluster. ";
     case VAR_gpuDevicesTotal:
@@ -4242,6 +4452,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return "{{ 'Warning, no storage metrics were found. The system cannot determine the health of the storage of this cluster. ' if (cephUsedBytes is not defined or cephCapacityBytes is not defined) else 'Ceph storage status' }}";
     case VAR_statusNodes:
       return "{{ 'Warning, no node metrics were found. The system cannot determine the health of the nodes of this cluster. ' if (result.nodesReadyTotal is not defined or result.nodesReadyTotal == 0) else (('All ' + result.nodesReadyTotal + ' nodes healthy') if result.nodesNotReadyTotal == 0 else (result.nodesNotReadyTotal + '/' + result.nodesReadyTotal + ' nodes not ready')) }}";
+    case VAR_statusRetired:
+      return "{{ 'This cluster has been retired. ' if (result.nodesReadyTotal is defined and result.nodesNotReadyTotal is defined and result.nodesReadyTotal == 0 and result.nodesNotReadyTotal == 0) else 'This cluster is currently running. ' }}";
       default:
         return BaseModel.descriptionBaseModel(var);
     }
@@ -4289,6 +4501,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return "Integer";
     case VAR_nodesNotReadyTotal:
       return "Integer";
+    case VAR_retired:
+      return "Boolean";
     case VAR_aiNodesTotal:
       return "Integer";
     case VAR_gpuDevicesTotal:
@@ -4309,6 +4523,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return "String";
     case VAR_statusNodes:
       return "String";
+    case VAR_statusRetired:
+      return "String";
       default:
         return BaseModel.classSimpleNameBaseModel(var);
     }
@@ -4320,6 +4536,10 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return 1;
     case VAR_clusterName:
       return 2;
+    case VAR_nodesNotReadyTotal:
+      return 3;
+    case VAR_retired:
+      return 4;
       default:
         return BaseModel.htmColumnBaseModel(var);
     }
@@ -4355,6 +4575,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return 5;
     case VAR_nodesNotReadyTotal:
       return 5;
+    case VAR_retired:
+      return 5;
     case VAR_aiNodesTotal:
       return 5;
     case VAR_gpuDevicesTotal:
@@ -4374,6 +4596,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
     case VAR_statusStorage:
       return 3;
     case VAR_statusNodes:
+      return 3;
+    case VAR_statusRetired:
       return 3;
       default:
         return BaseModel.htmRowBaseModel(var);
@@ -4410,6 +4634,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
       return 1;
     case VAR_nodesNotReadyTotal:
       return 1;
+    case VAR_retired:
+      return 1;
     case VAR_aiNodesTotal:
       return 1;
     case VAR_gpuDevicesTotal:
@@ -4429,6 +4655,8 @@ public abstract class ClusterGen<DEV> extends BaseModel {
     case VAR_statusStorage:
       return 0;
     case VAR_statusNodes:
+      return 0;
+    case VAR_statusRetired:
       return 0;
       default:
         return BaseModel.htmCellBaseModel(var);

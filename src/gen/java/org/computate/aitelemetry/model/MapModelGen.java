@@ -1062,81 +1062,81 @@ public abstract class MapModelGen<DEV> extends BaseModel {
     return MapModel.staticSearchAltitudeMeters(siteRequest_, MapModel.staticSetAltitudeMeters(siteRequest_, o)).toString();
   }
 
-	///////////
-  // pitch //
-	///////////
+	//////////
+  // roll //
+	//////////
 
 
   /**
-   *  The entity pitch
+   *  The entity roll
    *	 is defined as null before being initialized. 
    */
   @JsonProperty
   @JsonDeserialize(using = QuantityDeserializer.class)
   @JsonSerialize(using = QuantitySerializer.class)
   @JsonInclude(Include.NON_NULL)
-  protected Quantity<Angle> pitch;
+  protected Quantity<Angle> roll;
 
   /**
-   * <br> The entity pitch
+   * <br> The entity roll
    *  is defined as null before being initialized. 
-   * <br><a href="https://solr.apps-crc.testing/solr/#/computate/query?q=*:*&fq=partEstEntite_indexed_boolean:true&fq=classeNomCanonique_enUS_indexed_string:org.computate.aitelemetry.model.MapModel&fq=entiteVar_enUS_indexed_string:pitch">Find the entity pitch in Solr</a>
+   * <br><a href="https://solr.apps-crc.testing/solr/#/computate/query?q=*:*&fq=partEstEntite_indexed_boolean:true&fq=classeNomCanonique_enUS_indexed_string:org.computate.aitelemetry.model.MapModel&fq=entiteVar_enUS_indexed_string:roll">Find the entity roll in Solr</a>
    * <br>
    * @param w is for wrapping a value to assign to this entity during initialization. 
    **/
-  protected abstract void _pitch(Wrap<Quantity<Angle>> w);
+  protected abstract void _roll(Wrap<Quantity<Angle>> w);
 
-  public Quantity<Angle> getPitch() {
-    return pitch;
+  public Quantity<Angle> getRoll() {
+    return roll;
   }
 
-  public void setPitch(Quantity<Angle> pitch) {
-    this.pitch = pitch;
+  public void setRoll(Quantity<Angle> roll) {
+    this.roll = roll;
   }
   /** Example: 100 meters, 1 m, 2 feet, 1 ft **/
   @JsonIgnore
-  public void setPitch(String o) {
-    this.pitch = MapModel.staticSetPitch(siteRequest_, o);
+  public void setRoll(String o) {
+    this.roll = MapModel.staticSetRoll(siteRequest_, o);
   }
-  public static Quantity<Angle> staticSetPitch(String o) {
+  public static Quantity<Angle> staticSetRoll(String o) {
     if(o != null)
       return GeoTool.parseQuantity(o).asType(javax.measure.quantity.Angle.class);
     return null;
   }
-  public static Quantity<Angle> staticSetPitch(SiteRequest siteRequest_, String o) {
+  public static Quantity<Angle> staticSetRoll(SiteRequest siteRequest_, String o) {
     if(o != null)
       return GeoTool.parseQuantity(o).asType(javax.measure.quantity.Angle.class);
     return null;
   }
-  protected MapModel pitchInit() {
-    Wrap<Quantity<Angle>> pitchWrap = new Wrap<Quantity<Angle>>().var("pitch");
-    if(pitch == null) {
-      _pitch(pitchWrap);
-      Optional.ofNullable(pitchWrap.getO()).ifPresent(o -> {
-        setPitch(o);
+  protected MapModel rollInit() {
+    Wrap<Quantity<Angle>> rollWrap = new Wrap<Quantity<Angle>>().var("roll");
+    if(roll == null) {
+      _roll(rollWrap);
+      Optional.ofNullable(rollWrap.getO()).ifPresent(o -> {
+        setRoll(o);
       });
     }
     return (MapModel)this;
   }
 
-  public static String staticSearchPitch(SiteRequest siteRequest_, Quantity o) {
+  public static String staticSearchRoll(SiteRequest siteRequest_, Quantity o) {
     return o.toString();
   }
 
-  public static String staticSearchStrPitch(SiteRequest siteRequest_, String o) {
+  public static String staticSearchStrRoll(SiteRequest siteRequest_, String o) {
     return o == null ? null : o.toString();
   }
 
-  public static String staticSearchFqPitch(SiteRequest siteRequest_, String o) {
-    return MapModel.staticSearchPitch(siteRequest_, MapModel.staticSetPitch(siteRequest_, o)).toString();
+  public static String staticSearchFqRoll(SiteRequest siteRequest_, String o) {
+    return MapModel.staticSearchRoll(siteRequest_, MapModel.staticSetRoll(siteRequest_, o)).toString();
   }
 
-  public String sqlPitch() {
-    return Optional.ofNullable(pitch).map(o -> o.toString()).orElse(null);
+  public String sqlRoll() {
+    return Optional.ofNullable(roll).map(o -> o.toString()).orElse(null);
   }
 
-  public static String staticJsonPitch(Quantity<Angle> pitch) {
-    return Optional.ofNullable(pitch).map(v -> v.toString()).orElse(null);
+  public static String staticJsonRoll(Quantity<Angle> roll) {
+    return Optional.ofNullable(roll).map(v -> v.toString()).orElse(null);
   }
 
 	/////////
@@ -1216,81 +1216,81 @@ public abstract class MapModelGen<DEV> extends BaseModel {
     return Optional.ofNullable(yaw).map(v -> v.toString()).orElse(null);
   }
 
-	//////////
-  // roll //
-	//////////
+	///////////
+  // pitch //
+	///////////
 
 
   /**
-   *  The entity roll
+   *  The entity pitch
    *	 is defined as null before being initialized. 
    */
   @JsonProperty
   @JsonDeserialize(using = QuantityDeserializer.class)
   @JsonSerialize(using = QuantitySerializer.class)
   @JsonInclude(Include.NON_NULL)
-  protected Quantity<Angle> roll;
+  protected Quantity<Angle> pitch;
 
   /**
-   * <br> The entity roll
+   * <br> The entity pitch
    *  is defined as null before being initialized. 
-   * <br><a href="https://solr.apps-crc.testing/solr/#/computate/query?q=*:*&fq=partEstEntite_indexed_boolean:true&fq=classeNomCanonique_enUS_indexed_string:org.computate.aitelemetry.model.MapModel&fq=entiteVar_enUS_indexed_string:roll">Find the entity roll in Solr</a>
+   * <br><a href="https://solr.apps-crc.testing/solr/#/computate/query?q=*:*&fq=partEstEntite_indexed_boolean:true&fq=classeNomCanonique_enUS_indexed_string:org.computate.aitelemetry.model.MapModel&fq=entiteVar_enUS_indexed_string:pitch">Find the entity pitch in Solr</a>
    * <br>
    * @param w is for wrapping a value to assign to this entity during initialization. 
    **/
-  protected abstract void _roll(Wrap<Quantity<Angle>> w);
+  protected abstract void _pitch(Wrap<Quantity<Angle>> w);
 
-  public Quantity<Angle> getRoll() {
-    return roll;
+  public Quantity<Angle> getPitch() {
+    return pitch;
   }
 
-  public void setRoll(Quantity<Angle> roll) {
-    this.roll = roll;
+  public void setPitch(Quantity<Angle> pitch) {
+    this.pitch = pitch;
   }
   /** Example: 100 meters, 1 m, 2 feet, 1 ft **/
   @JsonIgnore
-  public void setRoll(String o) {
-    this.roll = MapModel.staticSetRoll(siteRequest_, o);
+  public void setPitch(String o) {
+    this.pitch = MapModel.staticSetPitch(siteRequest_, o);
   }
-  public static Quantity<Angle> staticSetRoll(String o) {
+  public static Quantity<Angle> staticSetPitch(String o) {
     if(o != null)
       return GeoTool.parseQuantity(o).asType(javax.measure.quantity.Angle.class);
     return null;
   }
-  public static Quantity<Angle> staticSetRoll(SiteRequest siteRequest_, String o) {
+  public static Quantity<Angle> staticSetPitch(SiteRequest siteRequest_, String o) {
     if(o != null)
       return GeoTool.parseQuantity(o).asType(javax.measure.quantity.Angle.class);
     return null;
   }
-  protected MapModel rollInit() {
-    Wrap<Quantity<Angle>> rollWrap = new Wrap<Quantity<Angle>>().var("roll");
-    if(roll == null) {
-      _roll(rollWrap);
-      Optional.ofNullable(rollWrap.getO()).ifPresent(o -> {
-        setRoll(o);
+  protected MapModel pitchInit() {
+    Wrap<Quantity<Angle>> pitchWrap = new Wrap<Quantity<Angle>>().var("pitch");
+    if(pitch == null) {
+      _pitch(pitchWrap);
+      Optional.ofNullable(pitchWrap.getO()).ifPresent(o -> {
+        setPitch(o);
       });
     }
     return (MapModel)this;
   }
 
-  public static String staticSearchRoll(SiteRequest siteRequest_, Quantity o) {
+  public static String staticSearchPitch(SiteRequest siteRequest_, Quantity o) {
     return o.toString();
   }
 
-  public static String staticSearchStrRoll(SiteRequest siteRequest_, String o) {
+  public static String staticSearchStrPitch(SiteRequest siteRequest_, String o) {
     return o == null ? null : o.toString();
   }
 
-  public static String staticSearchFqRoll(SiteRequest siteRequest_, String o) {
-    return MapModel.staticSearchRoll(siteRequest_, MapModel.staticSetRoll(siteRequest_, o)).toString();
+  public static String staticSearchFqPitch(SiteRequest siteRequest_, String o) {
+    return MapModel.staticSearchPitch(siteRequest_, MapModel.staticSetPitch(siteRequest_, o)).toString();
   }
 
-  public String sqlRoll() {
-    return Optional.ofNullable(roll).map(o -> o.toString()).orElse(null);
+  public String sqlPitch() {
+    return Optional.ofNullable(pitch).map(o -> o.toString()).orElse(null);
   }
 
-  public static String staticJsonRoll(Quantity<Angle> roll) {
-    return Optional.ofNullable(roll).map(v -> v.toString()).orElse(null);
+  public static String staticJsonPitch(Quantity<Angle> pitch) {
+    return Optional.ofNullable(pitch).map(v -> v.toString()).orElse(null);
   }
 
 	//////////////
@@ -1483,9 +1483,9 @@ public abstract class MapModelGen<DEV> extends BaseModel {
         colorInit();
         altitudeInit();
         altitudeMetersInit();
-        pitchInit();
-        yawInit();
         rollInit();
+        yawInit();
+        pitchInit();
         rotationInit();
         gltfPathInit();
         promise2.complete();
@@ -1565,12 +1565,12 @@ public abstract class MapModelGen<DEV> extends BaseModel {
         return oMapModel.altitude;
       case "altitudeMeters":
         return oMapModel.altitudeMeters;
-      case "pitch":
-        return oMapModel.pitch;
-      case "yaw":
-        return oMapModel.yaw;
       case "roll":
         return oMapModel.roll;
+      case "yaw":
+        return oMapModel.yaw;
+      case "pitch":
+        return oMapModel.pitch;
       case "rotation":
         return oMapModel.rotation;
       case "gltfPath":
@@ -1638,12 +1638,12 @@ public abstract class MapModelGen<DEV> extends BaseModel {
       return MapModel.staticSetAltitude(siteRequest_, v);
     case "altitudeMeters":
       return MapModel.staticSetAltitudeMeters(siteRequest_, v);
-    case "pitch":
-      return MapModel.staticSetPitch(siteRequest_, v);
-    case "yaw":
-      return MapModel.staticSetYaw(siteRequest_, v);
     case "roll":
       return MapModel.staticSetRoll(siteRequest_, v);
+    case "yaw":
+      return MapModel.staticSetYaw(siteRequest_, v);
+    case "pitch":
+      return MapModel.staticSetPitch(siteRequest_, v);
     case "rotation":
       return MapModel.staticSetRotation(siteRequest_, v);
     case "gltfPath":
@@ -1778,12 +1778,12 @@ public abstract class MapModelGen<DEV> extends BaseModel {
       return MapModel.staticSearchAltitude(siteRequest_, (Quantity<Length>)o);
     case "altitudeMeters":
       return MapModel.staticSearchAltitudeMeters(siteRequest_, (Double)o);
-    case "pitch":
-      return MapModel.staticSearchPitch(siteRequest_, (Quantity<Angle>)o);
-    case "yaw":
-      return MapModel.staticSearchYaw(siteRequest_, (Quantity<Angle>)o);
     case "roll":
       return MapModel.staticSearchRoll(siteRequest_, (Quantity<Angle>)o);
+    case "yaw":
+      return MapModel.staticSearchYaw(siteRequest_, (Quantity<Angle>)o);
+    case "pitch":
+      return MapModel.staticSearchPitch(siteRequest_, (Quantity<Angle>)o);
     case "rotation":
       return MapModel.staticSearchRotation(siteRequest_, (Double)o);
     case "gltfPath":
@@ -1826,12 +1826,12 @@ public abstract class MapModelGen<DEV> extends BaseModel {
       return MapModel.staticSearchStrAltitude(siteRequest_, (String)o);
     case "altitudeMeters":
       return MapModel.staticSearchStrAltitudeMeters(siteRequest_, (Double)o);
-    case "pitch":
-      return MapModel.staticSearchStrPitch(siteRequest_, (String)o);
-    case "yaw":
-      return MapModel.staticSearchStrYaw(siteRequest_, (String)o);
     case "roll":
       return MapModel.staticSearchStrRoll(siteRequest_, (String)o);
+    case "yaw":
+      return MapModel.staticSearchStrYaw(siteRequest_, (String)o);
+    case "pitch":
+      return MapModel.staticSearchStrPitch(siteRequest_, (String)o);
     case "rotation":
       return MapModel.staticSearchStrRotation(siteRequest_, (Double)o);
     case "gltfPath":
@@ -1874,12 +1874,12 @@ public abstract class MapModelGen<DEV> extends BaseModel {
       return MapModel.staticSearchFqAltitude(siteRequest_, o);
     case "altitudeMeters":
       return MapModel.staticSearchFqAltitudeMeters(siteRequest_, o);
-    case "pitch":
-      return MapModel.staticSearchFqPitch(siteRequest_, o);
-    case "yaw":
-      return MapModel.staticSearchFqYaw(siteRequest_, o);
     case "roll":
       return MapModel.staticSearchFqRoll(siteRequest_, o);
+    case "yaw":
+      return MapModel.staticSearchFqYaw(siteRequest_, o);
+    case "pitch":
+      return MapModel.staticSearchFqPitch(siteRequest_, o);
     case "rotation":
       return MapModel.staticSearchFqRotation(siteRequest_, o);
     case "gltfPath":
@@ -1988,13 +1988,13 @@ public abstract class MapModelGen<DEV> extends BaseModel {
         }
         saves.add("altitude");
         return val;
-      } else if("pitch".equals(varLower)) {
+      } else if("roll".equals(varLower)) {
         if(val instanceof Quantity) {
-          setPitch((Quantity<Angle>)val);
+          setRoll((Quantity<Angle>)val);
         } else {
-          setPitch(val == null ? null : val.toString());
+          setRoll(val == null ? null : val.toString());
         }
-        saves.add("pitch");
+        saves.add("roll");
         return val;
       } else if("yaw".equals(varLower)) {
         if(val instanceof Quantity) {
@@ -2004,13 +2004,13 @@ public abstract class MapModelGen<DEV> extends BaseModel {
         }
         saves.add("yaw");
         return val;
-      } else if("roll".equals(varLower)) {
+      } else if("pitch".equals(varLower)) {
         if(val instanceof Quantity) {
-          setRoll((Quantity<Angle>)val);
+          setPitch((Quantity<Angle>)val);
         } else {
-          setRoll(val == null ? null : val.toString());
+          setPitch(val == null ? null : val.toString());
         }
-        saves.add("roll");
+        saves.add("pitch");
         return val;
       } else if("gltfpath".equals(varLower)) {
         if(val instanceof String) {
@@ -2107,10 +2107,10 @@ public abstract class MapModelGen<DEV> extends BaseModel {
           oMapModel.setAltitudeMeters(altitudeMeters);
       }
 
-      if(saves.contains("pitch")) {
-        String pitch = (String)doc.get("pitch_docvalues_string");
-        if(pitch != null)
-          oMapModel.setPitch(pitch);
+      if(saves.contains("roll")) {
+        String roll = (String)doc.get("roll_docvalues_string");
+        if(roll != null)
+          oMapModel.setRoll(roll);
       }
 
       if(saves.contains("yaw")) {
@@ -2119,10 +2119,10 @@ public abstract class MapModelGen<DEV> extends BaseModel {
           oMapModel.setYaw(yaw);
       }
 
-      if(saves.contains("roll")) {
-        String roll = (String)doc.get("roll_docvalues_string");
-        if(roll != null)
-          oMapModel.setRoll(roll);
+      if(saves.contains("pitch")) {
+        String pitch = (String)doc.get("pitch_docvalues_string");
+        if(pitch != null)
+          oMapModel.setPitch(pitch);
       }
 
       if(saves.contains("rotation")) {
@@ -2181,14 +2181,14 @@ public abstract class MapModelGen<DEV> extends BaseModel {
     if(altitudeMeters != null) {
       doc.put("altitudeMeters_docvalues_double", altitudeMeters);
     }
-    if(pitch != null) {
-      doc.put("pitch_docvalues_string", pitch.toString());
+    if(roll != null) {
+      doc.put("roll_docvalues_string", roll.toString());
     }
     if(yaw != null) {
       doc.put("yaw_docvalues_string", yaw.toString());
     }
-    if(roll != null) {
-      doc.put("roll_docvalues_string", roll.toString());
+    if(pitch != null) {
+      doc.put("pitch_docvalues_string", pitch.toString());
     }
     if(rotation != null) {
       JsonArray l = new JsonArray();
@@ -2230,12 +2230,12 @@ public abstract class MapModelGen<DEV> extends BaseModel {
         return "altitude_docvalues_string";
       case "altitudeMeters":
         return "altitudeMeters_docvalues_double";
-      case "pitch":
-        return "pitch_docvalues_string";
-      case "yaw":
-        return "yaw_docvalues_string";
       case "roll":
         return "roll_docvalues_string";
+      case "yaw":
+        return "yaw_docvalues_string";
+      case "pitch":
+        return "pitch_docvalues_string";
       case "rotation":
         return "rotation_docvalues_doubles";
       case "gltfPath":
@@ -2271,12 +2271,12 @@ public abstract class MapModelGen<DEV> extends BaseModel {
         return "altitude_docvalues_string";
       case "altitudeMeters":
         return "altitudeMeters_docvalues_double";
-      case "pitch":
-        return "pitch_docvalues_string";
-      case "yaw":
-        return "yaw_docvalues_string";
       case "roll":
         return "roll_docvalues_string";
+      case "yaw":
+        return "yaw_docvalues_string";
+      case "pitch":
+        return "pitch_docvalues_string";
       case "rotation":
         return "rotation_docvalues_doubles";
       case "gltfPath":
@@ -2312,12 +2312,12 @@ public abstract class MapModelGen<DEV> extends BaseModel {
         return "altitude";
       case "altitudeMeters_docvalues_double":
         return "altitudeMeters";
-      case "pitch_docvalues_string":
-        return "pitch";
-      case "yaw_docvalues_string":
-        return "yaw";
       case "roll_docvalues_string":
         return "roll";
+      case "yaw_docvalues_string":
+        return "yaw";
+      case "pitch_docvalues_string":
+        return "pitch";
       case "rotation_docvalues_doubles":
         return "rotation";
       case "gltfPath_docvalues_string":
@@ -2364,9 +2364,9 @@ public abstract class MapModelGen<DEV> extends BaseModel {
     oMapModel.setColor(Optional.ofNullable(doc.get("color_docvalues_string")).map(v -> v.toString()).orElse(null));
     oMapModel.setAltitude(Optional.ofNullable(doc.get("altitude_docvalues_string")).map(v -> v.toString()).orElse(null));
     oMapModel.setAltitudeMeters(Optional.ofNullable(doc.get("altitudeMeters_docvalues_double")).map(v -> v.toString()).orElse(null));
-    oMapModel.setPitch(Optional.ofNullable(doc.get("pitch_docvalues_string")).map(v -> v.toString()).orElse(null));
-    oMapModel.setYaw(Optional.ofNullable(doc.get("yaw_docvalues_string")).map(v -> v.toString()).orElse(null));
     oMapModel.setRoll(Optional.ofNullable(doc.get("roll_docvalues_string")).map(v -> v.toString()).orElse(null));
+    oMapModel.setYaw(Optional.ofNullable(doc.get("yaw_docvalues_string")).map(v -> v.toString()).orElse(null));
+    oMapModel.setPitch(Optional.ofNullable(doc.get("pitch_docvalues_string")).map(v -> v.toString()).orElse(null));
     Optional.ofNullable((List<?>)doc.get("rotation_docvalues_doubles")).orElse(Arrays.asList()).stream().filter(v -> v != null).forEach(v -> {
       oMapModel.addRotation(MapModel.staticSetRotation(siteRequest, v.toString()));
     });
@@ -2409,12 +2409,12 @@ public abstract class MapModelGen<DEV> extends BaseModel {
         apiRequest.addVars(MapModel.VAR_altitude);
       if(!Objects.equals(altitudeMeters, original.getAltitudeMeters()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_altitudeMeters, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_altitudeMeters, patch)) == null)
         apiRequest.addVars(MapModel.VAR_altitudeMeters);
-      if(!Objects.equals(pitch, original.getPitch()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_pitch, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_pitch, patch)) == null)
-        apiRequest.addVars(MapModel.VAR_pitch);
-      if(!Objects.equals(yaw, original.getYaw()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_yaw, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_yaw, patch)) == null)
-        apiRequest.addVars(MapModel.VAR_yaw);
       if(!Objects.equals(roll, original.getRoll()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_roll, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_roll, patch)) == null)
         apiRequest.addVars(MapModel.VAR_roll);
+      if(!Objects.equals(yaw, original.getYaw()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_yaw, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_yaw, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_yaw);
+      if(!Objects.equals(pitch, original.getPitch()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_pitch, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_pitch, patch)) == null)
+        apiRequest.addVars(MapModel.VAR_pitch);
       if(!Objects.equals(rotation, original.getRotation()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_rotation, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_rotation, patch)) == null)
         apiRequest.addVars(MapModel.VAR_rotation);
       if(!Objects.equals(gltfPath, original.getGltfPath()) || jsonObject.containsKey(MapModel.varJson(MapModel.VAR_gltfPath, patch)) && jsonObject.getValue(MapModel.varJson(MapModel.VAR_gltfPath, patch)) == null)
@@ -2442,9 +2442,9 @@ public abstract class MapModelGen<DEV> extends BaseModel {
     sb.append(Optional.ofNullable(color).map(v -> "color: \"" + v + "\"\n" ).orElse(""));
     sb.append(Optional.ofNullable(altitude).map(v -> "altitude: " + v + "\n").orElse(""));
     sb.append(Optional.ofNullable(altitudeMeters).map(v -> "altitudeMeters: " + v + "\n").orElse(""));
-    sb.append(Optional.ofNullable(pitch).map(v -> "pitch: " + v + "\n").orElse(""));
-    sb.append(Optional.ofNullable(yaw).map(v -> "yaw: " + v + "\n").orElse(""));
     sb.append(Optional.ofNullable(roll).map(v -> "roll: " + v + "\n").orElse(""));
+    sb.append(Optional.ofNullable(yaw).map(v -> "yaw: " + v + "\n").orElse(""));
+    sb.append(Optional.ofNullable(pitch).map(v -> "pitch: " + v + "\n").orElse(""));
     sb.append(Optional.ofNullable(rotation).map(v -> "rotation: " + v + "\n").orElse(""));
     sb.append(Optional.ofNullable(gltfPath).map(v -> "gltfPath: \"" + v + "\"\n" ).orElse(""));
     return sb.toString();
@@ -2481,12 +2481,12 @@ public abstract class MapModelGen<DEV> extends BaseModel {
   public static final String SET_altitude = "setAltitude";
   public static final String VAR_altitudeMeters = "altitudeMeters";
   public static final String SET_altitudeMeters = "setAltitudeMeters";
-  public static final String VAR_pitch = "pitch";
-  public static final String SET_pitch = "setPitch";
-  public static final String VAR_yaw = "yaw";
-  public static final String SET_yaw = "setYaw";
   public static final String VAR_roll = "roll";
   public static final String SET_roll = "setRoll";
+  public static final String VAR_yaw = "yaw";
+  public static final String SET_yaw = "setYaw";
+  public static final String VAR_pitch = "pitch";
+  public static final String SET_pitch = "setPitch";
   public static final String VAR_rotation = "rotation";
   public static final String SET_rotation = "setRotation";
   public static final String VAR_gltfPath = "gltfPath";
@@ -2516,9 +2516,9 @@ public abstract class MapModelGen<DEV> extends BaseModel {
     vars.add(VAR_color);
     vars.add(VAR_altitude);
     vars.add(VAR_altitudeMeters);
-    vars.add(VAR_pitch);
-    vars.add(VAR_yaw);
     vars.add(VAR_roll);
+    vars.add(VAR_yaw);
+    vars.add(VAR_pitch);
     vars.add(VAR_gltfPath);
     BaseModel.varsFqBaseModel(vars);
     return vars;
@@ -2547,11 +2547,11 @@ public abstract class MapModelGen<DEV> extends BaseModel {
   public static final String DISPLAY_NAME_color = "color";
   public static final String DISPLAY_NAME_altitude = "altitude";
   public static final String DISPLAY_NAME_altitudeMeters = "";
-  public static final String DISPLAY_NAME_pitch = "pitch";
-  public static final String DISPLAY_NAME_yaw = "yaw";
   public static final String DISPLAY_NAME_roll = "roll";
-  public static final String DISPLAY_NAME_rotation = "yaw";
-  public static final String DISPLAY_NAME_gltfPath = "GLTF path";
+  public static final String DISPLAY_NAME_yaw = "yaw";
+  public static final String DISPLAY_NAME_pitch = "pitch";
+  public static final String DISPLAY_NAME_rotation = "rotation values";
+  public static final String DISPLAY_NAME_gltfPath = "GLB or GLTF path";
 
   @Override
   public String idForClass() {
@@ -2612,12 +2612,12 @@ public abstract class MapModelGen<DEV> extends BaseModel {
       return patch ? SET_altitude : VAR_altitude;
     case VAR_altitudeMeters:
       return patch ? SET_altitudeMeters : VAR_altitudeMeters;
-    case VAR_pitch:
-      return patch ? SET_pitch : VAR_pitch;
-    case VAR_yaw:
-      return patch ? SET_yaw : VAR_yaw;
     case VAR_roll:
       return patch ? SET_roll : VAR_roll;
+    case VAR_yaw:
+      return patch ? SET_yaw : VAR_yaw;
+    case VAR_pitch:
+      return patch ? SET_pitch : VAR_pitch;
     case VAR_rotation:
       return patch ? SET_rotation : VAR_rotation;
     case VAR_gltfPath:
@@ -2656,12 +2656,12 @@ public abstract class MapModelGen<DEV> extends BaseModel {
       return DISPLAY_NAME_altitude;
     case VAR_altitudeMeters:
       return DISPLAY_NAME_altitudeMeters;
-    case VAR_pitch:
-      return DISPLAY_NAME_pitch;
-    case VAR_yaw:
-      return DISPLAY_NAME_yaw;
     case VAR_roll:
       return DISPLAY_NAME_roll;
+    case VAR_yaw:
+      return DISPLAY_NAME_yaw;
+    case VAR_pitch:
+      return DISPLAY_NAME_pitch;
     case VAR_rotation:
       return DISPLAY_NAME_rotation;
     case VAR_gltfPath:
@@ -2697,16 +2697,16 @@ public abstract class MapModelGen<DEV> extends BaseModel {
       return "The color of the map item";
     case VAR_altitude:
       return "The altitude of the model. ";
-    case VAR_pitch:
-      return "Rotation around the side-to-side (lateral) axis (e.g., tilting the nose up or down). ";
-    case VAR_yaw:
-      return "Rotation around the vertical axis (e.g., turning the nose left or right). ";
     case VAR_roll:
       return "Rotation around the front-to-back (longitudinal) axis (e.g., tilting wings left or right). ";
+    case VAR_yaw:
+      return "Rotation around the vertical axis (e.g., turning the nose left or right). ";
+    case VAR_pitch:
+      return "Rotation around the side-to-side (lateral) axis (e.g., tilting the nose up or down). ";
     case VAR_rotation:
       return "Rotation around the vertical axis (e.g., turning the nose left or right). ";
     case VAR_gltfPath:
-      return "The path within the static content where the 3D GLTF file for this model is found. ";
+      return "The path within the static content where the 3D GLB or GLTF file for this model is found. ";
       default:
         return BaseModel.descriptionBaseModel(var);
     }
@@ -2738,11 +2738,11 @@ public abstract class MapModelGen<DEV> extends BaseModel {
       return "Quantity";
     case VAR_altitudeMeters:
       return "Double";
-    case VAR_pitch:
+    case VAR_roll:
       return "Quantity";
     case VAR_yaw:
       return "Quantity";
-    case VAR_roll:
+    case VAR_pitch:
       return "Quantity";
     case VAR_rotation:
       return "List";
@@ -2779,11 +2779,11 @@ public abstract class MapModelGen<DEV> extends BaseModel {
       return "Property";
     case VAR_altitudeMeters:
       return "Property";
-    case VAR_pitch:
+    case VAR_roll:
       return "Property";
     case VAR_yaw:
       return "Property";
-    case VAR_roll:
+    case VAR_pitch:
       return "Property";
     case VAR_rotation:
       return "Property";
@@ -2820,12 +2820,12 @@ public abstract class MapModelGen<DEV> extends BaseModel {
       return o.getAltitude();
     case VAR_altitudeMeters:
       return o.getAltitudeMeters();
-    case VAR_pitch:
-      return o.getPitch();
-    case VAR_yaw:
-      return o.getYaw();
     case VAR_roll:
       return o.getRoll();
+    case VAR_yaw:
+      return o.getYaw();
+    case VAR_pitch:
+      return o.getPitch();
     case VAR_rotation:
       return o.getRotation();
     case VAR_gltfPath:
@@ -2868,11 +2868,11 @@ public abstract class MapModelGen<DEV> extends BaseModel {
       return 4;
     case VAR_altitude:
       return 6;
-    case VAR_pitch:
+    case VAR_roll:
       return 6;
     case VAR_yaw:
       return 6;
-    case VAR_roll:
+    case VAR_pitch:
       return 6;
     case VAR_gltfPath:
       return 6;
@@ -2903,12 +2903,12 @@ public abstract class MapModelGen<DEV> extends BaseModel {
       return 3;
     case VAR_altitude:
       return 0;
-    case VAR_pitch:
-      return 1;
-    case VAR_yaw:
-      return 2;
     case VAR_roll:
       return 3;
+    case VAR_yaw:
+      return 2;
+    case VAR_pitch:
+      return 1;
     case VAR_gltfPath:
       return 4;
       default:

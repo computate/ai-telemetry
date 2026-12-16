@@ -111,7 +111,7 @@ public class ManagedClusterEnUSApiServiceImpl extends ManagedClusterEnUSGenApiSe
       searchList.setStore(true);
       searchList.q("*:*");
       searchList.setC(ManagedCluster.class);
-      searchList.fq(String.format("modified_docvalues_date:[* TO %s]", ManagedCluster.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
+      searchList.fq(String.format("!modified_docvalues_date:[* TO *] OR modified_docvalues_date:[* TO %s]", ManagedCluster.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
       searchList.rows(100);
       searchList.promiseDeepForClass(siteRequest).onSuccess(oldManagedClusters -> {
         try {

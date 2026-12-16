@@ -112,7 +112,7 @@ public class ClusterOrderEnUSApiServiceImpl extends ClusterOrderEnUSGenApiServic
         searchList.setStore(true);
         searchList.q("*:*");
         searchList.setC(ClusterOrder.class);
-        searchList.fq(String.format("modified_docvalues_date:[* TO %s]", ClusterOrder.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
+        searchList.fq(String.format("!modified_docvalues_date:[* TO *] OR modified_docvalues_date:[* TO %s]", ClusterOrder.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
         searchList.rows(100);
         searchList.promiseDeepForClass(siteRequest).onSuccess(oldClusterOrders -> {
           try {

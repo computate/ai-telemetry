@@ -1008,11 +1008,11 @@ public class ProjectEnUSApiServiceImpl extends ProjectEnUSGenApiServiceImpl {
                 ).forEach(metrics -> results.add(metrics));
             promise.complete(results);
           } else {
-            LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), metricsComplete.cause().getMessage()));
+            LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), Optional.ofNullable(metricsComplete.cause()).map(cause -> cause.getMessage()).orElse(null)));
             promise.complete(new JsonArray());
           }
         } catch(Throwable ex) {
-          LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), metricsComplete.cause().getMessage()));
+          LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), Optional.ofNullable(metricsComplete.cause()).map(cause -> cause.getMessage()).orElse(null)));
           promise.complete(new JsonArray());
         }
       }).onFailure(ex -> {
@@ -1049,11 +1049,11 @@ public class ProjectEnUSApiServiceImpl extends ProjectEnUSGenApiServiceImpl {
             JsonObject metricsBody = metricsResponse.bodyAsJsonObject();
             promise.complete(Optional.ofNullable(metricsBody).map(b -> b.getJsonObject("data")).map(data -> data.getJsonArray("result")).orElse(new JsonArray()));
           } else {
-            LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), metricsComplete.cause().getMessage()));
+            LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), Optional.ofNullable(metricsComplete.cause()).map(cause -> cause.getMessage()).orElse(null)));
             promise.complete(new JsonArray());
           }
         } catch(Throwable ex) {
-          LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), metricsComplete.cause().getMessage()));
+          LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), Optional.ofNullable(metricsComplete.cause()).map(cause -> cause.getMessage()).orElse(null)));
           promise.complete(new JsonArray());
         }
       }).onFailure(ex -> {
@@ -1076,7 +1076,7 @@ public class ProjectEnUSApiServiceImpl extends ProjectEnUSGenApiServiceImpl {
       Integer promKeycloakProxyPort = Integer.parseInt(config.getString(String.format("%s_%s", ConfigKeys.PROM_KEYCLOAK_PROXY_PORT, hubIdEnv)));
       String promKeycloakProxyHostName = config.getString(String.format("%s_%s", ConfigKeys.PROM_KEYCLOAK_PROXY_HOST_NAME, hubIdEnv));
       Boolean promKeycloakProxySsl = Boolean.parseBoolean(config.getString(String.format("%s_%s", ConfigKeys.PROM_KEYCLOAK_PROXY_SSL, hubIdEnv)));
-      String promKeycloakProxyQuery = "sum by (cluster, exported_namespace) (sum_over_time((max_over_time(DCGM_FI_DEV_GPU_UTIL{" + ("openshift-local".equals(hubId) ? "" : String.format("cluster='%s', ", clusterName)) + (listProject != null && listProject.size() == 1 ? "exported_namespace='" + listProject.first().getProjectName() + "'" : "exported_namespace!=''") + String.format("}[%s:]) >= 0)[%s:%s]))", gap, gapBackInTime, gap);
+      String promKeycloakProxyQuery = "sum by (cluster, exported_namespace) (sum_over_time((max_over_time(DCGM_FI_DEV_GPU_UTIL_RATIO{" + ("openshift-local".equals(hubId) ? "" : String.format("cluster='%s', ", clusterName)) + (listProject != null && listProject.size() == 1 ? "exported_namespace='" + listProject.first().getProjectName() + "'" : "exported_namespace!=''") + String.format("}[%s:]) >= 0)[%s:%s]))", gap, gapBackInTime, gap);
       String promKeycloakProxyUri = String.format("/api/v1/query?query=%s", urlEncode(promKeycloakProxyQuery));
 
       webClient.get(promKeycloakProxyPort, promKeycloakProxyHostName, promKeycloakProxyUri).ssl(promKeycloakProxySsl)
@@ -1091,11 +1091,11 @@ public class ProjectEnUSApiServiceImpl extends ProjectEnUSGenApiServiceImpl {
             JsonObject metricsBody = metricsResponse.bodyAsJsonObject();
             promise.complete(Optional.ofNullable(metricsBody).map(b -> b.getJsonObject("data")).map(data -> data.getJsonArray("result")).orElse(new JsonArray()));
           } else {
-            LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), metricsComplete.cause().getMessage()));
+            LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), Optional.ofNullable(metricsComplete.cause()).map(cause -> cause.getMessage()).orElse(null)));
             promise.complete(new JsonArray());
           }
         } catch(Throwable ex) {
-          LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), metricsComplete.cause().getMessage()));
+          LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), Optional.ofNullable(metricsComplete.cause()).map(cause -> cause.getMessage()).orElse(null)));
           promise.complete(new JsonArray());
         }
       }).onFailure(ex -> {
@@ -1132,11 +1132,11 @@ public class ProjectEnUSApiServiceImpl extends ProjectEnUSGenApiServiceImpl {
             JsonObject metricsBody = metricsResponse.bodyAsJsonObject();
             promise.complete(Optional.ofNullable(metricsBody).map(b -> b.getJsonObject("data")).map(data -> data.getJsonArray("result")).orElse(new JsonArray()));
           } else {
-            LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), metricsComplete.cause().getMessage()));
+            LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), Optional.ofNullable(metricsComplete.cause()).map(cause -> cause.getMessage()).orElse(null)));
             promise.complete(new JsonArray());
           }
         } catch(Throwable ex) {
-          LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), metricsComplete.cause().getMessage()));
+          LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), Optional.ofNullable(metricsComplete.cause()).map(cause -> cause.getMessage()).orElse(null)));
           promise.complete(new JsonArray());
         }
       }).onFailure(ex -> {
@@ -1173,11 +1173,11 @@ public class ProjectEnUSApiServiceImpl extends ProjectEnUSGenApiServiceImpl {
             JsonObject metricsBody = metricsResponse.bodyAsJsonObject();
             promise.complete(Optional.ofNullable(metricsBody).map(b -> b.getJsonObject("data")).map(data -> data.getJsonArray("result")).orElse(new JsonArray()));
           } else {
-            LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), metricsComplete.cause().getMessage()));
+            LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), Optional.ofNullable(metricsComplete.cause()).map(cause -> cause.getMessage()).orElse(null)));
             promise.complete(new JsonArray());
           }
         } catch(Throwable ex) {
-          LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), metricsComplete.cause().getMessage()));
+          LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), Optional.ofNullable(metricsComplete.cause()).map(cause -> cause.getMessage()).orElse(null)));
           promise.complete(new JsonArray());
         }
       }).onFailure(ex -> {
@@ -1214,11 +1214,11 @@ public class ProjectEnUSApiServiceImpl extends ProjectEnUSGenApiServiceImpl {
             JsonObject metricsBody = metricsResponse.bodyAsJsonObject();
             promise.complete(Optional.ofNullable(metricsBody).map(b -> b.getJsonObject("data")).map(data -> data.getJsonArray("result")).orElse(new JsonArray()));
           } else {
-            LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), metricsComplete.cause().getMessage()));
+            LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), Optional.ofNullable(metricsComplete.cause()).map(cause -> cause.getMessage()).orElse(null)));
             promise.complete(new JsonArray());
           }
         } catch(Throwable ex) {
-          LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), metricsComplete.cause().getMessage()));
+          LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), Optional.ofNullable(metricsComplete.cause()).map(cause -> cause.getMessage()).orElse(null)));
           promise.complete(new JsonArray());
         }
       }).onFailure(ex -> {
@@ -1255,11 +1255,11 @@ public class ProjectEnUSApiServiceImpl extends ProjectEnUSGenApiServiceImpl {
             JsonObject metricsBody = metricsResponse.bodyAsJsonObject();
             promise.complete(Optional.ofNullable(metricsBody).map(b -> b.getJsonObject("data")).map(data -> data.getJsonArray("result")).orElse(new JsonArray()));
           } else {
-            LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), metricsComplete.cause().getMessage()));
+            LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), Optional.ofNullable(metricsComplete.cause()).map(cause -> cause.getMessage()).orElse(null)));
             promise.complete(new JsonArray());
           }
         } catch(Throwable ex) {
-          LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), metricsComplete.cause().getMessage()));
+          LOG.error(String.format("Failed to import the %s metric for cluster %s hub %s. %s Error: %s. ", promKeycloakProxyQuery, clusterName, hubId, Optional.ofNullable(metricsComplete.result()).map(result -> result.statusCode()).orElse(500), Optional.ofNullable(metricsComplete.cause()).map(cause -> cause.getMessage()).orElse(null)));
           promise.complete(new JsonArray());
         }
       }).onFailure(ex -> {

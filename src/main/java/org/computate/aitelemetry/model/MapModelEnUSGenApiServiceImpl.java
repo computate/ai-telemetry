@@ -1002,14 +1002,14 @@ public class MapModelEnUSGenApiServiceImpl extends BaseApiServiceImpl implements
         String old_altitude = MapModel.staticJsonAltitude(o.getAltitude());
         String new_altitude = json.getString(MapModel.varJson(MapModel.VAR_altitude, patch));
 
-        String old_pitch = MapModel.staticJsonPitch(o.getPitch());
-        String new_pitch = json.getString(MapModel.varJson(MapModel.VAR_pitch, patch));
+        String old_roll = MapModel.staticJsonRoll(o.getRoll());
+        String new_roll = json.getString(MapModel.varJson(MapModel.VAR_roll, patch));
 
         String old_yaw = MapModel.staticJsonYaw(o.getYaw());
         String new_yaw = json.getString(MapModel.varJson(MapModel.VAR_yaw, patch));
 
-        String old_roll = MapModel.staticJsonRoll(o.getRoll());
-        String new_roll = json.getString(MapModel.varJson(MapModel.VAR_roll, patch));
+        String old_pitch = MapModel.staticJsonPitch(o.getPitch());
+        String new_pitch = json.getString(MapModel.varJson(MapModel.VAR_pitch, patch));
 
         String old_gltfPath = MapModel.staticJsonGltfPath(o.getGltfPath());
         String new_gltfPath = json.getString(MapModel.varJson(MapModel.VAR_gltfPath, patch));
@@ -1077,15 +1077,15 @@ public class MapModelEnUSGenApiServiceImpl extends BaseApiServiceImpl implements
         String altitude = Optional.ofNullable(Optional.ofNullable(new_altitude).orElse(old_altitude)).orElse(null);
         // if(!Objects.equals(old_altitude, altitude))
           // json.put(MapModel.varJson(MapModel.VAR_altitude, patch), altitude);
-        String pitch = Optional.ofNullable(Optional.ofNullable(new_pitch).orElse(old_pitch)).orElse(null);
-        // if(!Objects.equals(old_pitch, pitch))
-          // json.put(MapModel.varJson(MapModel.VAR_pitch, patch), pitch);
-        String yaw = Optional.ofNullable(Optional.ofNullable(new_yaw).orElse(old_yaw)).orElse(null);
-        // if(!Objects.equals(old_yaw, yaw))
-          // json.put(MapModel.varJson(MapModel.VAR_yaw, patch), yaw);
         String roll = Optional.ofNullable(Optional.ofNullable(new_roll).orElse(old_roll)).orElse(null);
         // if(!Objects.equals(old_roll, roll))
           // json.put(MapModel.varJson(MapModel.VAR_roll, patch), roll);
+        String yaw = Optional.ofNullable(Optional.ofNullable(new_yaw).orElse(old_yaw)).orElse(null);
+        // if(!Objects.equals(old_yaw, yaw))
+          // json.put(MapModel.varJson(MapModel.VAR_yaw, patch), yaw);
+        String pitch = Optional.ofNullable(Optional.ofNullable(new_pitch).orElse(old_pitch)).orElse(null);
+        // if(!Objects.equals(old_pitch, pitch))
+          // json.put(MapModel.varJson(MapModel.VAR_pitch, patch), pitch);
         String gltfPath = Optional.ofNullable(Optional.ofNullable(new_gltfPath).orElse(old_gltfPath)).orElse(null);
         // if(!Objects.equals(old_gltfPath, gltfPath))
           // json.put(MapModel.varJson(MapModel.VAR_gltfPath, patch), gltfPath);
@@ -1105,7 +1105,7 @@ public class MapModelEnUSGenApiServiceImpl extends BaseApiServiceImpl implements
       SiteRequest siteRequest = o.getSiteRequest_();
       SqlConnection sqlConnection = siteRequest.getSqlConnection();
       Long pk = o.getPk();
-      sqlConnection.preparedQuery("SELECT name, description, location, id, entityShortId, ngsildTenant, ngsildPath, ngsildContext, ngsildData, color, altitude, pitch, yaw, roll, gltfPath, created, archived, sessionId, userKey, objectTitle, apiUrl, displayPage, editPage, userPage, download FROM MapModel WHERE pk=$1")
+      sqlConnection.preparedQuery("SELECT name, description, location, id, entityShortId, ngsildTenant, ngsildPath, ngsildContext, ngsildData, color, altitude, roll, yaw, pitch, gltfPath, created, archived, sessionId, userKey, objectTitle, apiUrl, displayPage, editPage, userPage, download FROM MapModel WHERE pk=$1")
           .collecting(Collectors.toList())
           .execute(Tuple.of(pk)
           ).onSuccess(result -> {
@@ -1259,9 +1259,9 @@ public class MapModelEnUSGenApiServiceImpl extends BaseApiServiceImpl implements
       o.persistForClass(MapModel.VAR_ngsildData, MapModel.staticSetNgsildData(siteRequest2, (String)result.get(MapModel.VAR_ngsildData)));
       o.persistForClass(MapModel.VAR_color, MapModel.staticSetColor(siteRequest2, (String)result.get(MapModel.VAR_color)));
       o.persistForClass(MapModel.VAR_altitude, MapModel.staticSetAltitude(siteRequest2, (String)result.get(MapModel.VAR_altitude)));
-      o.persistForClass(MapModel.VAR_pitch, MapModel.staticSetPitch(siteRequest2, (String)result.get(MapModel.VAR_pitch)));
-      o.persistForClass(MapModel.VAR_yaw, MapModel.staticSetYaw(siteRequest2, (String)result.get(MapModel.VAR_yaw)));
       o.persistForClass(MapModel.VAR_roll, MapModel.staticSetRoll(siteRequest2, (String)result.get(MapModel.VAR_roll)));
+      o.persistForClass(MapModel.VAR_yaw, MapModel.staticSetYaw(siteRequest2, (String)result.get(MapModel.VAR_yaw)));
+      o.persistForClass(MapModel.VAR_pitch, MapModel.staticSetPitch(siteRequest2, (String)result.get(MapModel.VAR_pitch)));
       o.persistForClass(MapModel.VAR_gltfPath, MapModel.staticSetGltfPath(siteRequest2, (String)result.get(MapModel.VAR_gltfPath)));
       o.persistForClass(MapModel.VAR_created, MapModel.staticSetCreated(siteRequest2, (String)result.get(MapModel.VAR_created), Optional.ofNullable(siteRequest).map(r -> r.getConfig()).map(config -> config.getString(ConfigKeys.SITE_ZONE)).map(z -> ZoneId.of(z)).orElse(ZoneId.of("UTC"))));
       o.persistForClass(MapModel.VAR_archived, MapModel.staticSetArchived(siteRequest2, (String)result.get(MapModel.VAR_archived)));

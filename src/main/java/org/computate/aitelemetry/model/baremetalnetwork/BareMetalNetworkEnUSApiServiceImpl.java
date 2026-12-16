@@ -151,7 +151,7 @@ public class BareMetalNetworkEnUSApiServiceImpl extends BareMetalNetworkEnUSGenA
       searchList.setStore(true);
       searchList.q("*:*");
       searchList.setC(BareMetalNetwork.class);
-      searchList.fq(String.format("modified_docvalues_date:[* TO %s]", BareMetalNetwork.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
+      searchList.fq(String.format("!modified_docvalues_date:[* TO *] OR modified_docvalues_date:[* TO %s]", BareMetalNetwork.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
       searchList.rows(100);
       searchList.promiseDeepForClass(siteRequest).onSuccess(oldBareMetalNetworks -> {
         try {

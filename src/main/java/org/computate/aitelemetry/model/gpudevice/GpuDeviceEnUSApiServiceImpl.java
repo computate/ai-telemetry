@@ -63,7 +63,7 @@ public class GpuDeviceEnUSApiServiceImpl extends GpuDeviceEnUSGenApiServiceImpl 
           Integer promKeycloakProxyPort = Integer.parseInt(config.getString(String.format("%s_%s", ConfigKeys.PROM_KEYCLOAK_PROXY_PORT, hubIdEnv)));
           String promKeycloakProxyHostName = config.getString(String.format("%s_%s", ConfigKeys.PROM_KEYCLOAK_PROXY_HOST_NAME, hubIdEnv));
           Boolean promKeycloakProxySsl = Boolean.parseBoolean(config.getString(String.format("%s_%s", ConfigKeys.PROM_KEYCLOAK_PROXY_SSL, hubIdEnv)));
-          String promKeycloakProxyUri = String.format("/api/v1/query?query=DCGM_FI_DEV_GPU_UTIL{cluster=\"%s\"}", clusterName);
+          String promKeycloakProxyUri = String.format("/api/v1/query?query=DCGM_FI_DEV_GPU_UTIL_RATIO{cluster=\"%s\"}", clusterName);
 
           webClient.get(promKeycloakProxyPort, promKeycloakProxyHostName, promKeycloakProxyUri).ssl(promKeycloakProxySsl)
               .putHeader("Authorization", String.format("Bearer %s", accessToken))
@@ -78,7 +78,7 @@ public class GpuDeviceEnUSApiServiceImpl extends GpuDeviceEnUSGenApiServiceImpl 
                 try {
                   JsonObject clusterMetric = clusterResult.getJsonObject("metric");
                   JsonArray clusterValue = clusterResult.getJsonArray("value");
-                  String nodeName = clusterMetric.getString("Hostname");
+                  String nodeName = clusterMetric.getString("hostname");
                   String modelName = clusterMetric.getString("modelName");
                   String hubResource = String.format("%s-%s", Hub.CLASS_AUTH_RESOURCE, hubId);
                   String clusterResource = String.format("%s-%s-%s-%s", Hub.CLASS_AUTH_RESOURCE, hubId, Cluster.CLASS_AUTH_RESOURCE, clusterName);
@@ -228,7 +228,7 @@ public class GpuDeviceEnUSApiServiceImpl extends GpuDeviceEnUSGenApiServiceImpl 
       searchList.setStore(true);
       searchList.q("*:*");
       searchList.setC(GpuDevice.class);
-      searchList.fq(String.format("modified_docvalues_date:[* TO %s]", GpuDevice.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
+      searchList.fq(String.format("!modified_docvalues_date:[* TO *] OR modified_docvalues_date:[* TO %s]", GpuDevice.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
       searchList.promiseDeepForClass(siteRequest).onSuccess(oldGpuDevices -> {
         try {
           List<Future<?>> futures = new ArrayList<>();

@@ -190,7 +190,7 @@ public class AiNodeEnUSApiServiceImpl extends AiNodeEnUSGenApiServiceImpl {
       searchList.setStore(true);
       searchList.q("*:*");
       searchList.setC(Cluster.class);
-      searchList.fq(String.format("modified_docvalues_date:[* TO %s]", Cluster.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
+      searchList.fq(String.format("!modified_docvalues_date:[* TO *] OR modified_docvalues_date:[* TO %s]", Cluster.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
       searchList.promiseDeepForClass(siteRequest).onSuccess(oldClusters -> {
         try {
           List<Future<?>> futures = new ArrayList<>();

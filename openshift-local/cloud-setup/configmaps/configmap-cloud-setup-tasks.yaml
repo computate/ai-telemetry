@@ -279,6 +279,19 @@ data:
                     length:
                       max: 32
                     person_name_prohibited_characters: {}
+                    options:
+                      options:
+                        - 3xs
+                        - 2xs
+                        - xs
+                        - s
+                        - m
+                        - l
+                        - xl
+                        - 2xl
+                        - 3xl
+                        - 4xl
+                        - 5xl
                   annotations: {}
                   permissions:
                     view:
@@ -294,7 +307,9 @@ data:
                     length:
                       max: 32
                     person_name_prohibited_characters: {}
-                  annotations: {}
+                  annotations:
+                    inputType: select
+                    defaultValue: m
                   permissions:
                     view:
                       - admin

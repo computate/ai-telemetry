@@ -130,7 +130,7 @@ public class TimeZoneEnUSApiServiceImpl extends TimeZoneEnUSGenApiServiceImpl {
       searchList.setStore(true);
       searchList.q("*:*");
       searchList.setC(TimeZone.class);
-      searchList.fq(String.format("modified_docvalues_date:[* TO %s]", TimeZone.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
+      searchList.fq(String.format("!modified_docvalues_date:[* TO *] OR modified_docvalues_date:[* TO %s]", TimeZone.staticSearchCreated((SiteRequest)siteRequest, dateTimeStarted)));
       searchList.rows(1000);
       searchList.promiseDeepForClass(siteRequest).onSuccess(oldTimeZones -> {
         try {

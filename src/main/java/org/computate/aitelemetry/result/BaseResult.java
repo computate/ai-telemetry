@@ -70,7 +70,7 @@ public class BaseResult extends BaseResultGen<Object> implements ComputateBaseRe
    * DisplayName.enUS: modified
    * Description: A modified timestamp for this record in the database
    * Facet: true
-   * UpsertFormat: ZonedDateTime.now(ZoneId.of(siteRequest_.getConfig().getString(ConfigKeys.SITE_ZONE)))
+   * UpsertFormat: BaseResult.staticJsonModified(ZonedDateTime.now(ZoneId.of(siteRequest.getConfig().getString(ConfigKeys.SITE_ZONE))))
    */
   protected void _modified(Wrap<ZonedDateTime> w) {
   }

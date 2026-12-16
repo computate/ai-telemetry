@@ -812,6 +812,14 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
               num++;
               bParams.add(o2.sqlNodesNotReadyTotal());
             break;
+          case "setRetired":
+              o2.setRetired(jsonObject.getString(entityVar));
+              if(bParams.size() > 0)
+                bSql.append(", ");
+              bSql.append(Cluster.VAR_retired + "=$" + num);
+              num++;
+              bParams.add(o2.sqlRetired());
+            break;
           case "setAiNodesTotal":
               o2.setAiNodesTotal(jsonObject.getString(entityVar));
               if(bParams.size() > 0)
@@ -884,6 +892,14 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
               num++;
               bParams.add(o2.sqlStatusNodes());
             break;
+          case "setStatusRetired":
+              o2.setStatusRetired(jsonObject.getString(entityVar));
+              if(bParams.size() > 0)
+                bSql.append(", ");
+              bSql.append(Cluster.VAR_statusRetired + "=$" + num);
+              num++;
+              bParams.add(o2.sqlStatusRetired());
+            break;
           case "setCreated":
               o2.setCreated(jsonObject.getString(entityVar));
               if(bParams.size() > 0)
@@ -891,6 +907,14 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
               bSql.append(Cluster.VAR_created + "=$" + num);
               num++;
               bParams.add(o2.sqlCreated());
+            break;
+          case "setModified":
+              o2.setModified(jsonObject.getString(entityVar));
+              if(bParams.size() > 0)
+                bSql.append(", ");
+              bSql.append(Cluster.VAR_modified + "=$" + num);
+              num++;
+              bParams.add(o2.sqlModified());
             break;
           case "setArchived":
               o2.setArchived(jsonObject.getString(entityVar));
@@ -1419,6 +1443,15 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
             num++;
             bParams.add(o2.sqlNodesNotReadyTotal());
             break;
+          case Cluster.VAR_retired:
+            o2.setRetired(jsonObject.getString(entityVar));
+            if(bParams.size() > 0) {
+              bSql.append(", ");
+            }
+            bSql.append(Cluster.VAR_retired + "=$" + num);
+            num++;
+            bParams.add(o2.sqlRetired());
+            break;
           case Cluster.VAR_aiNodesTotal:
             o2.setAiNodesTotal(jsonObject.getString(entityVar));
             if(bParams.size() > 0) {
@@ -1500,6 +1533,15 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
             num++;
             bParams.add(o2.sqlStatusNodes());
             break;
+          case Cluster.VAR_statusRetired:
+            o2.setStatusRetired(jsonObject.getString(entityVar));
+            if(bParams.size() > 0) {
+              bSql.append(", ");
+            }
+            bSql.append(Cluster.VAR_statusRetired + "=$" + num);
+            num++;
+            bParams.add(o2.sqlStatusRetired());
+            break;
           case Cluster.VAR_created:
             o2.setCreated(jsonObject.getString(entityVar));
             if(bParams.size() > 0) {
@@ -1508,6 +1550,15 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
             bSql.append(Cluster.VAR_created + "=$" + num);
             num++;
             bParams.add(o2.sqlCreated());
+            break;
+          case Cluster.VAR_modified:
+            o2.setModified(jsonObject.getString(entityVar));
+            if(bParams.size() > 0) {
+              bSql.append(", ");
+            }
+            bSql.append(Cluster.VAR_modified + "=$" + num);
+            num++;
+            bParams.add(o2.sqlModified());
             break;
           case Cluster.VAR_archived:
             o2.setArchived(jsonObject.getString(entityVar));
@@ -3670,6 +3721,7 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
         }
       }
       if("*:*".equals(searchList.getQuery()) && searchList.getSorts().size() == 0) {
+        searchList.sort("retired_docvalues_boolean", "asc");
         searchList.sort("hubId_docvalues_string", "asc");
         searchList.sort("clusterName_docvalues_string", "asc");
         searchList.setDefaultSort(true);
@@ -3793,6 +3845,9 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
                   String old_nodesNotReadyTotal = Cluster.staticJsonNodesNotReadyTotal(o.getNodesNotReadyTotal());
                   String new_nodesNotReadyTotal = json.getString(Cluster.varJson(Cluster.VAR_nodesNotReadyTotal, patch));
 
+                  Boolean old_retired = Cluster.staticJsonRetired(o.getRetired());
+                  Boolean new_retired = json.getBoolean(Cluster.varJson(Cluster.VAR_retired, patch));
+
                   String old_aiNodesTotal = Cluster.staticJsonAiNodesTotal(o.getAiNodesTotal());
                   String new_aiNodesTotal = json.getString(Cluster.varJson(Cluster.VAR_aiNodesTotal, patch));
 
@@ -3820,8 +3875,14 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
                   String old_statusNodes = Cluster.staticJsonStatusNodes(o.getStatusNodes());
                   String new_statusNodes = json.getString(Cluster.varJson(Cluster.VAR_statusNodes, patch));
 
+                  String old_statusRetired = Cluster.staticJsonStatusRetired(o.getStatusRetired());
+                  String new_statusRetired = json.getString(Cluster.varJson(Cluster.VAR_statusRetired, patch));
+
                   String old_created = Cluster.staticJsonCreated(o.getCreated());
                   String new_created = json.getString(Cluster.varJson(Cluster.VAR_created, patch));
+
+                  String old_modified = Cluster.staticJsonModified(o.getModified());
+                  String new_modified = json.getString(Cluster.varJson(Cluster.VAR_modified, patch));
 
                   Boolean old_archived = Cluster.staticJsonArchived(o.getArchived());
                   Boolean new_archived = json.getBoolean(Cluster.varJson(Cluster.VAR_archived, patch));
@@ -3889,6 +3950,9 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
                   String nodesNotReadyTotal = Optional.ofNullable(Optional.ofNullable(new_nodesNotReadyTotal).orElse(old_nodesNotReadyTotal)).orElse(null);
                   // if(!Objects.equals(old_nodesNotReadyTotal, nodesNotReadyTotal))
                     // json.put(Cluster.varJson(Cluster.VAR_nodesNotReadyTotal, patch), nodesNotReadyTotal);
+                  Boolean retired = Optional.ofNullable(Optional.ofNullable(new_retired).orElse(old_retired)).orElse(null);
+                  // if(!Objects.equals(old_retired, retired))
+                    // json.put(Cluster.varJson(Cluster.VAR_retired, patch), retired);
                   String aiNodesTotal = Optional.ofNullable(Optional.ofNullable(new_aiNodesTotal).orElse(old_aiNodesTotal)).orElse(null);
                   // if(!Objects.equals(old_aiNodesTotal, aiNodesTotal))
                     // json.put(Cluster.varJson(Cluster.VAR_aiNodesTotal, patch), aiNodesTotal);
@@ -3916,6 +3980,12 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
                   String statusNodes = Optional.ofNullable(Optional.ofNullable(new_statusNodes).orElse(old_statusNodes)).orElse(null);
                   // if(!Objects.equals(old_statusNodes, statusNodes))
                     // json.put(Cluster.varJson(Cluster.VAR_statusNodes, patch), statusNodes);
+                  String statusRetired = Optional.ofNullable(Optional.ofNullable(new_statusRetired).orElse(old_statusRetired)).orElse(null);
+                  // if(!Objects.equals(old_statusRetired, statusRetired))
+                    // json.put(Cluster.varJson(Cluster.VAR_statusRetired, patch), statusRetired);
+                  String modified = BaseModel.staticJsonModified(ZonedDateTime.now(ZoneId.of(siteRequest.getConfig().getString(ConfigKeys.SITE_ZONE))));
+                  if(!Objects.equals(old_modified, modified))
+                    json.put(Cluster.varJson(Cluster.VAR_modified, patch), modified);
 
                   promise.complete(json);
               } catch(Exception ex) {
@@ -3945,7 +4015,7 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
       SiteRequest siteRequest = o.getSiteRequest_();
       SqlConnection sqlConnection = siteRequest.getSqlConnection();
       Long pk = o.getPk();
-      sqlConnection.preparedQuery("SELECT hubId, hubResource, clusterName, hubCluster, clusterResource, description, location, id, ngsildTenant, ngsildPath, ngsildContext, ngsildData, nodesReadyTotal, nodesNotReadyTotal, aiNodesTotal, gpuDevicesTotal, vmsTotal, cpuCoresTotal, memoryBytesTotal, cephUsedBytes, cephCapacityBytes, statusStorage, statusNodes, created, archived, sessionId, userKey, objectTitle, apiUrl, displayPage, editPage, userPage, download FROM Cluster WHERE pk=$1")
+      sqlConnection.preparedQuery("SELECT hubId, hubResource, clusterName, hubCluster, clusterResource, description, location, id, ngsildTenant, ngsildPath, ngsildContext, ngsildData, nodesReadyTotal, nodesNotReadyTotal, retired, aiNodesTotal, gpuDevicesTotal, vmsTotal, cpuCoresTotal, memoryBytesTotal, cephUsedBytes, cephCapacityBytes, statusStorage, statusNodes, statusRetired, created, modified, archived, sessionId, userKey, objectTitle, apiUrl, displayPage, editPage, userPage, download FROM Cluster WHERE pk=$1")
           .collecting(Collectors.toList())
           .execute(Tuple.of(pk)
           ).onSuccess(result -> {
@@ -4226,6 +4296,7 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
       o.persistForClass(Cluster.VAR_ngsildData, Cluster.staticSetNgsildData(siteRequest2, (String)result.get(Cluster.VAR_ngsildData)));
       o.persistForClass(Cluster.VAR_nodesReadyTotal, Cluster.staticSetNodesReadyTotal(siteRequest2, (String)result.get(Cluster.VAR_nodesReadyTotal)));
       o.persistForClass(Cluster.VAR_nodesNotReadyTotal, Cluster.staticSetNodesNotReadyTotal(siteRequest2, (String)result.get(Cluster.VAR_nodesNotReadyTotal)));
+      o.persistForClass(Cluster.VAR_retired, Cluster.staticSetRetired(siteRequest2, (String)result.get(Cluster.VAR_retired)));
       o.persistForClass(Cluster.VAR_aiNodesTotal, Cluster.staticSetAiNodesTotal(siteRequest2, (String)result.get(Cluster.VAR_aiNodesTotal)));
       o.persistForClass(Cluster.VAR_gpuDevicesTotal, Cluster.staticSetGpuDevicesTotal(siteRequest2, (String)result.get(Cluster.VAR_gpuDevicesTotal)));
       o.persistForClass(Cluster.VAR_vmsTotal, Cluster.staticSetVmsTotal(siteRequest2, (String)result.get(Cluster.VAR_vmsTotal)));
@@ -4235,7 +4306,9 @@ public class ClusterEnUSGenApiServiceImpl extends BaseApiServiceImpl implements 
       o.persistForClass(Cluster.VAR_cephCapacityBytes, Cluster.staticSetCephCapacityBytes(siteRequest2, (String)result.get(Cluster.VAR_cephCapacityBytes)));
       o.persistForClass(Cluster.VAR_statusStorage, Cluster.staticSetStatusStorage(siteRequest2, (String)result.get(Cluster.VAR_statusStorage)));
       o.persistForClass(Cluster.VAR_statusNodes, Cluster.staticSetStatusNodes(siteRequest2, (String)result.get(Cluster.VAR_statusNodes)));
+      o.persistForClass(Cluster.VAR_statusRetired, Cluster.staticSetStatusRetired(siteRequest2, (String)result.get(Cluster.VAR_statusRetired)));
       o.persistForClass(Cluster.VAR_created, Cluster.staticSetCreated(siteRequest2, (String)result.get(Cluster.VAR_created), Optional.ofNullable(siteRequest).map(r -> r.getConfig()).map(config -> config.getString(ConfigKeys.SITE_ZONE)).map(z -> ZoneId.of(z)).orElse(ZoneId.of("UTC"))));
+      o.persistForClass(Cluster.VAR_modified, Cluster.staticSetModified(siteRequest2, (String)result.get(Cluster.VAR_modified), Optional.ofNullable(siteRequest).map(r -> r.getConfig()).map(config -> config.getString(ConfigKeys.SITE_ZONE)).map(z -> ZoneId.of(z)).orElse(ZoneId.of("UTC"))));
       o.persistForClass(Cluster.VAR_archived, Cluster.staticSetArchived(siteRequest2, (String)result.get(Cluster.VAR_archived)));
       o.persistForClass(Cluster.VAR_sessionId, Cluster.staticSetSessionId(siteRequest2, (String)result.get(Cluster.VAR_sessionId)));
       o.persistForClass(Cluster.VAR_userKey, Cluster.staticSetUserKey(siteRequest2, (String)result.get(Cluster.VAR_userKey)));
